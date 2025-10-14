@@ -7,6 +7,7 @@ import {
   mockUnfollowNewsletterRequest,
   mockGenericResponse,
 } from './newsletter.mocks';
+import { AxiosInstance } from 'axios';
 
 describe('GowaNewsletterService', () => {
   let apiMock: jest.Mocked<NewsletterApi>;
@@ -60,5 +61,13 @@ describe('GowaNewsletterService', () => {
     await expect(service.unfollowNewsletterOrFail('newsletter1')).rejects.toThrow(
       'Unfollow newsletter failed',
     );
+  });
+
+  describe('createInstance', () => {
+    it('creates an NewsletterService instance with provided AxiosInstance', () => {
+      const axiosMock = mock<AxiosInstance>();
+      const serviceInstance = NewsletterService.createInstance(axiosMock);
+      expect(serviceInstance).toBeInstanceOf(NewsletterService);
+    });
   });
 });

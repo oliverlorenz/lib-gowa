@@ -1,7 +1,7 @@
 import {
   NewsletterResponseDto,
   UnfollowNewsletterRequestDto,
-  GenericResponseDto,
+  NewsletterGenericResponseDto,
   NewsletterDto,
 } from './newsletter.types';
 
@@ -46,7 +46,7 @@ export const mockUnfollowNewsletterRequest: UnfollowNewsletterRequestDto = {
   newsletterId: 'newsletter1',
 };
 
-export const mockGenericResponse: GenericResponseDto = {
+export const mockGenericResponse: NewsletterGenericResponseDto = {
   code: '200',
   message: 'ok',
   results: 'success',

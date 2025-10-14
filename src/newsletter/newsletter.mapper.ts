@@ -1,7 +1,7 @@
 import {
   NewsletterResponseDto,
   UnfollowNewsletterRequestDto,
-  GenericResponseDto,
+  NewsletterGenericResponseDto,
 } from './newsletter.types';
 
 export class NewsletterMapper {
@@ -13,7 +13,9 @@ export class NewsletterMapper {
     return { newsletterId };
   }
 
-  public toGenericResponseDto(response: GenericResponseDto): GenericResponseDto {
+  public toGenericResponseDto(
+    response: NewsletterGenericResponseDto,
+  ): NewsletterGenericResponseDto {
     return response;
   }
 }

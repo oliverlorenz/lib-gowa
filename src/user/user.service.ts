@@ -1,3 +1,4 @@
+import { AxiosInstance } from 'axios';
 import { GowaUserApi } from './user.api';
 import {
   UserInfoResponse,
@@ -10,8 +11,12 @@ import {
   BusinessProfileResponse,
 } from './user.types';
 
-export class GowaUserService {
+export class UserService {
   constructor(private readonly gowaUserApi: GowaUserApi) {}
+
+  public static createInstance(axios: AxiosInstance): UserService {
+    return new UserService(new GowaUserApi(axios));
+  }
 
   public async getUserInfo(phone: string): Promise<UserInfoResponse | undefined> {
     const response = await this.gowaUserApi.getUserInfo(phone);

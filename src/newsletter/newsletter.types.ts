@@ -62,7 +62,7 @@ export type UnfollowNewsletterRequestDto = {
   newsletterId: string;
 };
 
-export type GenericResponseDto = {
+export type NewsletterGenericResponseDto = {
   code: string;
   message: string;
   results: string | null;

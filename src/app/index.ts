@@ -1,2 +1,2 @@
 export * from './app.types';
-export * from './app.api';
+export * from './app.service';

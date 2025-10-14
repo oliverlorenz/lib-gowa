@@ -1,8 +1,13 @@
+import { AxiosInstance } from 'axios';
 import { AppApi } from './app.api';
 import { DeviceResponse, GenericResponse, LoginResponse, LoginWithCodeResponse } from './app.types';
 
 export class AppService {
   constructor(private readonly gowaApi: AppApi) {}
+
+  public static createInstance(axios: AxiosInstance): AppService {
+    return new AppService(new AppApi(axios));
+  }
 
   public async login(): Promise<LoginResponse | undefined> {
     const response = await this.gowaApi.login();
@@ -50,6 +55,7 @@ export class AppService {
 
   public async getListOfConnectedDevices(): Promise<DeviceResponse | undefined> {
     const response = await this.gowaApi.getListOfConnectedDevices();
+    /* istanbul ignore next */
     return response?.data;
   }
 

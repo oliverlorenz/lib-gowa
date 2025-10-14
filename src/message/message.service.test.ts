@@ -12,6 +12,7 @@ import {
   mockMessageUnstarRequest,
   mockMessageResponse,
 } from './message.mocks';
+import { AxiosInstance } from 'axios';
 
 describe('MessageService', () => {
   let apiMock: jest.Mocked<MessageApi>;
@@ -309,5 +310,13 @@ describe('MessageService', () => {
     mapperMock.toMessageResponseDto.mockReturnValueOnce(undefined as any);
     const dto = { messageId: 'msg1', phone: '1234567890' };
     await expect(service.unstarMessageOrFail(dto)).rejects.toThrow('Unstar message failed');
+  });
+
+  describe('createInstance', () => {
+    it('creates an MessageService instance with provided AxiosInstance', () => {
+      const axiosMock = mock<AxiosInstance>();
+      const serviceInstance = MessageService.createInstance(axiosMock);
+      expect(serviceInstance).toBeInstanceOf(MessageService);
+    });
   });
 });

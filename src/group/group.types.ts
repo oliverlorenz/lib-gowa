@@ -107,13 +107,13 @@ export type JoinGroupWithLinkRequest = {
   link: string;
 };
 
-export type GenericResponse = {
+export type GroupGenericResponse = {
   code: string;
   message: string;
   results: string | null;
 };
 
-export type GenericResponseDto = CamelCasedPropertiesDeep<GenericResponse>;
+export type GenericResponseDto = CamelCasedPropertiesDeep<GroupGenericResponse>;
 
 // --- Group Info From Link ---
 export type GetGroupInfoFromLinkRequest = {

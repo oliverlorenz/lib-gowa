@@ -1,3 +1,4 @@
+import { AxiosInstance } from 'axios';
 import { GroupApi } from './group.api';
 import { GroupMapper } from './group.mapper';
 import {
@@ -34,6 +35,10 @@ export class GroupService {
     private readonly gowaGroupApi: GroupApi,
     private readonly mapper: GroupMapper,
   ) {}
+
+  public static createInstance(axios: AxiosInstance): GroupService {
+    return new GroupService(new GroupApi(axios), new GroupMapper());
+  }
 
   /////////////////////////////////////////////////////////////////////////////
   // Group Info

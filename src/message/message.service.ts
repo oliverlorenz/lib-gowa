@@ -1,3 +1,4 @@
+import { AxiosInstance } from 'axios';
 import { MessageApi } from './message.api';
 import { MessageMapper } from './message.mapper';
 import {
@@ -16,6 +17,10 @@ export class MessageService {
     private readonly messageApi: MessageApi,
     private readonly mapper: MessageMapper,
   ) {}
+
+  public static createInstance(axios: AxiosInstance): MessageService {
+    return new MessageService(new MessageApi(axios), new MessageMapper());
+  }
 
   /////////////////////////////////////////////////////////////////////////////
   // Revoke Message

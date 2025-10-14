@@ -1,4 +1,4 @@
-import { GowaUserService } from './user.service';
+import { UserService } from './user.service';
 import { GowaUserApi } from './user.api';
 import { mock } from 'jest-mock-extended';
 import {
@@ -11,14 +11,15 @@ import {
   mockUserCheckResponse,
   mockBusinessProfileResponse,
 } from './user.mocks';
+import { AxiosInstance } from 'axios';
 
 describe('GowaUserService', () => {
   let apiMock: jest.Mocked<GowaUserApi>;
-  let service: GowaUserService;
+  let service: UserService;
 
   beforeEach(() => {
     apiMock = mock<GowaUserApi>();
-    service = new GowaUserService(apiMock);
+    service = new UserService(apiMock);
   });
 
   // getUserInfo
@@ -202,5 +203,13 @@ describe('GowaUserService', () => {
     await expect(service.getBusinessProfileOrFail('1234567890')).rejects.toThrow(
       "Business profile not found for phone '1234567890'",
     );
+  });
+
+  describe('createInstance', () => {
+    it('creates an UserService instance with provided AxiosInstance', () => {
+      const axiosMock = mock<AxiosInstance>();
+      const serviceInstance = UserService.createInstance(axiosMock);
+      expect(serviceInstance).toBeInstanceOf(UserService);
+    });
   });
 });

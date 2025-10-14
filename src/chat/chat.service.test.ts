@@ -10,6 +10,7 @@ import {
   mockPinChatResponse,
 } from './chat.mocks';
 import { mock } from 'jest-mock-extended';
+import { AxiosInstance } from 'axios';
 
 describe('GowaChatService', () => {
   let gowaChatApiMock: jest.Mocked<ChatApi>;
@@ -257,6 +258,14 @@ describe('GowaChatService', () => {
       await expect(service.pinChatOrFail('jid1', mockPinChatRequest)).rejects.toThrow(
         'Pin chat failed',
       );
+    });
+  });
+
+  describe('createInstance', () => {
+    it('creates an ChatService instance with provided AxiosInstance', () => {
+      const axiosMock = mock<AxiosInstance>();
+      const serviceInstance = ChatService.createInstance(axiosMock);
+      expect(serviceInstance).toBeInstanceOf(ChatService);
     });
   });
 });

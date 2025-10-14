@@ -2,7 +2,7 @@ import { Axios, AxiosResponse } from 'axios';
 import {
   NewsletterResponseDto,
   UnfollowNewsletterRequestDto,
-  GenericResponseDto,
+  NewsletterGenericResponseDto,
 } from './newsletter.types';
 
 export class NewsletterApi {
@@ -14,7 +14,7 @@ export class NewsletterApi {
 
   public async unfollowNewsletter(
     payload: UnfollowNewsletterRequestDto,
-  ): Promise<AxiosResponse<GenericResponseDto>> {
-    return await this.axios.post<GenericResponseDto>('/newsletter/unfollow', payload);
+  ): Promise<AxiosResponse<NewsletterGenericResponseDto>> {
+    return await this.axios.post<NewsletterGenericResponseDto>('/newsletter/unfollow', payload);
   }
 }

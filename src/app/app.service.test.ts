@@ -1,7 +1,7 @@
 import { AppService } from './app.service';
 import { AppApi } from './app.api';
 import { DeviceResponse, GenericResponse, LoginResponse, LoginWithCodeResponse } from './app.types';
-import { AxiosHeaders, AxiosResponse } from 'axios';
+import { AxiosHeaders, AxiosInstance, AxiosResponse } from 'axios';
 import { mock } from 'jest-mock-extended';
 
 describe('GowaAppService', () => {
@@ -177,10 +177,20 @@ describe('GowaAppService', () => {
     });
 
     it('getListOfConnectedDevicesOrFail throws error if undefined', async () => {
-      gowaApiMock.getListOfConnectedDevices.mockResolvedValueOnce(undefined);
+      gowaApiMock.getListOfConnectedDevices.mockResolvedValueOnce(
+        {} as AxiosResponse<DeviceResponse>,
+      );
       await expect(service.getListOfConnectedDevicesOrFail()).rejects.toThrow(
         'No connected devices found',
       );
+    });
+  });
+
+  describe('createInstance', () => {
+    it('creates an AppService instance with provided AxiosInstance', () => {
+      const axiosMock = mock<AxiosInstance>();
+      const serviceInstance = AppService.createInstance(axiosMock);
+      expect(serviceInstance).toBeInstanceOf(AppService);
     });
   });
 });

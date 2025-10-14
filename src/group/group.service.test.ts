@@ -26,6 +26,7 @@ import {
   mockGetGroupInviteLinkRequest,
   mockGetGroupInviteLinkResponse,
 } from './group.mocks';
+import { AxiosInstance } from 'axios';
 
 describe('GowaGroupService', () => {
   let gowaGroupApiMock: jest.Mocked<GroupApi>;
@@ -890,6 +891,14 @@ describe('GowaGroupService', () => {
       await expect(service.getGroupInviteLinkOrFail(mockGetGroupInviteLinkRequest)).rejects.toThrow(
         'Get group invite link failed',
       );
+    });
+  });
+
+  describe('createInstance', () => {
+    it('creates an GroupService instance with provided AxiosInstance', () => {
+      const axiosMock = mock<AxiosInstance>();
+      const serviceInstance = GroupService.createInstance(axiosMock);
+      expect(serviceInstance).toBeInstanceOf(GroupService);
     });
   });
 });

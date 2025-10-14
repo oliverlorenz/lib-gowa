@@ -1,3 +1,4 @@
+import { AxiosInstance } from 'axios';
 import { ChatApi } from './chat.api';
 import { ChatMapper } from './chat.mapper';
 import {
@@ -14,6 +15,10 @@ export class ChatService {
     private readonly gowaChatApi: ChatApi,
     private readonly mapper: ChatMapper,
   ) {}
+
+  public static createInstance(axios: AxiosInstance): ChatService {
+    return new ChatService(new ChatApi(axios), new ChatMapper());
+  }
 
   /////////////////////////////////////////////////////////////////////////////
   // List Chats

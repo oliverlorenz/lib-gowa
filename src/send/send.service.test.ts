@@ -23,6 +23,7 @@ import {
   mockSendPresenceDto,
   mockSendChatPresenceDto,
 } from './send.mocks';
+import { AxiosInstance } from 'axios';
 
 describe('GowaSendService', () => {
   let apiMock: jest.Mocked<SendApi>;
@@ -449,5 +450,13 @@ describe('GowaSendService', () => {
     await expect(service.sendChatPresenceOrFail(mockSendChatPresenceDto)).rejects.toThrow(
       'Send chat presence failed',
     );
+  });
+
+  describe('createInstance', () => {
+    it('creates an SendService instance with provided AxiosInstance', () => {
+      const axiosMock = mock<AxiosInstance>();
+      const serviceInstance = SendService.createInstance(axiosMock);
+      expect(serviceInstance).toBeInstanceOf(SendService);
+    });
   });
 });

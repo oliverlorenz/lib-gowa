@@ -1,3 +1,4 @@
+import { AxiosInstance } from 'axios';
 import { SendApi } from './send.api';
 import { SendMapper } from './send.mapper';
 import {
@@ -25,6 +26,10 @@ export class SendService {
     private readonly gowaSendApi: SendApi,
     private readonly mapper: SendMapper,
   ) {}
+
+  public static createInstance(axios: AxiosInstance): SendService {
+    return new SendService(new SendApi(axios), new SendMapper());
+  }
 
   /////////////////////////////////////////////////////////////////////////////
   // Send Message
