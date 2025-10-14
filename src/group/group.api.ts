@@ -17,7 +17,7 @@ import {
   GetGroupInviteLinkRequest,
 } from './group.types';
 
-export class GowaGroupApi {
+export class GroupApi {
   constructor(private axios: Axios) {}
 
   public async getGroupInfo(params: GroupInfoRequest): Promise<AxiosResponse<any>> {

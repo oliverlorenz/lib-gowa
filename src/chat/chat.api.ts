@@ -8,7 +8,7 @@ import {
   PinChatResponse,
 } from './chat.types';
 
-export class GowaChatApi {
+export class ChatApi {
   constructor(private axios: Axios) {}
 
   public async listChats(params?: {

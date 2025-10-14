@@ -1,5 +1,5 @@
-import { GowaGroupService } from './group.service';
-import { GowaGroupApi } from './group.api';
+import { GroupService } from './group.service';
+import { GroupApi } from './group.api';
 import { GroupMapper } from './group.mapper';
 import { mock } from 'jest-mock-extended';
 import {
@@ -28,14 +28,14 @@ import {
 } from './group.mocks';
 
 describe('GowaGroupService', () => {
-  let gowaGroupApiMock: jest.Mocked<GowaGroupApi>;
+  let gowaGroupApiMock: jest.Mocked<GroupApi>;
   let mapperMock: jest.Mocked<GroupMapper>;
-  let service: GowaGroupService;
+  let service: GroupService;
 
   beforeEach(() => {
-    gowaGroupApiMock = mock<GowaGroupApi>();
+    gowaGroupApiMock = mock<GroupApi>();
     mapperMock = mock<GroupMapper>();
-    service = new GowaGroupService(gowaGroupApiMock, mapperMock);
+    service = new GroupService(gowaGroupApiMock, mapperMock);
   });
 
   describe('getGroupInfo', () => {

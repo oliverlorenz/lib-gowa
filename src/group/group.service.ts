@@ -1,4 +1,4 @@
-import { GowaGroupApi } from './group.api';
+import { GroupApi } from './group.api';
 import { GroupMapper } from './group.mapper';
 import {
   GroupInfoRequest,
@@ -29,9 +29,9 @@ import {
   GetGroupInviteLinkResponseDto,
 } from './group.types';
 
-export class GowaGroupService {
+export class GroupService {
   constructor(
-    private readonly gowaGroupApi: GowaGroupApi,
+    private readonly gowaGroupApi: GroupApi,
     private readonly mapper: GroupMapper,
   ) {}
 

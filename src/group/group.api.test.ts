@@ -1,4 +1,4 @@
-import { GowaGroupApi } from './group.api';
+import { GroupApi } from './group.api';
 import { Axios } from 'axios';
 import { mock } from 'jest-mock-extended';
 import {
@@ -30,11 +30,11 @@ import {
 
 describe('GowaGroupApi', () => {
   let axiosMock: jest.Mocked<Axios>;
-  let gowaGroupApi: GowaGroupApi;
+  let gowaGroupApi: GroupApi;
 
   beforeEach(() => {
     axiosMock = mock<Axios>();
-    gowaGroupApi = new GowaGroupApi(axiosMock);
+    gowaGroupApi = new GroupApi(axiosMock);
   });
 
   it('should call /group/info and return response', async () => {

@@ -1,15 +1,15 @@
-import { GowaApi } from './app.api';
+import { AppApi } from './app.api';
 import { Axios } from 'axios';
 import { mock } from 'jest-mock-extended';
 // Removed unused imports
 
 describe('GowaApi', () => {
   let axiosMock: jest.Mocked<Axios>;
-  let gowaApi: GowaApi;
+  let gowaApi: AppApi;
 
   beforeEach(() => {
     axiosMock = mock<Axios>();
-    gowaApi = new GowaApi(axiosMock);
+    gowaApi = new AppApi(axiosMock);
   });
 
   it('should call /app/login and return LoginResponse', async () => {

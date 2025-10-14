@@ -1,5 +1,5 @@
-import { GowaChatService } from './chat.service';
-import { GowaChatApi } from './chat.api';
+import { ChatService } from './chat.service';
+import { ChatApi } from './chat.api';
 import { ChatMapper } from './chat.mapper';
 import {
   mockChatListResponse,
@@ -12,14 +12,14 @@ import {
 import { mock } from 'jest-mock-extended';
 
 describe('GowaChatService', () => {
-  let gowaChatApiMock: jest.Mocked<GowaChatApi>;
+  let gowaChatApiMock: jest.Mocked<ChatApi>;
   let mapperMock: jest.Mocked<ChatMapper>;
-  let service: GowaChatService;
+  let service: ChatService;
 
   beforeEach(() => {
-    gowaChatApiMock = mock<GowaChatApi>();
+    gowaChatApiMock = mock<ChatApi>();
     mapperMock = mock<ChatMapper>();
-    service = new GowaChatService(gowaChatApiMock, mapperMock);
+    service = new ChatService(gowaChatApiMock, mapperMock);
   });
 
   describe('listChats', () => {

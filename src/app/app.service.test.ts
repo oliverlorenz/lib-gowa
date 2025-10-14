@@ -1,16 +1,16 @@
-import { GowaAppService } from './app.service';
-import { GowaApi } from './app.api';
+import { AppService } from './app.service';
+import { AppApi } from './app.api';
 import { DeviceResponse, GenericResponse, LoginResponse, LoginWithCodeResponse } from './app.types';
 import { AxiosHeaders, AxiosResponse } from 'axios';
 import { mock } from 'jest-mock-extended';
 
 describe('GowaAppService', () => {
-  let gowaApiMock: jest.Mocked<GowaApi>;
-  let service: GowaAppService;
+  let gowaApiMock: jest.Mocked<AppApi>;
+  let service: AppService;
 
   beforeEach(() => {
-    gowaApiMock = mock<GowaApi>();
-    service = new GowaAppService(gowaApiMock);
+    gowaApiMock = mock<AppApi>();
+    service = new AppService(gowaApiMock);
   });
 
   describe('login', () => {

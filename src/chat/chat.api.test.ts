@@ -1,4 +1,4 @@
-import { GowaChatApi } from './chat.api';
+import { ChatApi } from './chat.api';
 import { Axios } from 'axios';
 import { mock } from 'jest-mock-extended';
 import {
@@ -12,11 +12,11 @@ import {
 
 describe('GowaChatApi', () => {
   let axiosMock: jest.Mocked<Axios>;
-  let gowaChatApi: GowaChatApi;
+  let gowaChatApi: ChatApi;
 
   beforeEach(() => {
     axiosMock = mock<Axios>();
-    gowaChatApi = new GowaChatApi(axiosMock);
+    gowaChatApi = new ChatApi(axiosMock);
   });
 
   it('should call /chats and return ChatListResponse', async () => {

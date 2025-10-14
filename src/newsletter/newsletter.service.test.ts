@@ -1,5 +1,5 @@
-import { GowaNewsletterService } from './newsletter.service';
-import { GowaNewsletterApi } from './newsletter.api';
+import { NewsletterService } from './newsletter.service';
+import { NewsletterApi } from './newsletter.api';
 import { NewsletterMapper } from './newsletter.mapper';
 import { mock } from 'jest-mock-extended';
 import {
@@ -9,14 +9,14 @@ import {
 } from './newsletter.mocks';
 
 describe('GowaNewsletterService', () => {
-  let apiMock: jest.Mocked<GowaNewsletterApi>;
+  let apiMock: jest.Mocked<NewsletterApi>;
   let mapperMock: jest.Mocked<NewsletterMapper>;
-  let service: GowaNewsletterService;
+  let service: NewsletterService;
 
   beforeEach(() => {
-    apiMock = mock<GowaNewsletterApi>();
+    apiMock = mock<NewsletterApi>();
     mapperMock = mock<NewsletterMapper>();
-    service = new GowaNewsletterService(apiMock, mapperMock);
+    service = new NewsletterService(apiMock, mapperMock);
   });
 
   // getMyNewsletters

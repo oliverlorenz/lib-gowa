@@ -1,4 +1,4 @@
-import { GowaSendApi } from './send.api';
+import { SendApi } from './send.api';
 import { Axios } from 'axios';
 import { mock } from 'jest-mock-extended';
 import {
@@ -28,11 +28,11 @@ const mockSendPollRequest = {
 
 describe('GowaSendApi', () => {
   let axiosMock: jest.Mocked<Axios>;
-  let api: GowaSendApi;
+  let api: SendApi;
 
   beforeEach(() => {
     axiosMock = mock<Axios>();
-    api = new GowaSendApi(axiosMock);
+    api = new SendApi(axiosMock);
   });
 
   it('should call /send/message and return SendResponse', async () => {

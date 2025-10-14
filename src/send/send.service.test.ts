@@ -1,5 +1,5 @@
-import { GowaSendService } from './send.service';
-import { GowaSendApi } from './send.api';
+import { SendService } from './send.service';
+import { SendApi } from './send.api';
 import { SendMapper } from './send.mapper';
 import { mock } from 'jest-mock-extended';
 import {
@@ -25,14 +25,14 @@ import {
 } from './send.mocks';
 
 describe('GowaSendService', () => {
-  let apiMock: jest.Mocked<GowaSendApi>;
+  let apiMock: jest.Mocked<SendApi>;
   let mapperMock: jest.Mocked<SendMapper>;
-  let service: GowaSendService;
+  let service: SendService;
 
   beforeEach(() => {
-    apiMock = mock<GowaSendApi>();
+    apiMock = mock<SendApi>();
     mapperMock = mock<SendMapper>();
-    service = new GowaSendService(apiMock, mapperMock);
+    service = new SendService(apiMock, mapperMock);
   });
 
   // Send Message

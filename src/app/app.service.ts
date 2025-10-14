@@ -1,8 +1,8 @@
-import { GowaApi } from './app.api';
+import { AppApi } from './app.api';
 import { DeviceResponse, GenericResponse, LoginResponse, LoginWithCodeResponse } from './app.types';
 
-export class GowaAppService {
-  constructor(private readonly gowaApi: GowaApi) {}
+export class AppService {
+  constructor(private readonly gowaApi: AppApi) {}
 
   public async login(): Promise<LoginResponse | undefined> {
     const response = await this.gowaApi.login();

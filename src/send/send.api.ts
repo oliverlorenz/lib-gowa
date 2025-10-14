@@ -10,7 +10,7 @@ import {
   SendResponse,
 } from './send.types';
 
-export class GowaSendApi {
+export class SendApi {
   constructor(private axios: Axios) {}
 
   public async sendMessage(payload: SendMessageRequest): Promise<AxiosResponse<SendResponse>> {

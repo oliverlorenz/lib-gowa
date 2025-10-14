@@ -5,7 +5,7 @@ import {
   GenericResponseDto,
 } from './newsletter.types';
 
-export class GowaNewsletterApi {
+export class NewsletterApi {
   constructor(private axios: Axios) {}
 
   public async getMyNewsletters(): Promise<AxiosResponse<NewsletterResponseDto>> {

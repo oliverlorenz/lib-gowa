@@ -1,10 +1,10 @@
-import { GowaNewsletterApi } from './newsletter.api';
+import { NewsletterApi } from './newsletter.api';
 import { NewsletterMapper } from './newsletter.mapper';
 import { NewsletterResponseDto, GenericResponseDto } from './newsletter.types';
 
-export class GowaNewsletterService {
+export class NewsletterService {
   constructor(
-    private readonly gowaNewsletterApi: GowaNewsletterApi,
+    private readonly gowaNewsletterApi: NewsletterApi,
     private readonly mapper: NewsletterMapper,
   ) {}
 

@@ -1,4 +1,4 @@
-import { GowaSendApi } from './send.api';
+import { SendApi } from './send.api';
 import { SendMapper } from './send.mapper';
 import {
   SendAudioByBlobDto,
@@ -20,9 +20,9 @@ import {
   SendVideoByUrlDto,
 } from './send.types';
 
-export class GowaSendService {
+export class SendService {
   constructor(
-    private readonly gowaSendApi: GowaSendApi,
+    private readonly gowaSendApi: SendApi,
     private readonly mapper: SendMapper,
   ) {}
 

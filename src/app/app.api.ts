@@ -1,7 +1,7 @@
 import { Axios, AxiosResponse } from 'axios';
 import { DeviceResponse, GenericResponse, LoginResponse, LoginWithCodeResponse } from './app.types';
 
-export class GowaApi {
+export class AppApi {
   constructor(private axios: Axios) {}
 
   public async login(): Promise<AxiosResponse<LoginResponse, any, {}>> {

@@ -1,4 +1,4 @@
-import { GowaNewsletterApi } from './newsletter.api';
+import { NewsletterApi } from './newsletter.api';
 import { Axios } from 'axios';
 import { mock } from 'jest-mock-extended';
 import {
@@ -9,11 +9,11 @@ import {
 
 describe('GowaNewsletterApi', () => {
   let axiosMock: jest.Mocked<Axios>;
-  let api: GowaNewsletterApi;
+  let api: NewsletterApi;
 
   beforeEach(() => {
     axiosMock = mock<Axios>();
-    api = new GowaNewsletterApi(axiosMock);
+    api = new NewsletterApi(axiosMock);
   });
 
   it('should call /user/my/newsletters and return NewsletterResponseDto', async () => {

@@ -1,4 +1,4 @@
-import { GowaChatApi } from './chat.api';
+import { ChatApi } from './chat.api';
 import { ChatMapper } from './chat.mapper';
 import {
   ChatListResponseDto,
@@ -9,9 +9,9 @@ import {
   PinChatResponseDto,
 } from './chat.types';
 
-export class GowaChatService {
+export class ChatService {
   constructor(
-    private readonly gowaChatApi: GowaChatApi,
+    private readonly gowaChatApi: ChatApi,
     private readonly mapper: ChatMapper,
   ) {}
 
