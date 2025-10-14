@@ -1,11 +1,11 @@
-# <REPO_NAME>
+# lib-gowa
 
 a description
 
 ## Installation
 
-To install <REPO_NAME>, use npm:
+To install lib-gowa, use npm:
 
 ```bash
-npm install @oliverlorenz/<REPO_NAME>
+npm install @oliverlorenz/lib-gowa
 ```
