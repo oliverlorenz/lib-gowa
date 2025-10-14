@@ -8,7 +8,7 @@ import {
   MessageReadDto,
   MessageStarDto,
   MessageUnstarDto,
-  MessageResponseDto
+  MessageResponseDto,
 } from './message.types';
 
 export class MessageService {
@@ -21,12 +21,15 @@ export class MessageService {
   // Revoke Message
   /////////////////////////////////////////////////////////////////////////////
 
-  async revokeMessage(dto: MessageRevokeDto): Promise<MessageResponseDto | undefined> {
-    const response = await this.messageApi.revokeMessage(dto.messageId, this.mapper.toMessageRevokeRequest(dto));
+  public async revokeMessage(dto: MessageRevokeDto): Promise<MessageResponseDto | undefined> {
+    const response = await this.messageApi.revokeMessage(
+      dto.messageId,
+      this.mapper.toMessageRevokeRequest(dto),
+    );
     return response.data ? this.mapper.toMessageResponseDto(response.data) : undefined;
   }
 
-  async revokeMessageOrFail(dto: MessageRevokeDto): Promise<MessageResponseDto> {
+  public async revokeMessageOrFail(dto: MessageRevokeDto): Promise<MessageResponseDto> {
     const result = await this.revokeMessage(dto);
     if (!result) throw new Error('Revoke message failed');
     return result;
@@ -36,12 +39,15 @@ export class MessageService {
   // Delete Message
   /////////////////////////////////////////////////////////////////////////////
 
-  async deleteMessage(dto: MessageDeleteDto): Promise<MessageResponseDto | undefined> {
-    const response = await this.messageApi.deleteMessage(dto.messageId, this.mapper.toMessageDeleteRequest(dto));
+  public async deleteMessage(dto: MessageDeleteDto): Promise<MessageResponseDto | undefined> {
+    const response = await this.messageApi.deleteMessage(
+      dto.messageId,
+      this.mapper.toMessageDeleteRequest(dto),
+    );
     return response.data ? this.mapper.toMessageResponseDto(response.data) : undefined;
   }
 
-  async deleteMessageOrFail(dto: MessageDeleteDto): Promise<MessageResponseDto> {
+  public async deleteMessageOrFail(dto: MessageDeleteDto): Promise<MessageResponseDto> {
     const result = await this.deleteMessage(dto);
     if (!result) throw new Error('Delete message failed');
     return result;
@@ -51,12 +57,15 @@ export class MessageService {
   // React to Message
   /////////////////////////////////////////////////////////////////////////////
 
-  async reactMessage(dto: MessageReactDto): Promise<MessageResponseDto | undefined> {
-    const response = await this.messageApi.reactMessage(dto.messageId, this.mapper.toMessageReactRequest(dto));
+  public async reactMessage(dto: MessageReactDto): Promise<MessageResponseDto | undefined> {
+    const response = await this.messageApi.reactMessage(
+      dto.messageId,
+      this.mapper.toMessageReactRequest(dto),
+    );
     return response.data ? this.mapper.toMessageResponseDto(response.data) : undefined;
   }
 
-  async reactMessageOrFail(dto: MessageReactDto): Promise<MessageResponseDto> {
+  public async reactMessageOrFail(dto: MessageReactDto): Promise<MessageResponseDto> {
     const result = await this.reactMessage(dto);
     if (!result) throw new Error('React to message failed');
     return result;
@@ -66,12 +75,15 @@ export class MessageService {
   // Update Message
   /////////////////////////////////////////////////////////////////////////////
 
-  async updateMessage(dto: MessageUpdateDto): Promise<MessageResponseDto | undefined> {
-    const response = await this.messageApi.updateMessage(dto.messageId, this.mapper.toMessageUpdateRequest(dto));
+  public async updateMessage(dto: MessageUpdateDto): Promise<MessageResponseDto | undefined> {
+    const response = await this.messageApi.updateMessage(
+      dto.messageId,
+      this.mapper.toMessageUpdateRequest(dto),
+    );
     return response.data ? this.mapper.toMessageResponseDto(response.data) : undefined;
   }
 
-  async updateMessageOrFail(dto: MessageUpdateDto): Promise<MessageResponseDto> {
+  public async updateMessageOrFail(dto: MessageUpdateDto): Promise<MessageResponseDto> {
     const result = await this.updateMessage(dto);
     if (!result) throw new Error('Update message failed');
     return result;
@@ -81,12 +93,15 @@ export class MessageService {
   // Read Message
   /////////////////////////////////////////////////////////////////////////////
 
-  async readMessage(dto: MessageReadDto): Promise<MessageResponseDto | undefined> {
-    const response = await this.messageApi.readMessage(dto.messageId, this.mapper.toMessageReadRequest(dto));
+  public async readMessage(dto: MessageReadDto): Promise<MessageResponseDto | undefined> {
+    const response = await this.messageApi.readMessage(
+      dto.messageId,
+      this.mapper.toMessageReadRequest(dto),
+    );
     return response.data ? this.mapper.toMessageResponseDto(response.data) : undefined;
   }
 
-  async readMessageOrFail(dto: MessageReadDto): Promise<MessageResponseDto> {
+  public async readMessageOrFail(dto: MessageReadDto): Promise<MessageResponseDto> {
     const result = await this.readMessage(dto);
     if (!result) throw new Error('Read message failed');
     return result;
@@ -96,12 +111,15 @@ export class MessageService {
   // Star Message
   /////////////////////////////////////////////////////////////////////////////
 
-  async starMessage(dto: MessageStarDto): Promise<MessageResponseDto | undefined> {
-    const response = await this.messageApi.starMessage(dto.messageId, this.mapper.toMessageStarRequest(dto));
+  public async starMessage(dto: MessageStarDto): Promise<MessageResponseDto | undefined> {
+    const response = await this.messageApi.starMessage(
+      dto.messageId,
+      this.mapper.toMessageStarRequest(dto),
+    );
     return response.data ? this.mapper.toMessageResponseDto(response.data) : undefined;
   }
 
-  async starMessageOrFail(dto: MessageStarDto): Promise<MessageResponseDto> {
+  public async starMessageOrFail(dto: MessageStarDto): Promise<MessageResponseDto> {
     const result = await this.starMessage(dto);
     if (!result) throw new Error('Star message failed');
     return result;
@@ -111,12 +129,15 @@ export class MessageService {
   // Unstar Message
   /////////////////////////////////////////////////////////////////////////////
 
-  async unstarMessage(dto: MessageUnstarDto): Promise<MessageResponseDto | undefined> {
-    const response = await this.messageApi.unstarMessage(dto.messageId, this.mapper.toMessageUnstarRequest(dto));
+  public async unstarMessage(dto: MessageUnstarDto): Promise<MessageResponseDto | undefined> {
+    const response = await this.messageApi.unstarMessage(
+      dto.messageId,
+      this.mapper.toMessageUnstarRequest(dto),
+    );
     return response.data ? this.mapper.toMessageResponseDto(response.data) : undefined;
   }
 
-  async unstarMessageOrFail(dto: MessageUnstarDto): Promise<MessageResponseDto> {
+  public async unstarMessageOrFail(dto: MessageUnstarDto): Promise<MessageResponseDto> {
     const result = await this.unstarMessage(dto);
     if (!result) throw new Error('Unstar message failed');
     return result;

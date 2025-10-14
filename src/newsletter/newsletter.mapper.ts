@@ -1,15 +1,19 @@
-import { NewsletterResponseDto, NewsletterDto, UnfollowNewsletterRequestDto, GenericResponseDto } from './newsletter.types';
+import {
+  NewsletterResponseDto,
+  UnfollowNewsletterRequestDto,
+  GenericResponseDto,
+} from './newsletter.types';
 
 export class NewsletterMapper {
-  toNewsletterResponseDto(response: NewsletterResponseDto): NewsletterResponseDto {
+  public toNewsletterResponseDto(response: NewsletterResponseDto): NewsletterResponseDto {
     return response;
   }
 
-  toUnfollowNewsletterRequestDto(newsletterId: string): UnfollowNewsletterRequestDto {
+  public toUnfollowNewsletterRequestDto(newsletterId: string): UnfollowNewsletterRequestDto {
     return { newsletterId };
   }
 
-  toGenericResponseDto(response: GenericResponseDto): GenericResponseDto {
+  public toGenericResponseDto(response: GenericResponseDto): GenericResponseDto {
     return response;
   }
 }

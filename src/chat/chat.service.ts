@@ -6,7 +6,7 @@ import {
   LabelChatRequest,
   LabelChatResponseDto,
   PinChatRequest,
-  PinChatResponseDto
+  PinChatResponseDto,
 } from './chat.types';
 
 export class GowaChatService {
@@ -19,12 +19,22 @@ export class GowaChatService {
   // List Chats
   /////////////////////////////////////////////////////////////////////////////
 
-  async listChats(params?: { limit?: number; offset?: number; search?: string; has_media?: boolean }): Promise<ChatListResponseDto | undefined> {
+  public async listChats(params?: {
+    limit?: number;
+    offset?: number;
+    search?: string;
+    has_media?: boolean;
+  }): Promise<ChatListResponseDto | undefined> {
     const response = await this.gowaChatApi.listChats(params);
     return response.data ? this.mapper.toChatListResponseDto(response.data) : undefined;
   }
 
-  async listChatsOrFail(params?: { limit?: number; offset?: number; search?: string; has_media?: boolean }): Promise<ChatListResponseDto> {
+  public async listChatsOrFail(params?: {
+    limit?: number;
+    offset?: number;
+    search?: string;
+    has_media?: boolean;
+  }): Promise<ChatListResponseDto> {
     const result = await this.listChats(params);
     if (!result) throw new Error('List chats failed');
     return result;
@@ -34,12 +44,34 @@ export class GowaChatService {
   // Get Chat Messages
   /////////////////////////////////////////////////////////////////////////////
 
-  async getChatMessages(chatJid: string, params?: { limit?: number; offset?: number; start_time?: string; end_time?: string; media_only?: boolean; is_from_me?: boolean; search?: string }): Promise<ChatMessagesResponseDto | undefined> {
+  public async getChatMessages(
+    chatJid: string,
+    params?: {
+      limit?: number;
+      offset?: number;
+      start_time?: string;
+      end_time?: string;
+      media_only?: boolean;
+      is_from_me?: boolean;
+      search?: string;
+    },
+  ): Promise<ChatMessagesResponseDto | undefined> {
     const response = await this.gowaChatApi.getChatMessages(chatJid, params);
     return response.data ? this.mapper.toChatMessagesResponseDto(response.data) : undefined;
   }
 
-  async getChatMessagesOrFail(chatJid: string, params?: { limit?: number; offset?: number; start_time?: string; end_time?: string; media_only?: boolean; is_from_me?: boolean; search?: string }): Promise<ChatMessagesResponseDto> {
+  public async getChatMessagesOrFail(
+    chatJid: string,
+    params?: {
+      limit?: number;
+      offset?: number;
+      start_time?: string;
+      end_time?: string;
+      media_only?: boolean;
+      is_from_me?: boolean;
+      search?: string;
+    },
+  ): Promise<ChatMessagesResponseDto> {
     const result = await this.getChatMessages(chatJid, params);
     if (!result) throw new Error('Get chat messages failed');
     return result;
@@ -49,12 +81,18 @@ export class GowaChatService {
   // Label Chat
   /////////////////////////////////////////////////////////////////////////////
 
-  async labelChat(chatJid: string, payload: LabelChatRequest): Promise<LabelChatResponseDto | undefined> {
+  public async labelChat(
+    chatJid: string,
+    payload: LabelChatRequest,
+  ): Promise<LabelChatResponseDto | undefined> {
     const response = await this.gowaChatApi.labelChat(chatJid, payload);
     return response.data ? this.mapper.toLabelChatResponseDto(response.data) : undefined;
   }
 
-  async labelChatOrFail(chatJid: string, payload: LabelChatRequest): Promise<LabelChatResponseDto> {
+  public async labelChatOrFail(
+    chatJid: string,
+    payload: LabelChatRequest,
+  ): Promise<LabelChatResponseDto> {
     const result = await this.labelChat(chatJid, payload);
     if (!result) throw new Error('Label chat failed');
     return result;
@@ -64,12 +102,18 @@ export class GowaChatService {
   // Pin Chat
   /////////////////////////////////////////////////////////////////////////////
 
-  async pinChat(chatJid: string, payload: PinChatRequest): Promise<PinChatResponseDto | undefined> {
+  public async pinChat(
+    chatJid: string,
+    payload: PinChatRequest,
+  ): Promise<PinChatResponseDto | undefined> {
     const response = await this.gowaChatApi.pinChat(chatJid, payload);
     return response.data ? this.mapper.toPinChatResponseDto(response.data) : undefined;
   }
 
-  async pinChatOrFail(chatJid: string, payload: PinChatRequest): Promise<PinChatResponseDto> {
+  public async pinChatOrFail(
+    chatJid: string,
+    payload: PinChatRequest,
+  ): Promise<PinChatResponseDto> {
     const result = await this.pinChat(chatJid, payload);
     if (!result) throw new Error('Pin chat failed');
     return result;

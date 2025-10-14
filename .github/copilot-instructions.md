@@ -71,6 +71,13 @@
 
 * The codebase should strive for **close to 100% test coverage**.
 * Use **Jest** as the testing framework.
+* To mock dependencies, use mock<T>() from 'jest-mock-extended'.
+* Tests should be **deterministic** and **isolated**. No reliance on external systems or state.
+* Follow the **Arrange-Act-Assert (AAA)** pattern in tests for clarity.
+* Each test should focus on **one behavior** or **one aspect** of the functionality.
+* Use **descriptive test names** that explain the scenario and expected outcome.
+* Do not write tests for *.types.ts files.
+* Create Mocks in *.mocks.ts files instead of inline.
 * A good architecture is one that enables **excellent testability**:
 
   * Stateless functions and dependency injection make unit testing simple.

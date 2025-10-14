@@ -1,0 +1,56 @@
+import {
+  MessageRevokeRequest,
+  MessageDeleteRequest,
+  MessageReactRequest,
+  MessageUpdateRequest,
+  MessageReadRequest,
+  MessageStarRequest,
+  MessageUnstarRequest,
+  MessageResponse,
+} from './message.types';
+
+export const mockMessageRevokeRequest: MessageRevokeRequest = {
+  message_id: 'msg1',
+  phone: '1234567890',
+};
+
+export const mockMessageDeleteRequest: MessageDeleteRequest = {
+  message_id: 'msg1',
+  phone: '1234567890',
+};
+
+export const mockMessageReactRequest: MessageReactRequest = {
+  message_id: 'msg1',
+  phone: '1234567890',
+  emoji: '👍',
+};
+
+export const mockMessageUpdateRequest: MessageUpdateRequest = {
+  message_id: 'msg1',
+  phone: '1234567890',
+  message: 'Updated message',
+};
+
+export const mockMessageReadRequest: MessageReadRequest = {
+  message_id: 'msg1',
+  phone: '1234567890',
+};
+
+export const mockMessageStarRequest: MessageStarRequest = {
+  message_id: 'msg1',
+  phone: '1234567890',
+};
+
+export const mockMessageUnstarRequest: MessageUnstarRequest = {
+  message_id: 'msg1',
+  phone: '1234567890',
+};
+
+export const mockMessageResponse: MessageResponse = {
+  code: '200',
+  message: 'ok',
+  results: {
+    message_id: 'msg1',
+    status: 'success',
+  },
+};

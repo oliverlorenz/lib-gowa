@@ -1,39 +1,40 @@
-import { SendAudioBaseDto, SendAudioByBlobDto, 
-  SendAudioByUrlDto, 
-  SendChatPresenceDto, 
-  SendChatPresenceRequest, 
-  SendContactDto, 
-  SendContactRequest, 
-  SendFileByBlobDto, 
-  SendImageBaseDto, 
-  SendImageByBlobDto, 
-  SendImageByUrlDto, 
-  SendLinkDto, 
-  SendLinkRequest, 
-  SendLocationDto, 
-  SendLocationRequest, 
-  SendMessageDto, 
-  SendMessageRequest, 
-  SendPollDto, 
-  SendPollRequest, 
-  SendPresenceDto, 
-  SendPresenceRequest, 
-  SendResponse, 
-  SendResponseDto, 
-  SendStickerByBlobDto, 
-  SendStickerByUrlDto, 
-  SendVideoBaseDto, 
+import {
+  SendAudioBaseDto,
+  SendAudioByBlobDto,
+  SendAudioByUrlDto,
+  SendChatPresenceDto,
+  SendChatPresenceRequest,
+  SendContactDto,
+  SendContactRequest,
+  SendFileByBlobDto,
+  SendImageBaseDto,
+  SendImageByBlobDto,
+  SendImageByUrlDto,
+  SendLinkDto,
+  SendLinkRequest,
+  SendLocationDto,
+  SendLocationRequest,
+  SendMessageDto,
+  SendMessageRequest,
+  SendPollDto,
+  SendPollRequest,
+  SendPresenceDto,
+  SendPresenceRequest,
+  SendResponse,
+  SendResponseDto,
+  SendStickerByBlobDto,
+  SendStickerByUrlDto,
+  SendVideoBaseDto,
   SendVideoByBlobDto,
-  SendVideoByUrlDto
-} from "./send.types";
+  SendVideoByUrlDto,
+} from './send.types';
 
 export class SendMapper {
-
   /////////////////////////////////////////////////////////////////////////////
   // Send Message
   /////////////////////////////////////////////////////////////////////////////
 
-  toSendMessageRequest(dto: SendMessageDto): SendMessageRequest {
+  public toSendMessageRequest(dto: SendMessageDto): SendMessageRequest {
     return {
       phone: dto.phone,
       message: dto.message,
@@ -43,14 +44,14 @@ export class SendMapper {
     };
   }
 
-  toSendResponseDto(response: SendResponse): SendResponseDto {
+  public toSendResponseDto(response: SendResponse): SendResponseDto {
     return {
       code: response.code,
       message: response.message,
       results: {
         messageId: response.results.message_id,
         status: response.results.status,
-      }
+      },
     };
   }
 
@@ -61,25 +62,25 @@ export class SendMapper {
   private toSendImageBaseRequest(dto: SendImageBaseDto): FormData {
     const formData = new FormData();
     formData.append('phone', dto.phone);
-    if(dto.caption) {
+    if (dto.caption) {
       formData.append('caption', dto.caption);
     }
     formData.append('view_once', String(dto.viewOnce));
     formData.append('compress', String(dto.compress));
-    if(dto.duration) {
+    if (dto.duration) {
       formData.append('duration', String(dto.duration));
     }
     formData.append('is_forwarded', String(dto.isForwarded));
     return formData;
   }
 
-  toSendImageByBlobRequest(dto: SendImageByBlobDto): FormData {
+  public toSendImageByBlobRequest(dto: SendImageByBlobDto): FormData {
     const formData = this.toSendImageBaseRequest(dto);
     formData.append('image', dto.image);
     return formData;
   }
 
-  toSendImageByUrlRequest(dto: SendImageByUrlDto): FormData {
+  public toSendImageByUrlRequest(dto: SendImageByUrlDto): FormData {
     const formData = this.toSendImageBaseRequest(dto);
     formData.append('image_url', dto.imageUrl);
     return formData;
@@ -93,19 +94,19 @@ export class SendMapper {
     const formData = new FormData();
     formData.append('phone', dto.phone);
     formData.append('is_forwarded', String(dto.isForwarded));
-    if(dto.duration) {
+    if (dto.duration) {
       formData.append('duration', String(dto.duration));
     }
     return formData;
   }
 
-  toSendAudioByBlobRequest(dto: SendAudioByBlobDto): FormData {
+  public toSendAudioByBlobRequest(dto: SendAudioByBlobDto): FormData {
     const formData = this.toSendAudioBaseRequest(dto);
     formData.append('audio', dto.audio);
     return formData;
   }
 
-  toSendAudioByUrlRequest(dto: SendAudioByUrlDto): FormData {
+  public toSendAudioByUrlRequest(dto: SendAudioByUrlDto): FormData {
     const formData = this.toSendAudioBaseRequest(dto);
     formData.append('audio_url', dto.audioUrl);
     return formData;
@@ -115,7 +116,7 @@ export class SendMapper {
   // Send File
   /////////////////////////////////////////////////////////////////////////////
 
-  toSendFileByBlobRequest(dto: SendFileByBlobDto): FormData {
+  public toSendFileByBlobRequest(dto: SendFileByBlobDto): FormData {
     const formData = new FormData();
     formData.append('phone', dto.phone);
     formData.append('file', dto.file);
@@ -129,7 +130,7 @@ export class SendMapper {
   // Send Sticker
   /////////////////////////////////////////////////////////////////////////////
 
-  toSendStickerByBlobRequest(dto: SendStickerByBlobDto): FormData {
+  public toSendStickerByBlobRequest(dto: SendStickerByBlobDto): FormData {
     const formData = new FormData();
     formData.append('phone', dto.phone);
     formData.append('sticker', dto.sticker);
@@ -138,7 +139,7 @@ export class SendMapper {
     return formData;
   }
 
-  toSendStickerByUrlRequest(dto: SendStickerByUrlDto): FormData {
+  public toSendStickerByUrlRequest(dto: SendStickerByUrlDto): FormData {
     const formData = new FormData();
     formData.append('phone', dto.phone);
     formData.append('sticker_url', dto.stickerUrl);
@@ -150,29 +151,29 @@ export class SendMapper {
   /////////////////////////////////////////////////////////////////////////////
   // Send Video
   /////////////////////////////////////////////////////////////////////////////
-  
+
   private toSendVideoBaseRequest(dto: SendVideoBaseDto): FormData {
     const formData = new FormData();
     formData.append('phone', dto.phone);
-    if(dto.caption) {
+    if (dto.caption) {
       formData.append('caption', dto.caption);
     }
     formData.append('view_once', String(dto.viewOnce));
     formData.append('compress', String(dto.compress));
-    if(dto.duration) {
+    if (dto.duration) {
       formData.append('duration', String(dto.duration));
     }
     formData.append('is_forwarded', String(dto.isForwarded));
     return formData;
   }
 
-  toSendVideoByBlobRequest(dto: SendVideoByBlobDto): FormData {
+  public toSendVideoByBlobRequest(dto: SendVideoByBlobDto): FormData {
     const formData = this.toSendVideoBaseRequest(dto);
     formData.append('video', dto.video);
     return formData;
   }
 
-  toSendVideoByUrlRequest(dto: SendVideoByUrlDto): FormData {
+  public toSendVideoByUrlRequest(dto: SendVideoByUrlDto): FormData {
     const formData = this.toSendVideoBaseRequest(dto);
     formData.append('video_url', dto.videoUrl);
     return formData;
@@ -182,7 +183,7 @@ export class SendMapper {
   // Send Contact
   /////////////////////////////////////////////////////////////////////////////
 
-  toSendContactRequest(dto: SendContactDto): SendContactRequest {
+  public toSendContactRequest(dto: SendContactDto): SendContactRequest {
     return {
       phone: dto.phone,
       contact_name: dto.contactName,
@@ -196,7 +197,7 @@ export class SendMapper {
   // Send Link
   /////////////////////////////////////////////////////////////////////////////
 
-  toSendLinkRequest(dto: SendLinkDto): SendLinkRequest {
+  public toSendLinkRequest(dto: SendLinkDto): SendLinkRequest {
     return {
       phone: dto.phone,
       link: dto.link,
@@ -210,7 +211,7 @@ export class SendMapper {
   // Send Location
   /////////////////////////////////////////////////////////////////////////////
 
-  toSendLocationRequest(dto: SendLocationDto): SendLocationRequest {
+  public toSendLocationRequest(dto: SendLocationDto): SendLocationRequest {
     return {
       phone: dto.phone,
       latitude: dto.latitude,
@@ -224,7 +225,7 @@ export class SendMapper {
   // Send Poll
   /////////////////////////////////////////////////////////////////////////////
 
-  toSendPollRequest(dto: SendPollDto): SendPollRequest {
+  public toSendPollRequest(dto: SendPollDto): SendPollRequest {
     return {
       phone: dto.phone,
       question: dto.question,
@@ -238,7 +239,7 @@ export class SendMapper {
   // Send Presence
   /////////////////////////////////////////////////////////////////////////////
 
-  toSendPresenceRequest(dto: SendPresenceDto): SendPresenceRequest {
+  public toSendPresenceRequest(dto: SendPresenceDto): SendPresenceRequest {
     return {
       type: dto.type,
       is_forwarded: dto.isForwarded,
@@ -246,7 +247,7 @@ export class SendMapper {
   }
 
   // Send Chat Presence
-  toSendChatPresenceRequest(dto: SendChatPresenceDto): SendChatPresenceRequest {
+  public toSendChatPresenceRequest(dto: SendChatPresenceDto): SendChatPresenceRequest {
     return {
       phone: dto.phone,
       action: dto.action,

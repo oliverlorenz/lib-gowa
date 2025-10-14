@@ -6,16 +6,16 @@ import {
   ChatListResponseDto,
   ChatMessagesResponseDto,
   LabelChatResponseDto,
-  PinChatResponseDto
+  PinChatResponseDto,
 } from './chat.types';
 
 export class ChatMapper {
-  toChatListResponseDto(response: ChatListResponse): ChatListResponseDto {
+  public toChatListResponseDto(response: ChatListResponse): ChatListResponseDto {
     return {
       code: response.code,
       message: response.message,
       results: {
-        data: response.results.data.map(chat => ({
+        data: response.results.data.map((chat) => ({
           jid: chat.jid,
           name: chat.name,
           lastMessageTime: chat.last_message_time,
@@ -27,17 +27,17 @@ export class ChatMapper {
           limit: response.results.pagination.limit,
           offset: response.results.pagination.offset,
           total: response.results.pagination.total,
-        }
-      }
+        },
+      },
     };
   }
 
-  toChatMessagesResponseDto(response: ChatMessagesResponse): ChatMessagesResponseDto {
+  public toChatMessagesResponseDto(response: ChatMessagesResponse): ChatMessagesResponseDto {
     return {
       code: response.code,
       message: response.message,
       results: {
-        data: response.results.data.map(msg => ({
+        data: response.results.data.map((msg) => ({
           id: msg.id,
           chatJid: msg.chat_jid,
           senderJid: msg.sender_jid,
@@ -63,12 +63,12 @@ export class ChatMapper {
           ephemeralExpiration: response.results.chat_info.ephemeral_expiration,
           createdAt: response.results.chat_info.created_at,
           updatedAt: response.results.chat_info.updated_at,
-        }
-      }
+        },
+      },
     };
   }
 
-  toLabelChatResponseDto(response: LabelChatResponse): LabelChatResponseDto {
+  public toLabelChatResponseDto(response: LabelChatResponse): LabelChatResponseDto {
     return {
       code: response.code,
       message: response.message,
@@ -78,11 +78,11 @@ export class ChatMapper {
         chatJid: response.results.chat_jid,
         labelId: response.results.label_id,
         labeled: response.results.labeled,
-      }
+      },
     };
   }
 
-  toPinChatResponseDto(response: PinChatResponse): PinChatResponseDto {
+  public toPinChatResponseDto(response: PinChatResponse): PinChatResponseDto {
     return {
       code: response.code,
       message: response.message,
@@ -91,7 +91,7 @@ export class ChatMapper {
         message: response.results.message,
         chatJid: response.results.chat_jid,
         pinned: response.results.pinned,
-      }
+      },
     };
   }
 }

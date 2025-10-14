@@ -14,7 +14,7 @@ import {
   MessageUpdateDto,
   MessageReadDto,
   MessageStarDto,
-  MessageUnstarDto
+  MessageUnstarDto,
 } from './message.types';
 
 export class MessageMapper {
@@ -22,21 +22,21 @@ export class MessageMapper {
   // Request Mappers
   /////////////////////////////////////////////////////////////////////////////
 
-  toMessageRevokeRequest(dto: MessageRevokeDto): MessageRevokeRequest {
+  public toMessageRevokeRequest(dto: MessageRevokeDto): MessageRevokeRequest {
     return {
       message_id: dto.messageId,
       phone: dto.phone,
     };
   }
 
-  toMessageDeleteRequest(dto: MessageDeleteDto): MessageDeleteRequest {
+  public toMessageDeleteRequest(dto: MessageDeleteDto): MessageDeleteRequest {
     return {
       message_id: dto.messageId,
       phone: dto.phone,
     };
   }
 
-  toMessageReactRequest(dto: MessageReactDto): MessageReactRequest {
+  public toMessageReactRequest(dto: MessageReactDto): MessageReactRequest {
     return {
       message_id: dto.messageId,
       phone: dto.phone,
@@ -44,7 +44,7 @@ export class MessageMapper {
     };
   }
 
-  toMessageUpdateRequest(dto: MessageUpdateDto): MessageUpdateRequest {
+  public toMessageUpdateRequest(dto: MessageUpdateDto): MessageUpdateRequest {
     return {
       message_id: dto.messageId,
       phone: dto.phone,
@@ -52,21 +52,21 @@ export class MessageMapper {
     };
   }
 
-  toMessageReadRequest(dto: MessageReadDto): MessageReadRequest {
+  public toMessageReadRequest(dto: MessageReadDto): MessageReadRequest {
     return {
       message_id: dto.messageId,
       phone: dto.phone,
     };
   }
 
-  toMessageStarRequest(dto: MessageStarDto): MessageStarRequest {
+  public toMessageStarRequest(dto: MessageStarDto): MessageStarRequest {
     return {
       message_id: dto.messageId,
       phone: dto.phone,
     };
   }
 
-  toMessageUnstarRequest(dto: MessageUnstarDto): MessageUnstarRequest {
+  public toMessageUnstarRequest(dto: MessageUnstarDto): MessageUnstarRequest {
     return {
       message_id: dto.messageId,
       phone: dto.phone,
@@ -77,7 +77,7 @@ export class MessageMapper {
   // Response Mapper
   /////////////////////////////////////////////////////////////////////////////
 
-  toMessageResponseDto(response: MessageResponse): MessageResponseDto {
+  public toMessageResponseDto(response: MessageResponse): MessageResponseDto {
     return {
       code: response.code,
       message: response.message,

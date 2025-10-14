@@ -7,17 +7,17 @@ import { CamelCasedPropertiesDeep } from 'type-fest';
 export type SendRequest = {
   phone: string;
   is_forwarded: boolean;
-}
+};
 
 export type SendRequestWithCaption = SendRequest & {
   caption?: string;
-}
+};
 
 export type SendMessageRequest = SendRequest & {
   message: string;
   reply_message_id?: string;
   duration?: number;
-}
+};
 
 ///////////////////////////////////////////////////////////////////////////////
 // Send Message
@@ -33,19 +33,19 @@ export type SendImageBaseRequest = SendRequestWithCaption & {
   view_once: boolean;
   compress: boolean;
   duration?: number;
-}
+};
 
 export type SendImageBaseDto = CamelCasedPropertiesDeep<SendImageBaseRequest>;
 
 export type SendImageByBlobRequest = SendImageBaseRequest & {
   image: Blob;
-}
+};
 
 export type SendImageByBlobDto = CamelCasedPropertiesDeep<SendImageByBlobRequest>;
 
 export type SendImageByUrlRequest = SendImageBaseRequest & {
   image_url: string;
-}
+};
 
 export type SendImageByUrlDto = CamelCasedPropertiesDeep<SendImageByUrlRequest>;
 
@@ -56,7 +56,7 @@ export type SendImageRequest = SendRequestWithCaption & {
   compress?: boolean;
   duration?: number;
   is_forwarded?: boolean;
-}
+};
 
 export type SendImageDto = CamelCasedPropertiesDeep<SendImageRequest>;
 
@@ -67,7 +67,7 @@ export type SendImageDto = CamelCasedPropertiesDeep<SendImageRequest>;
 export type SendAudioBaseRequest = SendRequest & {
   is_forwarded?: boolean;
   duration?: number;
-}
+};
 
 export type SendAudioBaseDto = CamelCasedPropertiesDeep<SendAudioBaseRequest>;
 
@@ -75,7 +75,7 @@ export type SendAudioByBlobRequest = SendRequest & {
   audio: Blob;
   is_forwarded?: boolean;
   duration?: number;
-}
+};
 
 export type SendAudioByBlobDto = CamelCasedPropertiesDeep<SendAudioByBlobRequest>;
 
@@ -83,7 +83,7 @@ export type SendAudioByUrlRequest = SendRequest & {
   audio_url: string;
   is_forwarded?: boolean;
   duration?: number;
-}
+};
 
 export type SendAudioByUrlDto = CamelCasedPropertiesDeep<SendAudioByUrlRequest>;
 
@@ -95,7 +95,7 @@ export type SendFileByBlobRequest = SendRequestWithCaption & {
   file: Blob;
   is_forwarded?: boolean;
   duration?: number;
-}
+};
 
 export type SendFileByBlobDto = CamelCasedPropertiesDeep<SendFileByBlobRequest>;
 
@@ -103,7 +103,7 @@ type SendStickerBaseRequest = {
   phone: string;
   duration?: number;
   is_forwarded?: boolean;
-}
+};
 
 export type SendStickerByBlobRequest = SendStickerBaseRequest & {
   sticker: Blob;
@@ -126,19 +126,19 @@ export type SendVideoBaseRequest = SendRequestWithCaption & {
   compress?: boolean;
   duration?: number;
   is_forwarded?: boolean;
-}
+};
 
 export type SendVideoBaseDto = CamelCasedPropertiesDeep<SendVideoBaseRequest>;
 
 export type SendVideoByBlobRequest = SendVideoBaseRequest & {
   video: Blob;
-}
+};
 
 export type SendVideoByBlobDto = CamelCasedPropertiesDeep<SendVideoByBlobRequest>;
 
 export type SendVideoByUrlRequest = SendVideoBaseRequest & {
   video_url: string;
-}
+};
 
 export type SendVideoByUrlDto = CamelCasedPropertiesDeep<SendVideoByUrlRequest>;
 
@@ -152,7 +152,7 @@ export type SendContactRequest = {
   contact_phone: string;
   is_forwarded?: boolean;
   duration?: number;
-}
+};
 
 export type SendContactDto = CamelCasedPropertiesDeep<SendContactRequest>;
 
@@ -166,7 +166,7 @@ export type SendLinkRequest = {
   caption?: string;
   is_forwarded?: boolean;
   duration?: number;
-}
+};
 
 export type SendLinkDto = CamelCasedPropertiesDeep<SendLinkRequest>;
 
@@ -180,7 +180,7 @@ export type SendLocationRequest = {
   longitude: string;
   is_forwarded?: boolean;
   duration?: number;
-}
+};
 
 export type SendLocationDto = CamelCasedPropertiesDeep<SendLocationRequest>;
 
@@ -194,7 +194,7 @@ export type SendPollRequest = {
   options: string[];
   max_answer: number;
   duration?: number;
-}
+};
 
 export type SendPollDto = CamelCasedPropertiesDeep<SendPollRequest>;
 
@@ -205,7 +205,7 @@ export type SendPollDto = CamelCasedPropertiesDeep<SendPollRequest>;
 export type SendPresenceRequest = {
   type: 'available' | 'unavailable';
   is_forwarded?: boolean;
-}
+};
 
 export type SendPresenceDto = CamelCasedPropertiesDeep<SendPresenceRequest>;
 
@@ -216,7 +216,7 @@ export type SendPresenceDto = CamelCasedPropertiesDeep<SendPresenceRequest>;
 export type SendChatPresenceRequest = {
   phone: string;
   action: 'start' | 'stop';
-}
+};
 
 export type SendChatPresenceDto = CamelCasedPropertiesDeep<SendChatPresenceRequest>;
 
@@ -231,7 +231,6 @@ export type SendResponse = {
     message_id: string;
     status: string;
   };
-}
+};
 
 export type SendResponseDto = CamelCasedPropertiesDeep<SendResponse>;
-
