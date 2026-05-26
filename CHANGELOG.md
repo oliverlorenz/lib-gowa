@@ -1,0 +1,32 @@
+## 1.0.0 (2026-05-26)
+
+### ⚠ BREAKING CHANGES
+
+* The XxxApi intermediate classes have been removed. Services
+now accept AxiosInstance directly and make HTTP calls inline. The static
+factory method has been renamed from createInstance() to create().
+
+Migration:
+- Replace `new XxxService(new XxxApi(axios))` with `XxxService.create(axios)`
+- Replace `XxxService.createInstance(axios)` with `XxxService.create(axios)`
+
+New features:
+- DeviceService: full multi-device management (GoWA v8+) with 9 endpoints
+- AppService.getStatus(): GET /app/status
+- ChatService.archiveChat(): POST /chat/{jid}/archive
+- ChatService.setDisappearingTimer(): POST /chat/{jid}/disappearing
+- MessageService.downloadMessageMedia(): GET /message/{id}/download
+- SendMessageDto.mentions: ghost mentions support (@everyone)
+- SendVideoDto.gifPlayback: GIF playback mode for videos
+
+Tooling:
+- Migrate to semantic-release (replaces release-drafter)
+- Add PR title check workflow
+- Add release workflow
+- Add CLAUDE.md project documentation
+
+Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+
+### Features
+
+* remove HTTP API layer, add DeviceService, implement missing endpoints ([e51dae5](https://github.com/oliverlorenz/lib-gowa/commit/e51dae53485c5affc244c981faffc993e56f05a5))
