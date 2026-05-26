@@ -123,4 +123,5 @@ export type ChatMessagesResponseDto = CamelCasedPropertiesDeep<ChatMessagesRespo
 export type LabelChatResponseDto = CamelCasedPropertiesDeep<LabelChatResponse>;
 export type PinChatResponseDto = CamelCasedPropertiesDeep<PinChatResponse>;
 export type ArchiveChatResponseDto = CamelCasedPropertiesDeep<ArchiveChatResponse>;
-export type SetDisappearingTimerResponseDto = CamelCasedPropertiesDeep<SetDisappearingTimerResponse>;
+export type SetDisappearingTimerResponseDto =
+  CamelCasedPropertiesDeep<SetDisappearingTimerResponse>;

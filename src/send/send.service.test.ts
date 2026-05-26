@@ -54,7 +54,9 @@ describe('GowaSendService', () => {
     axiosMock.post.mockResolvedValueOnce({} as any);
     mapperMock.toSendMessageRequest.mockReturnValueOnce(mockSendMessageRequest);
     mapperMock.toSendResponseDto.mockReturnValueOnce(undefined as any);
-    await expect(service.sendMessageOrFail(mockSendMessageDto)).rejects.toThrow('Send message failed');
+    await expect(service.sendMessageOrFail(mockSendMessageDto)).rejects.toThrow(
+      'Send message failed',
+    );
   });
 
   // Send Image By Blob
@@ -76,7 +78,9 @@ describe('GowaSendService', () => {
     axiosMock.post.mockResolvedValueOnce({} as any);
     mapperMock.toSendImageByBlobRequest.mockReturnValueOnce(new FormData());
     mapperMock.toSendResponseDto.mockReturnValueOnce(undefined as any);
-    await expect(service.sendImageByBlobOrFail(mockSendImageByBlobDto)).rejects.toThrow('Send image by blob failed');
+    await expect(service.sendImageByBlobOrFail(mockSendImageByBlobDto)).rejects.toThrow(
+      'Send image by blob failed',
+    );
   });
 
   // Send Image By Url
@@ -98,7 +102,9 @@ describe('GowaSendService', () => {
     axiosMock.post.mockResolvedValueOnce({} as any);
     mapperMock.toSendImageByUrlRequest.mockReturnValueOnce(new FormData());
     mapperMock.toSendResponseDto.mockReturnValueOnce(undefined as any);
-    await expect(service.sendImageByUrlOrFail(mockSendImageByUrlDto)).rejects.toThrow('Send image by URL failed');
+    await expect(service.sendImageByUrlOrFail(mockSendImageByUrlDto)).rejects.toThrow(
+      'Send image by URL failed',
+    );
   });
 
   // Send Audio By Blob
@@ -120,7 +126,9 @@ describe('GowaSendService', () => {
     axiosMock.post.mockResolvedValueOnce({} as any);
     mapperMock.toSendAudioByBlobRequest.mockReturnValueOnce(new FormData());
     mapperMock.toSendResponseDto.mockReturnValueOnce(undefined as any);
-    await expect(service.sendAudioByBlobOrFail(mockSendAudioByBlobDto)).rejects.toThrow('Send audio by blob failed');
+    await expect(service.sendAudioByBlobOrFail(mockSendAudioByBlobDto)).rejects.toThrow(
+      'Send audio by blob failed',
+    );
   });
 
   // Send Audio By Url
@@ -142,7 +150,9 @@ describe('GowaSendService', () => {
     axiosMock.post.mockResolvedValueOnce({} as any);
     mapperMock.toSendAudioByUrlRequest.mockReturnValueOnce(new FormData());
     mapperMock.toSendResponseDto.mockReturnValueOnce(undefined as any);
-    await expect(service.sendAudioByUrlOrFail(mockSendAudioByUrlDto)).rejects.toThrow('Send audio by URL failed');
+    await expect(service.sendAudioByUrlOrFail(mockSendAudioByUrlDto)).rejects.toThrow(
+      'Send audio by URL failed',
+    );
   });
 
   // Send File By Blob
@@ -164,7 +174,9 @@ describe('GowaSendService', () => {
     axiosMock.post.mockResolvedValueOnce({} as any);
     mapperMock.toSendFileByBlobRequest.mockReturnValueOnce(new FormData());
     mapperMock.toSendResponseDto.mockReturnValueOnce(undefined as any);
-    await expect(service.sendFileByBlobOrFail(mockSendFileByBlobDto)).rejects.toThrow('Send file by blob failed');
+    await expect(service.sendFileByBlobOrFail(mockSendFileByBlobDto)).rejects.toThrow(
+      'Send file by blob failed',
+    );
   });
 
   // Send Sticker By Blob
@@ -186,7 +198,9 @@ describe('GowaSendService', () => {
     axiosMock.post.mockResolvedValueOnce({} as any);
     mapperMock.toSendStickerByBlobRequest.mockReturnValueOnce(new FormData());
     mapperMock.toSendResponseDto.mockReturnValueOnce(undefined as any);
-    await expect(service.sendStickerByBlobOrFail(mockSendStickerByBlobDto)).rejects.toThrow('Send sticker by blob failed');
+    await expect(service.sendStickerByBlobOrFail(mockSendStickerByBlobDto)).rejects.toThrow(
+      'Send sticker by blob failed',
+    );
   });
 
   // Send Sticker By Url
@@ -208,7 +222,9 @@ describe('GowaSendService', () => {
     axiosMock.post.mockResolvedValueOnce({} as any);
     mapperMock.toSendStickerByUrlRequest.mockReturnValueOnce(new FormData());
     mapperMock.toSendResponseDto.mockReturnValueOnce(undefined as any);
-    await expect(service.sendStickerByUrlOrFail(mockSendStickerByUrlDto)).rejects.toThrow('Send sticker by URL failed');
+    await expect(service.sendStickerByUrlOrFail(mockSendStickerByUrlDto)).rejects.toThrow(
+      'Send sticker by URL failed',
+    );
   });
 
   // Send Video By Blob
@@ -230,7 +246,9 @@ describe('GowaSendService', () => {
     axiosMock.post.mockResolvedValueOnce({} as any);
     mapperMock.toSendVideoByBlobRequest.mockReturnValueOnce(new FormData());
     mapperMock.toSendResponseDto.mockReturnValueOnce(undefined as any);
-    await expect(service.sendVideoByBlobOrFail(mockSendVideoByBlobDto)).rejects.toThrow('Send video by blob failed');
+    await expect(service.sendVideoByBlobOrFail(mockSendVideoByBlobDto)).rejects.toThrow(
+      'Send video by blob failed',
+    );
   });
 
   // Send Video By Url
@@ -252,7 +270,9 @@ describe('GowaSendService', () => {
     axiosMock.post.mockResolvedValueOnce({} as any);
     mapperMock.toSendVideoByUrlRequest.mockReturnValueOnce(new FormData());
     mapperMock.toSendResponseDto.mockReturnValueOnce(undefined as any);
-    await expect(service.sendVideoByUrlOrFail(mockSendVideoByUrlDto)).rejects.toThrow('Send video by URL failed');
+    await expect(service.sendVideoByUrlOrFail(mockSendVideoByUrlDto)).rejects.toThrow(
+      'Send video by URL failed',
+    );
   });
 
   // Send Contact
@@ -292,7 +312,9 @@ describe('GowaSendService', () => {
       duration: 10,
     });
     mapperMock.toSendResponseDto.mockReturnValueOnce(undefined as any);
-    await expect(service.sendContactOrFail(mockSendContactDto)).rejects.toThrow('Send contact failed');
+    await expect(service.sendContactOrFail(mockSendContactDto)).rejects.toThrow(
+      'Send contact failed',
+    );
   });
 
   // Send Link
@@ -336,7 +358,9 @@ describe('GowaSendService', () => {
     axiosMock.post.mockResolvedValueOnce({} as any);
     mapperMock.toSendLocationRequest.mockReturnValueOnce(mockSendLocationDto);
     mapperMock.toSendResponseDto.mockReturnValueOnce(undefined as any);
-    await expect(service.sendLocationOrFail(mockSendLocationDto)).rejects.toThrow('Send location failed');
+    await expect(service.sendLocationOrFail(mockSendLocationDto)).rejects.toThrow(
+      'Send location failed',
+    );
   });
 
   // Send Poll
@@ -398,7 +422,9 @@ describe('GowaSendService', () => {
     axiosMock.post.mockResolvedValueOnce({} as any);
     mapperMock.toSendPresenceRequest.mockReturnValueOnce(mockSendPresenceDto);
     mapperMock.toSendResponseDto.mockReturnValueOnce(undefined as any);
-    await expect(service.sendPresenceOrFail(mockSendPresenceDto)).rejects.toThrow('Send presence failed');
+    await expect(service.sendPresenceOrFail(mockSendPresenceDto)).rejects.toThrow(
+      'Send presence failed',
+    );
   });
 
   // Send Chat Presence
@@ -420,7 +446,9 @@ describe('GowaSendService', () => {
     axiosMock.post.mockResolvedValueOnce({} as any);
     mapperMock.toSendChatPresenceRequest.mockReturnValueOnce(mockSendChatPresenceDto);
     mapperMock.toSendResponseDto.mockReturnValueOnce(undefined as any);
-    await expect(service.sendChatPresenceOrFail(mockSendChatPresenceDto)).rejects.toThrow('Send chat presence failed');
+    await expect(service.sendChatPresenceOrFail(mockSendChatPresenceDto)).rejects.toThrow(
+      'Send chat presence failed',
+    );
   });
 
   describe('create', () => {

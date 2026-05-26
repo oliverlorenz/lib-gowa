@@ -147,9 +147,7 @@ export class ChatService {
       `/chat/${chatJid}/disappearing`,
       payload,
     );
-    return response.data
-      ? this.mapper.toSetDisappearingTimerResponseDto(response.data)
-      : undefined;
+    return response.data ? this.mapper.toSetDisappearingTimerResponseDto(response.data) : undefined;
   }
 
   public async setDisappearingTimerOrFail(

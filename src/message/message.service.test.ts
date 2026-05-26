@@ -36,7 +36,11 @@ describe('MessageService', () => {
     });
     const dto = { messageId: 'msg1', phone: '1234567890' };
     const result = await service.revokeMessage(dto);
-    expect(result).toEqual({ code: '200', message: 'ok', results: { messageId: 'msg1', status: 'success' } });
+    expect(result).toEqual({
+      code: '200',
+      message: 'ok',
+      results: { messageId: 'msg1', status: 'success' },
+    });
   });
   it('revokeMessageOrFail returns MessageResponseDto', async () => {
     axiosMock.post.mockResolvedValueOnce({ data: mockMessageResponse } as any);
@@ -48,7 +52,11 @@ describe('MessageService', () => {
     });
     const dto = { messageId: 'msg1', phone: '1234567890' };
     const result = await service.revokeMessageOrFail(dto);
-    expect(result).toEqual({ code: '200', message: 'ok', results: { messageId: 'msg1', status: 'success' } });
+    expect(result).toEqual({
+      code: '200',
+      message: 'ok',
+      results: { messageId: 'msg1', status: 'success' },
+    });
   });
   it('revokeMessageOrFail throws error if undefined', async () => {
     axiosMock.post.mockResolvedValueOnce({} as any);
@@ -69,7 +77,11 @@ describe('MessageService', () => {
     });
     const dto = { messageId: 'msg1', phone: '1234567890' };
     const result = await service.deleteMessage(dto);
-    expect(result).toEqual({ code: '200', message: 'ok', results: { messageId: 'msg1', status: 'success' } });
+    expect(result).toEqual({
+      code: '200',
+      message: 'ok',
+      results: { messageId: 'msg1', status: 'success' },
+    });
   });
   it('deleteMessageOrFail returns MessageResponseDto', async () => {
     axiosMock.post.mockResolvedValueOnce({ data: mockMessageResponse } as any);
@@ -81,7 +93,11 @@ describe('MessageService', () => {
     });
     const dto = { messageId: 'msg1', phone: '1234567890' };
     const result = await service.deleteMessageOrFail(dto);
-    expect(result).toEqual({ code: '200', message: 'ok', results: { messageId: 'msg1', status: 'success' } });
+    expect(result).toEqual({
+      code: '200',
+      message: 'ok',
+      results: { messageId: 'msg1', status: 'success' },
+    });
   });
   it('deleteMessageOrFail throws error if undefined', async () => {
     axiosMock.post.mockResolvedValueOnce({} as any);
@@ -102,7 +118,11 @@ describe('MessageService', () => {
     });
     const dto = { messageId: 'msg1', phone: '1234567890', emoji: '👍' };
     const result = await service.reactMessage(dto);
-    expect(result).toEqual({ code: '200', message: 'ok', results: { messageId: 'msg1', status: 'success' } });
+    expect(result).toEqual({
+      code: '200',
+      message: 'ok',
+      results: { messageId: 'msg1', status: 'success' },
+    });
   });
   it('reactMessageOrFail returns MessageResponseDto', async () => {
     axiosMock.post.mockResolvedValueOnce({ data: mockMessageResponse } as any);
@@ -114,7 +134,11 @@ describe('MessageService', () => {
     });
     const dto = { messageId: 'msg1', phone: '1234567890', emoji: '👍' };
     const result = await service.reactMessageOrFail(dto);
-    expect(result).toEqual({ code: '200', message: 'ok', results: { messageId: 'msg1', status: 'success' } });
+    expect(result).toEqual({
+      code: '200',
+      message: 'ok',
+      results: { messageId: 'msg1', status: 'success' },
+    });
   });
   it('reactMessageOrFail throws error if undefined', async () => {
     axiosMock.post.mockResolvedValueOnce({} as any);
@@ -135,7 +159,11 @@ describe('MessageService', () => {
     });
     const dto = { messageId: 'msg1', phone: '1234567890', message: 'Updated message' };
     const result = await service.updateMessage(dto);
-    expect(result).toEqual({ code: '200', message: 'ok', results: { messageId: 'msg1', status: 'success' } });
+    expect(result).toEqual({
+      code: '200',
+      message: 'ok',
+      results: { messageId: 'msg1', status: 'success' },
+    });
   });
   it('updateMessageOrFail returns MessageResponseDto', async () => {
     axiosMock.post.mockResolvedValueOnce({ data: mockMessageResponse } as any);
@@ -147,7 +175,11 @@ describe('MessageService', () => {
     });
     const dto = { messageId: 'msg1', phone: '1234567890', message: 'Updated message' };
     const result = await service.updateMessageOrFail(dto);
-    expect(result).toEqual({ code: '200', message: 'ok', results: { messageId: 'msg1', status: 'success' } });
+    expect(result).toEqual({
+      code: '200',
+      message: 'ok',
+      results: { messageId: 'msg1', status: 'success' },
+    });
   });
   it('updateMessageOrFail throws error if undefined', async () => {
     axiosMock.post.mockResolvedValueOnce({} as any);
@@ -168,7 +200,11 @@ describe('MessageService', () => {
     });
     const dto = { messageId: 'msg1', phone: '1234567890' };
     const result = await service.readMessage(dto);
-    expect(result).toEqual({ code: '200', message: 'ok', results: { messageId: 'msg1', status: 'success' } });
+    expect(result).toEqual({
+      code: '200',
+      message: 'ok',
+      results: { messageId: 'msg1', status: 'success' },
+    });
   });
   it('readMessageOrFail returns MessageResponseDto', async () => {
     axiosMock.post.mockResolvedValueOnce({ data: mockMessageResponse } as any);
@@ -180,7 +216,11 @@ describe('MessageService', () => {
     });
     const dto = { messageId: 'msg1', phone: '1234567890' };
     const result = await service.readMessageOrFail(dto);
-    expect(result).toEqual({ code: '200', message: 'ok', results: { messageId: 'msg1', status: 'success' } });
+    expect(result).toEqual({
+      code: '200',
+      message: 'ok',
+      results: { messageId: 'msg1', status: 'success' },
+    });
   });
   it('readMessageOrFail throws error if undefined', async () => {
     axiosMock.post.mockResolvedValueOnce({} as any);
@@ -201,7 +241,11 @@ describe('MessageService', () => {
     });
     const dto = { messageId: 'msg1', phone: '1234567890' };
     const result = await service.starMessage(dto);
-    expect(result).toEqual({ code: '200', message: 'ok', results: { messageId: 'msg1', status: 'success' } });
+    expect(result).toEqual({
+      code: '200',
+      message: 'ok',
+      results: { messageId: 'msg1', status: 'success' },
+    });
   });
   it('starMessageOrFail returns MessageResponseDto', async () => {
     axiosMock.post.mockResolvedValueOnce({ data: mockMessageResponse } as any);
@@ -213,7 +257,11 @@ describe('MessageService', () => {
     });
     const dto = { messageId: 'msg1', phone: '1234567890' };
     const result = await service.starMessageOrFail(dto);
-    expect(result).toEqual({ code: '200', message: 'ok', results: { messageId: 'msg1', status: 'success' } });
+    expect(result).toEqual({
+      code: '200',
+      message: 'ok',
+      results: { messageId: 'msg1', status: 'success' },
+    });
   });
   it('starMessageOrFail throws error if undefined', async () => {
     axiosMock.post.mockResolvedValueOnce({} as any);
@@ -234,7 +282,11 @@ describe('MessageService', () => {
     });
     const dto = { messageId: 'msg1', phone: '1234567890' };
     const result = await service.unstarMessage(dto);
-    expect(result).toEqual({ code: '200', message: 'ok', results: { messageId: 'msg1', status: 'success' } });
+    expect(result).toEqual({
+      code: '200',
+      message: 'ok',
+      results: { messageId: 'msg1', status: 'success' },
+    });
   });
   it('unstarMessageOrFail returns MessageResponseDto', async () => {
     axiosMock.post.mockResolvedValueOnce({ data: mockMessageResponse } as any);
@@ -246,7 +298,11 @@ describe('MessageService', () => {
     });
     const dto = { messageId: 'msg1', phone: '1234567890' };
     const result = await service.unstarMessageOrFail(dto);
-    expect(result).toEqual({ code: '200', message: 'ok', results: { messageId: 'msg1', status: 'success' } });
+    expect(result).toEqual({
+      code: '200',
+      message: 'ok',
+      results: { messageId: 'msg1', status: 'success' },
+    });
   });
   it('unstarMessageOrFail throws error if undefined', async () => {
     axiosMock.post.mockResolvedValueOnce({} as any);

@@ -244,7 +244,10 @@ describe('GowaGroupService', () => {
         message: 'ok',
         results: [{ participant: 'jid1', status: 'added', message: 'ok' }],
       });
-      const result = await service.addParticipantToGroup({ groupId: 'group1', participants: ['jid1'] });
+      const result = await service.addParticipantToGroup({
+        groupId: 'group1',
+        participants: ['jid1'],
+      });
       expect(result).toEqual({
         code: '200',
         message: 'ok',
@@ -258,7 +261,10 @@ describe('GowaGroupService', () => {
         message: 'ok',
         results: [{ participant: 'jid1', status: 'added', message: 'ok' }],
       });
-      const result = await service.addParticipantToGroupOrFail({ groupId: 'group1', participants: ['jid1'] });
+      const result = await service.addParticipantToGroupOrFail({
+        groupId: 'group1',
+        participants: ['jid1'],
+      });
       expect(result).toEqual({
         code: '200',
         message: 'ok',
@@ -284,7 +290,9 @@ describe('GowaGroupService', () => {
     it('exportGroupParticipantsOrFail returns Blob', async () => {
       const blob = new Blob(['test']);
       axiosMock.get.mockResolvedValueOnce({ data: blob } as any);
-      const result = await service.exportGroupParticipantsOrFail(mockExportGroupParticipantsRequest);
+      const result = await service.exportGroupParticipantsOrFail(
+        mockExportGroupParticipantsRequest,
+      );
       expect(result).toBe(blob);
     });
     it('exportGroupParticipantsOrFail throws error if undefined', async () => {
@@ -303,7 +311,10 @@ describe('GowaGroupService', () => {
         message: 'ok',
         results: [{ participant: 'jid1', status: 'removed', message: 'ok' }],
       });
-      const result = await service.removeParticipantFromGroup({ groupId: 'group1', participants: ['jid1'] });
+      const result = await service.removeParticipantFromGroup({
+        groupId: 'group1',
+        participants: ['jid1'],
+      });
       expect(result).toEqual({
         code: '200',
         message: 'ok',
@@ -317,7 +328,10 @@ describe('GowaGroupService', () => {
         message: 'ok',
         results: [{ participant: 'jid1', status: 'removed', message: 'ok' }],
       });
-      const result = await service.removeParticipantFromGroupOrFail({ groupId: 'group1', participants: ['jid1'] });
+      const result = await service.removeParticipantFromGroupOrFail({
+        groupId: 'group1',
+        participants: ['jid1'],
+      });
       expect(result).toEqual({
         code: '200',
         message: 'ok',
@@ -341,7 +355,10 @@ describe('GowaGroupService', () => {
         message: 'ok',
         results: [{ participant: 'jid1', status: 'promoted', message: 'ok' }],
       });
-      const result = await service.promoteParticipantToAdmin({ groupId: 'group1', participants: ['jid1'] });
+      const result = await service.promoteParticipantToAdmin({
+        groupId: 'group1',
+        participants: ['jid1'],
+      });
       expect(result).toEqual({
         code: '200',
         message: 'ok',
@@ -355,7 +372,10 @@ describe('GowaGroupService', () => {
         message: 'ok',
         results: [{ participant: 'jid1', status: 'promoted', message: 'ok' }],
       });
-      const result = await service.promoteParticipantToAdminOrFail({ groupId: 'group1', participants: ['jid1'] });
+      const result = await service.promoteParticipantToAdminOrFail({
+        groupId: 'group1',
+        participants: ['jid1'],
+      });
       expect(result).toEqual({
         code: '200',
         message: 'ok',
@@ -379,7 +399,10 @@ describe('GowaGroupService', () => {
         message: 'ok',
         results: [{ participant: 'jid1', status: 'demoted', message: 'ok' }],
       });
-      const result = await service.demoteParticipantToMember({ groupId: 'group1', participants: ['jid1'] });
+      const result = await service.demoteParticipantToMember({
+        groupId: 'group1',
+        participants: ['jid1'],
+      });
       expect(result).toEqual({
         code: '200',
         message: 'ok',
@@ -393,7 +416,10 @@ describe('GowaGroupService', () => {
         message: 'ok',
         results: [{ participant: 'jid1', status: 'demoted', message: 'ok' }],
       });
-      const result = await service.demoteParticipantToMemberOrFail({ groupId: 'group1', participants: ['jid1'] });
+      const result = await service.demoteParticipantToMemberOrFail({
+        groupId: 'group1',
+        participants: ['jid1'],
+      });
       expect(result).toEqual({
         code: '200',
         message: 'ok',
@@ -516,7 +542,9 @@ describe('GowaGroupService', () => {
         message: 'ok',
         results: { data: [{ jid: 'jid1', requestedAt: '2025-10-14T00:00:00Z' }] },
       });
-      const result = await service.getGroupParticipantRequests(mockGetGroupParticipantRequestsRequest);
+      const result = await service.getGroupParticipantRequests(
+        mockGetGroupParticipantRequestsRequest,
+      );
       expect(result).toEqual({
         code: '200',
         message: 'ok',
@@ -532,7 +560,9 @@ describe('GowaGroupService', () => {
         message: 'ok',
         results: { data: [{ jid: 'jid1', requestedAt: '2025-10-14T00:00:00Z' }] },
       });
-      const result = await service.getGroupParticipantRequestsOrFail(mockGetGroupParticipantRequestsRequest);
+      const result = await service.getGroupParticipantRequestsOrFail(
+        mockGetGroupParticipantRequestsRequest,
+      );
       expect(result).toEqual({
         code: '200',
         message: 'ok',
@@ -551,12 +581,16 @@ describe('GowaGroupService', () => {
   describe('approveGroupParticipantRequest', () => {
     it('returns GenericResponseDto', async () => {
       axiosMock.post.mockResolvedValueOnce({ data: { code: '200', message: 'ok' } } as any);
-      const result = await service.approveGroupParticipantRequest(mockApproveOrRejectParticipantRequest);
+      const result = await service.approveGroupParticipantRequest(
+        mockApproveOrRejectParticipantRequest,
+      );
       expect(result).toEqual({ code: '200', message: 'ok' });
     });
     it('approveGroupParticipantRequestOrFail returns GenericResponseDto', async () => {
       axiosMock.post.mockResolvedValueOnce({ data: { code: '200', message: 'ok' } } as any);
-      const result = await service.approveGroupParticipantRequestOrFail(mockApproveOrRejectParticipantRequest);
+      const result = await service.approveGroupParticipantRequestOrFail(
+        mockApproveOrRejectParticipantRequest,
+      );
       expect(result).toEqual({ code: '200', message: 'ok' });
     });
     it('approveGroupParticipantRequestOrFail throws error if undefined', async () => {
@@ -570,12 +604,16 @@ describe('GowaGroupService', () => {
   describe('rejectGroupParticipantRequest', () => {
     it('returns GenericResponseDto', async () => {
       axiosMock.post.mockResolvedValueOnce({ data: { code: '200', message: 'ok' } } as any);
-      const result = await service.rejectGroupParticipantRequest(mockApproveOrRejectParticipantRequest);
+      const result = await service.rejectGroupParticipantRequest(
+        mockApproveOrRejectParticipantRequest,
+      );
       expect(result).toEqual({ code: '200', message: 'ok' });
     });
     it('rejectGroupParticipantRequestOrFail returns GenericResponseDto', async () => {
       axiosMock.post.mockResolvedValueOnce({ data: { code: '200', message: 'ok' } } as any);
-      const result = await service.rejectGroupParticipantRequestOrFail(mockApproveOrRejectParticipantRequest);
+      const result = await service.rejectGroupParticipantRequestOrFail(
+        mockApproveOrRejectParticipantRequest,
+      );
       expect(result).toEqual({ code: '200', message: 'ok' });
     });
     it('rejectGroupParticipantRequestOrFail throws error if undefined', async () => {

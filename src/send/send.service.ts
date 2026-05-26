@@ -42,7 +42,10 @@ export class SendService {
   }
 
   public async sendImageByBlob(dto: SendImageByBlobDto): Promise<SendResponseDto | undefined> {
-    const response = await this.axios.post('/send/image', this.mapper.toSendImageByBlobRequest(dto));
+    const response = await this.axios.post(
+      '/send/image',
+      this.mapper.toSendImageByBlobRequest(dto),
+    );
     return response.data ? this.mapper.toSendResponseDto(response.data) : undefined;
   }
 
@@ -64,7 +67,10 @@ export class SendService {
   }
 
   public async sendAudioByBlob(dto: SendAudioByBlobDto): Promise<SendResponseDto | undefined> {
-    const response = await this.axios.post('/send/audio', this.mapper.toSendAudioByBlobRequest(dto));
+    const response = await this.axios.post(
+      '/send/audio',
+      this.mapper.toSendAudioByBlobRequest(dto),
+    );
     return response.data ? this.mapper.toSendResponseDto(response.data) : undefined;
   }
 
@@ -97,7 +103,10 @@ export class SendService {
   }
 
   public async sendStickerByBlob(dto: SendStickerByBlobDto): Promise<SendResponseDto | undefined> {
-    const response = await this.axios.post('/send/sticker', this.mapper.toSendStickerByBlobRequest(dto));
+    const response = await this.axios.post(
+      '/send/sticker',
+      this.mapper.toSendStickerByBlobRequest(dto),
+    );
     return response.data ? this.mapper.toSendResponseDto(response.data) : undefined;
   }
 
@@ -108,7 +117,10 @@ export class SendService {
   }
 
   public async sendStickerByUrl(dto: SendStickerByUrlDto): Promise<SendResponseDto | undefined> {
-    const response = await this.axios.post('/send/sticker', this.mapper.toSendStickerByUrlRequest(dto));
+    const response = await this.axios.post(
+      '/send/sticker',
+      this.mapper.toSendStickerByUrlRequest(dto),
+    );
     return response.data ? this.mapper.toSendResponseDto(response.data) : undefined;
   }
 
@@ -119,7 +131,10 @@ export class SendService {
   }
 
   public async sendVideoByBlob(dto: SendVideoByBlobDto): Promise<SendResponseDto | undefined> {
-    const response = await this.axios.post('/send/video', this.mapper.toSendVideoByBlobRequest(dto));
+    const response = await this.axios.post(
+      '/send/video',
+      this.mapper.toSendVideoByBlobRequest(dto),
+    );
     return response.data ? this.mapper.toSendResponseDto(response.data) : undefined;
   }
 
@@ -163,7 +178,10 @@ export class SendService {
   }
 
   public async sendLocation(dto: SendLocationDto): Promise<SendResponseDto | undefined> {
-    const response = await this.axios.post('/send/location', this.mapper.toSendLocationRequest(dto));
+    const response = await this.axios.post(
+      '/send/location',
+      this.mapper.toSendLocationRequest(dto),
+    );
     return response.data ? this.mapper.toSendResponseDto(response.data) : undefined;
   }
 
@@ -185,7 +203,10 @@ export class SendService {
   }
 
   public async sendPresence(dto: SendPresenceDto): Promise<SendResponseDto | undefined> {
-    const response = await this.axios.post('/send/presence', this.mapper.toSendPresenceRequest(dto));
+    const response = await this.axios.post(
+      '/send/presence',
+      this.mapper.toSendPresenceRequest(dto),
+    );
     return response.data ? this.mapper.toSendResponseDto(response.data) : undefined;
   }
 

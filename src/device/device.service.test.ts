@@ -100,12 +100,22 @@ describe('DeviceService', () => {
   it('addDevice returns DeviceAddResponseDto', async () => {
     axiosMock.post.mockResolvedValueOnce({ data: mockDeviceAddResponse } as any);
     const result = await service.addDevice('dev1');
-    expect(result).toEqual({ code: 'SUCCESS', message: 'ok', status: 200, results: mockDeviceInfoDto });
+    expect(result).toEqual({
+      code: 'SUCCESS',
+      message: 'ok',
+      status: 200,
+      results: mockDeviceInfoDto,
+    });
   });
   it('addDeviceOrFail returns DeviceAddResponseDto', async () => {
     axiosMock.post.mockResolvedValueOnce({ data: mockDeviceAddResponse } as any);
     const result = await service.addDeviceOrFail('dev1');
-    expect(result).toEqual({ code: 'SUCCESS', message: 'ok', status: 200, results: mockDeviceInfoDto });
+    expect(result).toEqual({
+      code: 'SUCCESS',
+      message: 'ok',
+      status: 200,
+      results: mockDeviceInfoDto,
+    });
   });
   it('addDeviceOrFail throws error if undefined', async () => {
     axiosMock.post.mockResolvedValueOnce({ data: undefined } as any);
@@ -116,14 +126,24 @@ describe('DeviceService', () => {
   it('getDevice returns DeviceInfoResponseDto', async () => {
     axiosMock.get.mockResolvedValueOnce({ data: mockDeviceInfoResponse } as any);
     const result = await service.getDevice('dev1');
-    expect(result).toEqual({ code: 'SUCCESS', message: 'ok', status: 200, results: mockDeviceInfoDto });
+    expect(result).toEqual({
+      code: 'SUCCESS',
+      message: 'ok',
+      status: 200,
+      results: mockDeviceInfoDto,
+    });
   });
   it('getDeviceOrFail returns DeviceInfoResponseDto', async () => {
     axiosMock.get.mockResolvedValueOnce({ data: mockDeviceInfoResponse } as any);
     const result = await service.getDeviceOrFail('dev1');
-    expect(result).toEqual({ code: 'SUCCESS', message: 'ok', status: 200, results: mockDeviceInfoDto });
+    expect(result).toEqual({
+      code: 'SUCCESS',
+      message: 'ok',
+      status: 200,
+      results: mockDeviceInfoDto,
+    });
   });
-  it("getDeviceOrFail throws error if undefined", async () => {
+  it('getDeviceOrFail throws error if undefined', async () => {
     axiosMock.get.mockResolvedValueOnce({ data: undefined } as any);
     await expect(service.getDeviceOrFail('dev1')).rejects.toThrow("Device not found: 'dev1'");
   });
@@ -139,7 +159,7 @@ describe('DeviceService', () => {
     const result = await service.removeDeviceOrFail('dev1');
     expect(result).toEqual(mockDeviceGenericResponse);
   });
-  it("removeDeviceOrFail throws error if undefined", async () => {
+  it('removeDeviceOrFail throws error if undefined', async () => {
     axiosMock.delete.mockResolvedValueOnce({ data: undefined } as any);
     await expect(service.removeDeviceOrFail('dev1')).rejects.toThrow(
       "Remove device failed: 'dev1'",
@@ -157,11 +177,9 @@ describe('DeviceService', () => {
     const result = await service.loginDeviceOrFail('dev1');
     expect(result).toEqual(mockDeviceGenericResponse);
   });
-  it("loginDeviceOrFail throws error if undefined", async () => {
+  it('loginDeviceOrFail throws error if undefined', async () => {
     axiosMock.get.mockResolvedValueOnce({ data: undefined } as any);
-    await expect(service.loginDeviceOrFail('dev1')).rejects.toThrow(
-      "Login device failed: 'dev1'",
-    );
+    await expect(service.loginDeviceOrFail('dev1')).rejects.toThrow("Login device failed: 'dev1'");
   });
 
   // loginDeviceWithCode
@@ -175,7 +193,7 @@ describe('DeviceService', () => {
     const result = await service.loginDeviceWithCodeOrFail('dev1', '628123456789');
     expect(result).toEqual(mockDeviceGenericResponse);
   });
-  it("loginDeviceWithCodeOrFail throws error if undefined", async () => {
+  it('loginDeviceWithCodeOrFail throws error if undefined', async () => {
     axiosMock.post.mockResolvedValueOnce({ data: undefined } as any);
     await expect(service.loginDeviceWithCodeOrFail('dev1', '628123456789')).rejects.toThrow(
       "Login device with code failed: 'dev1'",
@@ -193,7 +211,7 @@ describe('DeviceService', () => {
     const result = await service.logoutDeviceOrFail('dev1');
     expect(result).toEqual(mockDeviceGenericResponse);
   });
-  it("logoutDeviceOrFail throws error if undefined", async () => {
+  it('logoutDeviceOrFail throws error if undefined', async () => {
     axiosMock.post.mockResolvedValueOnce({ data: undefined } as any);
     await expect(service.logoutDeviceOrFail('dev1')).rejects.toThrow(
       "Logout device failed: 'dev1'",
@@ -211,7 +229,7 @@ describe('DeviceService', () => {
     const result = await service.reconnectDeviceOrFail('dev1');
     expect(result).toEqual(mockDeviceGenericResponse);
   });
-  it("reconnectDeviceOrFail throws error if undefined", async () => {
+  it('reconnectDeviceOrFail throws error if undefined', async () => {
     axiosMock.post.mockResolvedValueOnce({ data: undefined } as any);
     await expect(service.reconnectDeviceOrFail('dev1')).rejects.toThrow(
       "Reconnect device failed: 'dev1'",
@@ -239,7 +257,7 @@ describe('DeviceService', () => {
       results: { deviceId: 'dev1', isConnected: true, isLoggedIn: true },
     });
   });
-  it("getDeviceStatusOrFail throws error if undefined", async () => {
+  it('getDeviceStatusOrFail throws error if undefined', async () => {
     axiosMock.get.mockResolvedValueOnce({ data: undefined } as any);
     await expect(service.getDeviceStatusOrFail('dev1')).rejects.toThrow(
       "Get device status failed: 'dev1'",
