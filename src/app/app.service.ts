@@ -1,16 +1,21 @@
 import { AxiosInstance } from 'axios';
-import { AppApi } from './app.api';
-import { DeviceResponse, GenericResponse, LoginResponse, LoginWithCodeResponse } from './app.types';
+import {
+  AppStatusResponse,
+  DeviceResponse,
+  GenericResponse,
+  LoginResponse,
+  LoginWithCodeResponse,
+} from './app.types';
 
 export class AppService {
-  constructor(private readonly gowaApi: AppApi) {}
+  constructor(private readonly axios: AxiosInstance) {}
 
-  public static createInstance(axios: AxiosInstance): AppService {
-    return new AppService(new AppApi(axios));
+  public static create(axios: AxiosInstance): AppService {
+    return new AppService(axios);
   }
 
   public async login(): Promise<LoginResponse | undefined> {
-    const response = await this.gowaApi.login();
+    const response = await this.axios.get<LoginResponse>('/app/login');
     return response.data;
   }
 
@@ -21,7 +26,9 @@ export class AppService {
   }
 
   public async loginWithPairingCode(phone: string): Promise<LoginWithCodeResponse | undefined> {
-    const response = await this.gowaApi.loginWithPairingCode(phone);
+    const response = await this.axios.get<LoginWithCodeResponse>('/app/login-with-code', {
+      params: { phone },
+    });
     return response.data;
   }
 
@@ -32,7 +39,7 @@ export class AppService {
   }
 
   public async logout(): Promise<GenericResponse | undefined> {
-    const response = await this.gowaApi.logout();
+    const response = await this.axios.get<GenericResponse>('/app/logout');
     return response.data;
   }
 
@@ -43,7 +50,7 @@ export class AppService {
   }
 
   public async reconnect(): Promise<GenericResponse | undefined> {
-    const response = await this.gowaApi.reconnect();
+    const response = await this.axios.get<GenericResponse>('/app/reconnect');
     return response.data;
   }
 
@@ -54,14 +61,24 @@ export class AppService {
   }
 
   public async getListOfConnectedDevices(): Promise<DeviceResponse | undefined> {
-    const response = await this.gowaApi.getListOfConnectedDevices();
-    /* istanbul ignore next */
-    return response?.data;
+    const response = await this.axios.get<DeviceResponse>('/app/devices');
+    return response.data;
   }
 
   public async getListOfConnectedDevicesOrFail(): Promise<DeviceResponse> {
     const result = await this.getListOfConnectedDevices();
     if (!result) throw new Error('No connected devices found');
+    return result;
+  }
+
+  public async getStatus(): Promise<AppStatusResponse | undefined> {
+    const response = await this.axios.get<AppStatusResponse>('/app/status');
+    return response.data;
+  }
+
+  public async getStatusOrFail(): Promise<AppStatusResponse> {
+    const result = await this.getStatus();
+    if (!result) throw new Error('Get status failed');
     return result;
   }
 }

@@ -1,4 +1,5 @@
 import {
+  MessageDownloadResponse,
   MessageRevokeRequest,
   MessageDeleteRequest,
   MessageReactRequest,
@@ -52,5 +53,17 @@ export const mockMessageResponse: MessageResponse = {
   results: {
     message_id: 'msg1',
     status: 'success',
+  },
+};
+
+export const mockMessageDownloadResponse: MessageDownloadResponse = {
+  code: '200',
+  message: 'ok',
+  results: {
+    status: 'Media downloaded successfully',
+    mime_type: 'image/jpeg',
+    file_size: 12345,
+    file_name: 'image.jpg',
+    data: 'base64data==',
   },
 };

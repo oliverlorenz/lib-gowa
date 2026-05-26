@@ -1,36 +1,39 @@
 import { AxiosInstance } from 'axios';
-import { MessageApi } from './message.api';
 import { MessageMapper } from './message.mapper';
 import {
+  MessageDownloadResponse,
+  MessageDownloadResponseDto,
   MessageRevokeDto,
+  MessageRevokeRequest,
   MessageDeleteDto,
+  MessageDeleteRequest,
   MessageReactDto,
+  MessageReactRequest,
   MessageUpdateDto,
+  MessageUpdateRequest,
   MessageReadDto,
+  MessageReadRequest,
   MessageStarDto,
+  MessageStarRequest,
   MessageUnstarDto,
+  MessageUnstarRequest,
+  MessageResponse,
   MessageResponseDto,
 } from './message.types';
 
 export class MessageService {
   constructor(
-    private readonly messageApi: MessageApi,
+    private readonly axios: AxiosInstance,
     private readonly mapper: MessageMapper,
   ) {}
 
-  public static createInstance(axios: AxiosInstance): MessageService {
-    return new MessageService(new MessageApi(axios), new MessageMapper());
+  public static create(axios: AxiosInstance): MessageService {
+    return new MessageService(axios, new MessageMapper());
   }
 
-  /////////////////////////////////////////////////////////////////////////////
-  // Revoke Message
-  /////////////////////////////////////////////////////////////////////////////
-
   public async revokeMessage(dto: MessageRevokeDto): Promise<MessageResponseDto | undefined> {
-    const response = await this.messageApi.revokeMessage(
-      dto.messageId,
-      this.mapper.toMessageRevokeRequest(dto),
-    );
+    const payload: MessageRevokeRequest = this.mapper.toMessageRevokeRequest(dto);
+    const response = await this.axios.post<MessageResponse>(`/message/${dto.messageId}/revoke`, payload);
     return response.data ? this.mapper.toMessageResponseDto(response.data) : undefined;
   }
 
@@ -40,15 +43,9 @@ export class MessageService {
     return result;
   }
 
-  /////////////////////////////////////////////////////////////////////////////
-  // Delete Message
-  /////////////////////////////////////////////////////////////////////////////
-
   public async deleteMessage(dto: MessageDeleteDto): Promise<MessageResponseDto | undefined> {
-    const response = await this.messageApi.deleteMessage(
-      dto.messageId,
-      this.mapper.toMessageDeleteRequest(dto),
-    );
+    const payload: MessageDeleteRequest = this.mapper.toMessageDeleteRequest(dto);
+    const response = await this.axios.post<MessageResponse>(`/message/${dto.messageId}/delete`, payload);
     return response.data ? this.mapper.toMessageResponseDto(response.data) : undefined;
   }
 
@@ -58,15 +55,9 @@ export class MessageService {
     return result;
   }
 
-  /////////////////////////////////////////////////////////////////////////////
-  // React to Message
-  /////////////////////////////////////////////////////////////////////////////
-
   public async reactMessage(dto: MessageReactDto): Promise<MessageResponseDto | undefined> {
-    const response = await this.messageApi.reactMessage(
-      dto.messageId,
-      this.mapper.toMessageReactRequest(dto),
-    );
+    const payload: MessageReactRequest = this.mapper.toMessageReactRequest(dto);
+    const response = await this.axios.post<MessageResponse>(`/message/${dto.messageId}/reaction`, payload);
     return response.data ? this.mapper.toMessageResponseDto(response.data) : undefined;
   }
 
@@ -76,15 +67,9 @@ export class MessageService {
     return result;
   }
 
-  /////////////////////////////////////////////////////////////////////////////
-  // Update Message
-  /////////////////////////////////////////////////////////////////////////////
-
   public async updateMessage(dto: MessageUpdateDto): Promise<MessageResponseDto | undefined> {
-    const response = await this.messageApi.updateMessage(
-      dto.messageId,
-      this.mapper.toMessageUpdateRequest(dto),
-    );
+    const payload: MessageUpdateRequest = this.mapper.toMessageUpdateRequest(dto);
+    const response = await this.axios.post<MessageResponse>(`/message/${dto.messageId}/update`, payload);
     return response.data ? this.mapper.toMessageResponseDto(response.data) : undefined;
   }
 
@@ -94,15 +79,9 @@ export class MessageService {
     return result;
   }
 
-  /////////////////////////////////////////////////////////////////////////////
-  // Read Message
-  /////////////////////////////////////////////////////////////////////////////
-
   public async readMessage(dto: MessageReadDto): Promise<MessageResponseDto | undefined> {
-    const response = await this.messageApi.readMessage(
-      dto.messageId,
-      this.mapper.toMessageReadRequest(dto),
-    );
+    const payload: MessageReadRequest = this.mapper.toMessageReadRequest(dto);
+    const response = await this.axios.post<MessageResponse>(`/message/${dto.messageId}/read`, payload);
     return response.data ? this.mapper.toMessageResponseDto(response.data) : undefined;
   }
 
@@ -112,15 +91,9 @@ export class MessageService {
     return result;
   }
 
-  /////////////////////////////////////////////////////////////////////////////
-  // Star Message
-  /////////////////////////////////////////////////////////////////////////////
-
   public async starMessage(dto: MessageStarDto): Promise<MessageResponseDto | undefined> {
-    const response = await this.messageApi.starMessage(
-      dto.messageId,
-      this.mapper.toMessageStarRequest(dto),
-    );
+    const payload: MessageStarRequest = this.mapper.toMessageStarRequest(dto);
+    const response = await this.axios.post<MessageResponse>(`/message/${dto.messageId}/star`, payload);
     return response.data ? this.mapper.toMessageResponseDto(response.data) : undefined;
   }
 
@@ -130,21 +103,35 @@ export class MessageService {
     return result;
   }
 
-  /////////////////////////////////////////////////////////////////////////////
-  // Unstar Message
-  /////////////////////////////////////////////////////////////////////////////
-
   public async unstarMessage(dto: MessageUnstarDto): Promise<MessageResponseDto | undefined> {
-    const response = await this.messageApi.unstarMessage(
-      dto.messageId,
-      this.mapper.toMessageUnstarRequest(dto),
-    );
+    const payload: MessageUnstarRequest = this.mapper.toMessageUnstarRequest(dto);
+    const response = await this.axios.post<MessageResponse>(`/message/${dto.messageId}/unstar`, payload);
     return response.data ? this.mapper.toMessageResponseDto(response.data) : undefined;
   }
 
   public async unstarMessageOrFail(dto: MessageUnstarDto): Promise<MessageResponseDto> {
     const result = await this.unstarMessage(dto);
     if (!result) throw new Error('Unstar message failed');
+    return result;
+  }
+
+  public async downloadMessageMedia(
+    messageId: string,
+    phone: string,
+  ): Promise<MessageDownloadResponseDto | undefined> {
+    const response = await this.axios.get<MessageDownloadResponse>(
+      `/message/${messageId}/download`,
+      { params: { phone } },
+    );
+    return response.data ? this.mapper.toMessageDownloadResponseDto(response.data) : undefined;
+  }
+
+  public async downloadMessageMediaOrFail(
+    messageId: string,
+    phone: string,
+  ): Promise<MessageDownloadResponseDto> {
+    const result = await this.downloadMessageMedia(messageId, phone);
+    if (!result) throw new Error('Download message media failed');
     return result;
   }
 }

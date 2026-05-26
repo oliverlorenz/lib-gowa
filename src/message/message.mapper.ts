@@ -1,4 +1,6 @@
 import {
+  MessageDownloadResponse,
+  MessageDownloadResponseDto,
   MessageRevokeRequest,
   MessageDeleteRequest,
   MessageReactRequest,
@@ -84,6 +86,22 @@ export class MessageMapper {
       results: {
         messageId: response.results.message_id,
         status: response.results.status,
+      },
+    };
+  }
+
+  public toMessageDownloadResponseDto(
+    response: MessageDownloadResponse,
+  ): MessageDownloadResponseDto {
+    return {
+      code: response.code,
+      message: response.message,
+      results: {
+        status: response.results.status,
+        mimeType: response.results.mime_type,
+        fileSize: response.results.file_size,
+        fileName: response.results.file_name,
+        data: response.results.data,
       },
     };
   }

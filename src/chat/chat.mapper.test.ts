@@ -1,9 +1,11 @@
 import { ChatMapper } from './chat.mapper';
 import {
+  mockArchiveChatResponse,
   mockChatListResponse,
   mockChatMessagesResponse,
   mockLabelChatResponse,
   mockPinChatResponse,
+  mockSetDisappearingTimerResponse,
 } from './chat.mocks';
 
 describe('ChatMapper', () => {
@@ -94,6 +96,34 @@ describe('ChatMapper', () => {
         message: 'pinned',
         chatJid: 'jid1',
         pinned: true,
+      },
+    });
+  });
+
+  it('maps ArchiveChatResponse to ArchiveChatResponseDto', () => {
+    const dto = mapper.toArchiveChatResponseDto(mockArchiveChatResponse);
+    expect(dto).toEqual({
+      code: '200',
+      message: 'ok',
+      results: {
+        status: 'success',
+        message: 'archived',
+        chatJid: 'jid1',
+        archived: true,
+      },
+    });
+  });
+
+  it('maps SetDisappearingTimerResponse to SetDisappearingTimerResponseDto', () => {
+    const dto = mapper.toSetDisappearingTimerResponseDto(mockSetDisappearingTimerResponse);
+    expect(dto).toEqual({
+      code: '200',
+      message: 'ok',
+      results: {
+        status: 'success',
+        message: 'Disappearing messages set to 86400 seconds',
+        chatJid: 'jid1',
+        timerSeconds: 86400,
       },
     });
   });

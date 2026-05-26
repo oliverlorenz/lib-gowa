@@ -41,6 +41,7 @@ export class SendMapper {
       reply_message_id: dto.replyMessageId,
       is_forwarded: dto.isForwarded,
       duration: dto.duration,
+      mentions: dto.mentions,
     };
   }
 
@@ -164,6 +165,9 @@ export class SendMapper {
       formData.append('duration', String(dto.duration));
     }
     formData.append('is_forwarded', String(dto.isForwarded));
+    if (dto.gifPlayback !== undefined) {
+      formData.append('gif_playback', String(dto.gifPlayback));
+    }
     return formData;
   }
 

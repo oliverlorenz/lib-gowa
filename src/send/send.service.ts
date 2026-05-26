@@ -1,5 +1,4 @@
 import { AxiosInstance } from 'axios';
-import { SendApi } from './send.api';
 import { SendMapper } from './send.mapper';
 import {
   SendAudioByBlobDto,
@@ -23,20 +22,16 @@ import {
 
 export class SendService {
   constructor(
-    private readonly gowaSendApi: SendApi,
+    private readonly axios: AxiosInstance,
     private readonly mapper: SendMapper,
   ) {}
 
-  public static createInstance(axios: AxiosInstance): SendService {
-    return new SendService(new SendApi(axios), new SendMapper());
+  public static create(axios: AxiosInstance): SendService {
+    return new SendService(axios, new SendMapper());
   }
 
-  /////////////////////////////////////////////////////////////////////////////
-  // Send Message
-  /////////////////////////////////////////////////////////////////////////////
-
   public async sendMessage(dto: SendMessageDto): Promise<SendResponseDto | undefined> {
-    const response = await this.gowaSendApi.sendMessage(this.mapper.toSendMessageRequest(dto));
+    const response = await this.axios.post('/send/message', this.mapper.toSendMessageRequest(dto));
     return response.data ? this.mapper.toSendResponseDto(response.data) : undefined;
   }
 
@@ -46,12 +41,8 @@ export class SendService {
     return result;
   }
 
-  /////////////////////////////////////////////////////////////////////////////
-  // Send Image
-  /////////////////////////////////////////////////////////////////////////////
-
   public async sendImageByBlob(dto: SendImageByBlobDto): Promise<SendResponseDto | undefined> {
-    const response = await this.gowaSendApi.sendImage(this.mapper.toSendImageByBlobRequest(dto));
+    const response = await this.axios.post('/send/image', this.mapper.toSendImageByBlobRequest(dto));
     return response.data ? this.mapper.toSendResponseDto(response.data) : undefined;
   }
 
@@ -62,7 +53,7 @@ export class SendService {
   }
 
   public async sendImageByUrl(dto: SendImageByUrlDto): Promise<SendResponseDto | undefined> {
-    const response = await this.gowaSendApi.sendImage(this.mapper.toSendImageByUrlRequest(dto));
+    const response = await this.axios.post('/send/image', this.mapper.toSendImageByUrlRequest(dto));
     return response.data ? this.mapper.toSendResponseDto(response.data) : undefined;
   }
 
@@ -72,12 +63,8 @@ export class SendService {
     return result;
   }
 
-  /////////////////////////////////////////////////////////////////////////////
-  // Send Audio
-  /////////////////////////////////////////////////////////////////////////////
-
   public async sendAudioByBlob(dto: SendAudioByBlobDto): Promise<SendResponseDto | undefined> {
-    const response = await this.gowaSendApi.sendAudio(this.mapper.toSendAudioByBlobRequest(dto));
+    const response = await this.axios.post('/send/audio', this.mapper.toSendAudioByBlobRequest(dto));
     return response.data ? this.mapper.toSendResponseDto(response.data) : undefined;
   }
 
@@ -88,7 +75,7 @@ export class SendService {
   }
 
   public async sendAudioByUrl(dto: SendAudioByUrlDto): Promise<SendResponseDto | undefined> {
-    const response = await this.gowaSendApi.sendAudio(this.mapper.toSendAudioByUrlRequest(dto));
+    const response = await this.axios.post('/send/audio', this.mapper.toSendAudioByUrlRequest(dto));
     return response.data ? this.mapper.toSendResponseDto(response.data) : undefined;
   }
 
@@ -98,12 +85,8 @@ export class SendService {
     return result;
   }
 
-  /////////////////////////////////////////////////////////////////////////////
-  // Send File
-  /////////////////////////////////////////////////////////////////////////////
-
   public async sendFileByBlob(dto: SendFileByBlobDto): Promise<SendResponseDto | undefined> {
-    const response = await this.gowaSendApi.sendFile(this.mapper.toSendFileByBlobRequest(dto));
+    const response = await this.axios.post('/send/file', this.mapper.toSendFileByBlobRequest(dto));
     return response.data ? this.mapper.toSendResponseDto(response.data) : undefined;
   }
 
@@ -113,14 +96,8 @@ export class SendService {
     return result;
   }
 
-  /////////////////////////////////////////////////////////////////////////////
-  // Send Sticker
-  /////////////////////////////////////////////////////////////////////////////
-
   public async sendStickerByBlob(dto: SendStickerByBlobDto): Promise<SendResponseDto | undefined> {
-    const response = await this.gowaSendApi.sendSticker(
-      this.mapper.toSendStickerByBlobRequest(dto),
-    );
+    const response = await this.axios.post('/send/sticker', this.mapper.toSendStickerByBlobRequest(dto));
     return response.data ? this.mapper.toSendResponseDto(response.data) : undefined;
   }
 
@@ -131,7 +108,7 @@ export class SendService {
   }
 
   public async sendStickerByUrl(dto: SendStickerByUrlDto): Promise<SendResponseDto | undefined> {
-    const response = await this.gowaSendApi.sendSticker(this.mapper.toSendStickerByUrlRequest(dto));
+    const response = await this.axios.post('/send/sticker', this.mapper.toSendStickerByUrlRequest(dto));
     return response.data ? this.mapper.toSendResponseDto(response.data) : undefined;
   }
 
@@ -141,12 +118,8 @@ export class SendService {
     return result;
   }
 
-  /////////////////////////////////////////////////////////////////////////////
-  // Send Video
-  /////////////////////////////////////////////////////////////////////////////
-
   public async sendVideoByBlob(dto: SendVideoByBlobDto): Promise<SendResponseDto | undefined> {
-    const response = await this.gowaSendApi.sendVideo(this.mapper.toSendVideoByBlobRequest(dto));
+    const response = await this.axios.post('/send/video', this.mapper.toSendVideoByBlobRequest(dto));
     return response.data ? this.mapper.toSendResponseDto(response.data) : undefined;
   }
 
@@ -157,22 +130,18 @@ export class SendService {
   }
 
   public async sendVideoByUrl(dto: SendVideoByUrlDto): Promise<SendResponseDto | undefined> {
-    const response = await this.gowaSendApi.sendVideo(this.mapper.toSendVideoByUrlRequest(dto));
+    const response = await this.axios.post('/send/video', this.mapper.toSendVideoByUrlRequest(dto));
     return response.data ? this.mapper.toSendResponseDto(response.data) : undefined;
   }
 
-  public async sendVideoByUrlOrFail(dto: any): Promise<SendResponseDto> {
+  public async sendVideoByUrlOrFail(dto: SendVideoByUrlDto): Promise<SendResponseDto> {
     const result = await this.sendVideoByUrl(dto);
     if (!result) throw new Error('Send video by URL failed');
     return result;
   }
 
-  /////////////////////////////////////////////////////////////////////////////
-  // Send Contact
-  /////////////////////////////////////////////////////////////////////////////
-
   public async sendContact(dto: SendContactDto): Promise<SendResponseDto | undefined> {
-    const response = await this.gowaSendApi.sendContact(this.mapper.toSendContactRequest(dto));
+    const response = await this.axios.post('/send/contact', this.mapper.toSendContactRequest(dto));
     return response.data ? this.mapper.toSendResponseDto(response.data) : undefined;
   }
 
@@ -182,12 +151,8 @@ export class SendService {
     return result;
   }
 
-  /////////////////////////////////////////////////////////////////////////////
-  // Send Link
-  /////////////////////////////////////////////////////////////////////////////
-
   public async sendLink(dto: SendLinkDto): Promise<SendResponseDto | undefined> {
-    const response = await this.gowaSendApi.sendLink(this.mapper.toSendLinkRequest(dto));
+    const response = await this.axios.post('/send/link', this.mapper.toSendLinkRequest(dto));
     return response.data ? this.mapper.toSendResponseDto(response.data) : undefined;
   }
 
@@ -197,12 +162,8 @@ export class SendService {
     return result;
   }
 
-  /////////////////////////////////////////////////////////////////////////////
-  // Send Location
-  /////////////////////////////////////////////////////////////////////////////
-
   public async sendLocation(dto: SendLocationDto): Promise<SendResponseDto | undefined> {
-    const response = await this.gowaSendApi.sendLocation(this.mapper.toSendLocationRequest(dto));
+    const response = await this.axios.post('/send/location', this.mapper.toSendLocationRequest(dto));
     return response.data ? this.mapper.toSendResponseDto(response.data) : undefined;
   }
 
@@ -212,12 +173,8 @@ export class SendService {
     return result;
   }
 
-  /////////////////////////////////////////////////////////////////////////////
-  // Send Poll
-  /////////////////////////////////////////////////////////////////////////////
-
   public async sendPoll(dto: SendPollDto): Promise<SendResponseDto | undefined> {
-    const response = await this.gowaSendApi.sendPoll(this.mapper.toSendPollRequest(dto));
+    const response = await this.axios.post('/send/poll', this.mapper.toSendPollRequest(dto));
     return response.data ? this.mapper.toSendResponseDto(response.data) : undefined;
   }
 
@@ -227,12 +184,8 @@ export class SendService {
     return result;
   }
 
-  /////////////////////////////////////////////////////////////////////////////
-  // Send Presence
-  /////////////////////////////////////////////////////////////////////////////
-
   public async sendPresence(dto: SendPresenceDto): Promise<SendResponseDto | undefined> {
-    const response = await this.gowaSendApi.sendPresence(this.mapper.toSendPresenceRequest(dto));
+    const response = await this.axios.post('/send/presence', this.mapper.toSendPresenceRequest(dto));
     return response.data ? this.mapper.toSendResponseDto(response.data) : undefined;
   }
 
@@ -242,12 +195,9 @@ export class SendService {
     return result;
   }
 
-  /////////////////////////////////////////////////////////////////////////////
-  // Send Chat Presence
-  /////////////////////////////////////////////////////////////////////////////
-
   public async sendChatPresence(dto: SendChatPresenceDto): Promise<SendResponseDto | undefined> {
-    const response = await this.gowaSendApi.sendChatPresence(
+    const response = await this.axios.post(
+      '/send/chat-presence',
       this.mapper.toSendChatPresenceRequest(dto),
     );
     return response.data ? this.mapper.toSendResponseDto(response.data) : undefined;

@@ -1,5 +1,4 @@
 import { GroupService } from './group.service';
-import { GroupApi } from './group.api';
 import { GroupMapper } from './group.mapper';
 import { mock } from 'jest-mock-extended';
 import {
@@ -29,19 +28,19 @@ import {
 import { AxiosInstance } from 'axios';
 
 describe('GowaGroupService', () => {
-  let gowaGroupApiMock: jest.Mocked<GroupApi>;
+  let axiosMock: jest.Mocked<AxiosInstance>;
   let mapperMock: jest.Mocked<GroupMapper>;
   let service: GroupService;
 
   beforeEach(() => {
-    gowaGroupApiMock = mock<GroupApi>();
+    axiosMock = mock<AxiosInstance>();
     mapperMock = mock<GroupMapper>();
-    service = new GroupService(gowaGroupApiMock, mapperMock);
+    service = new GroupService(axiosMock, mapperMock);
   });
 
   describe('getGroupInfo', () => {
     it('returns GroupInfoDto', async () => {
-      gowaGroupApiMock.getGroupInfo.mockResolvedValueOnce({ data: mockGroupInfoResponse } as any);
+      axiosMock.get.mockResolvedValueOnce({ data: mockGroupInfoResponse } as any);
       mapperMock.toGroupInfoDto.mockReturnValueOnce({
         code: '200',
         message: 'ok',
@@ -75,7 +74,7 @@ describe('GowaGroupService', () => {
       });
     });
     it('getGroupInfoOrFail returns GroupInfoDto', async () => {
-      gowaGroupApiMock.getGroupInfo.mockResolvedValueOnce({ data: mockGroupInfoResponse } as any);
+      axiosMock.get.mockResolvedValueOnce({ data: mockGroupInfoResponse } as any);
       mapperMock.toGroupInfoDto.mockReturnValueOnce({
         code: '200',
         message: 'ok',
@@ -109,44 +108,37 @@ describe('GowaGroupService', () => {
       });
     });
     it('getGroupInfoOrFail throws error if undefined', async () => {
-      gowaGroupApiMock.getGroupInfo.mockResolvedValueOnce({} as any);
+      axiosMock.get.mockResolvedValueOnce({} as any);
       mapperMock.toGroupInfoDto.mockReturnValueOnce(undefined as any);
       await expect(service.getGroupInfoOrFail(mockGroupInfoRequest)).rejects.toThrow(
         'Group info not found',
       );
     });
   });
+
   describe('createGroup', () => {
     it('returns CreateGroupResponseDto', async () => {
-      gowaGroupApiMock.createGroup.mockResolvedValueOnce({ data: mockCreateGroupResponse } as any);
+      axiosMock.post.mockResolvedValueOnce({ data: mockCreateGroupResponse } as any);
       mapperMock.toCreateGroupResponseDto.mockReturnValueOnce({
         code: '200',
         message: 'ok',
         results: { groupId: 'group1' },
       });
       const result = await service.createGroup(mockCreateGroupRequest);
-      expect(result).toEqual({
-        code: '200',
-        message: 'ok',
-        results: { groupId: 'group1' },
-      });
+      expect(result).toEqual({ code: '200', message: 'ok', results: { groupId: 'group1' } });
     });
     it('createGroupOrFail returns CreateGroupResponseDto', async () => {
-      gowaGroupApiMock.createGroup.mockResolvedValueOnce({ data: mockCreateGroupResponse } as any);
+      axiosMock.post.mockResolvedValueOnce({ data: mockCreateGroupResponse } as any);
       mapperMock.toCreateGroupResponseDto.mockReturnValueOnce({
         code: '200',
         message: 'ok',
         results: { groupId: 'group1' },
       });
       const result = await service.createGroupOrFail(mockCreateGroupRequest);
-      expect(result).toEqual({
-        code: '200',
-        message: 'ok',
-        results: { groupId: 'group1' },
-      });
+      expect(result).toEqual({ code: '200', message: 'ok', results: { groupId: 'group1' } });
     });
     it('createGroupOrFail throws error if undefined', async () => {
-      gowaGroupApiMock.createGroup.mockResolvedValueOnce({} as any);
+      axiosMock.post.mockResolvedValueOnce({} as any);
       mapperMock.toCreateGroupResponseDto.mockReturnValueOnce(undefined as any);
       await expect(service.createGroupOrFail(mockCreateGroupRequest)).rejects.toThrow(
         'Create group failed',
@@ -156,9 +148,7 @@ describe('GowaGroupService', () => {
 
   describe('getGroupParticipants', () => {
     it('returns GroupParticipantsDto', async () => {
-      gowaGroupApiMock.getGroupParticipants.mockResolvedValueOnce({
-        data: mockGroupParticipantsResponse,
-      } as any);
+      axiosMock.get.mockResolvedValueOnce({ data: mockGroupParticipantsResponse } as any);
       mapperMock.toGroupParticipantsDto.mockReturnValueOnce({
         code: '200',
         message: 'ok',
@@ -198,9 +188,7 @@ describe('GowaGroupService', () => {
       });
     });
     it('getGroupParticipantsOrFail returns GroupParticipantsDto', async () => {
-      gowaGroupApiMock.getGroupParticipants.mockResolvedValueOnce({
-        data: mockGroupParticipantsResponse,
-      } as any);
+      axiosMock.get.mockResolvedValueOnce({ data: mockGroupParticipantsResponse } as any);
       mapperMock.toGroupParticipantsDto.mockReturnValueOnce({
         code: '200',
         message: 'ok',
@@ -240,7 +228,7 @@ describe('GowaGroupService', () => {
       });
     });
     it('getGroupParticipantsOrFail throws error if undefined', async () => {
-      gowaGroupApiMock.getGroupParticipants.mockResolvedValueOnce({} as any);
+      axiosMock.get.mockResolvedValueOnce({} as any);
       mapperMock.toGroupParticipantsDto.mockReturnValueOnce(undefined as any);
       await expect(
         service.getGroupParticipantsOrFail(mockGetGroupParticipantsRequest),
@@ -250,18 +238,13 @@ describe('GowaGroupService', () => {
 
   describe('addParticipantToGroup', () => {
     it('returns ManageParticipantResponseDto', async () => {
-      gowaGroupApiMock.addParticipantToGroup.mockResolvedValueOnce({
-        data: mockManageParticipantResponse,
-      } as any);
+      axiosMock.post.mockResolvedValueOnce({ data: mockManageParticipantResponse } as any);
       mapperMock.toManageParticipantResponseDto.mockReturnValueOnce({
         code: '200',
         message: 'ok',
         results: [{ participant: 'jid1', status: 'added', message: 'ok' }],
       });
-      const result = await service.addParticipantToGroup({
-        groupId: 'group1',
-        participants: ['jid1'],
-      });
+      const result = await service.addParticipantToGroup({ groupId: 'group1', participants: ['jid1'] });
       expect(result).toEqual({
         code: '200',
         message: 'ok',
@@ -269,18 +252,13 @@ describe('GowaGroupService', () => {
       });
     });
     it('addParticipantToGroupOrFail returns ManageParticipantResponseDto', async () => {
-      gowaGroupApiMock.addParticipantToGroup.mockResolvedValueOnce({
-        data: mockManageParticipantResponse,
-      } as any);
+      axiosMock.post.mockResolvedValueOnce({ data: mockManageParticipantResponse } as any);
       mapperMock.toManageParticipantResponseDto.mockReturnValueOnce({
         code: '200',
         message: 'ok',
         results: [{ participant: 'jid1', status: 'added', message: 'ok' }],
       });
-      const result = await service.addParticipantToGroupOrFail({
-        groupId: 'group1',
-        participants: ['jid1'],
-      });
+      const result = await service.addParticipantToGroupOrFail({ groupId: 'group1', participants: ['jid1'] });
       expect(result).toEqual({
         code: '200',
         message: 'ok',
@@ -288,7 +266,7 @@ describe('GowaGroupService', () => {
       });
     });
     it('addParticipantToGroupOrFail throws error if undefined', async () => {
-      gowaGroupApiMock.addParticipantToGroup.mockResolvedValueOnce({} as any);
+      axiosMock.post.mockResolvedValueOnce({} as any);
       mapperMock.toManageParticipantResponseDto.mockReturnValueOnce(undefined as any);
       await expect(
         service.addParticipantToGroupOrFail({ groupId: 'group1', participants: ['jid1'] }),
@@ -299,20 +277,18 @@ describe('GowaGroupService', () => {
   describe('exportGroupParticipants', () => {
     it('returns Blob', async () => {
       const blob = new Blob(['test']);
-      gowaGroupApiMock.exportGroupParticipants.mockResolvedValueOnce({ data: blob } as any);
+      axiosMock.get.mockResolvedValueOnce({ data: blob } as any);
       const result = await service.exportGroupParticipants(mockExportGroupParticipantsRequest);
       expect(result).toBe(blob);
     });
     it('exportGroupParticipantsOrFail returns Blob', async () => {
       const blob = new Blob(['test']);
-      gowaGroupApiMock.exportGroupParticipants.mockResolvedValueOnce({ data: blob } as any);
-      const result = await service.exportGroupParticipantsOrFail(
-        mockExportGroupParticipantsRequest,
-      );
+      axiosMock.get.mockResolvedValueOnce({ data: blob } as any);
+      const result = await service.exportGroupParticipantsOrFail(mockExportGroupParticipantsRequest);
       expect(result).toBe(blob);
     });
     it('exportGroupParticipantsOrFail throws error if undefined', async () => {
-      gowaGroupApiMock.exportGroupParticipants.mockResolvedValueOnce({} as any);
+      axiosMock.get.mockResolvedValueOnce({} as any);
       await expect(
         service.exportGroupParticipantsOrFail(mockExportGroupParticipantsRequest),
       ).rejects.toThrow('Export group participants failed');
@@ -321,18 +297,13 @@ describe('GowaGroupService', () => {
 
   describe('removeParticipantFromGroup', () => {
     it('returns ManageParticipantResponseDto', async () => {
-      gowaGroupApiMock.removeParticipantFromGroup.mockResolvedValueOnce({
-        data: mockManageParticipantResponse,
-      } as any);
+      axiosMock.post.mockResolvedValueOnce({ data: mockManageParticipantResponse } as any);
       mapperMock.toManageParticipantResponseDto.mockReturnValueOnce({
         code: '200',
         message: 'ok',
         results: [{ participant: 'jid1', status: 'removed', message: 'ok' }],
       });
-      const result = await service.removeParticipantFromGroup({
-        groupId: 'group1',
-        participants: ['jid1'],
-      });
+      const result = await service.removeParticipantFromGroup({ groupId: 'group1', participants: ['jid1'] });
       expect(result).toEqual({
         code: '200',
         message: 'ok',
@@ -340,18 +311,13 @@ describe('GowaGroupService', () => {
       });
     });
     it('removeParticipantFromGroupOrFail returns ManageParticipantResponseDto', async () => {
-      gowaGroupApiMock.removeParticipantFromGroup.mockResolvedValueOnce({
-        data: mockManageParticipantResponse,
-      } as any);
+      axiosMock.post.mockResolvedValueOnce({ data: mockManageParticipantResponse } as any);
       mapperMock.toManageParticipantResponseDto.mockReturnValueOnce({
         code: '200',
         message: 'ok',
         results: [{ participant: 'jid1', status: 'removed', message: 'ok' }],
       });
-      const result = await service.removeParticipantFromGroupOrFail({
-        groupId: 'group1',
-        participants: ['jid1'],
-      });
+      const result = await service.removeParticipantFromGroupOrFail({ groupId: 'group1', participants: ['jid1'] });
       expect(result).toEqual({
         code: '200',
         message: 'ok',
@@ -359,7 +325,7 @@ describe('GowaGroupService', () => {
       });
     });
     it('removeParticipantFromGroupOrFail throws error if undefined', async () => {
-      gowaGroupApiMock.removeParticipantFromGroup.mockResolvedValueOnce({} as any);
+      axiosMock.post.mockResolvedValueOnce({} as any);
       mapperMock.toManageParticipantResponseDto.mockReturnValueOnce(undefined as any);
       await expect(
         service.removeParticipantFromGroupOrFail({ groupId: 'group1', participants: ['jid1'] }),
@@ -369,18 +335,13 @@ describe('GowaGroupService', () => {
 
   describe('promoteParticipantToAdmin', () => {
     it('returns ManageParticipantResponseDto', async () => {
-      gowaGroupApiMock.promoteParticipantToAdmin.mockResolvedValueOnce({
-        data: mockManageParticipantResponse,
-      } as any);
+      axiosMock.post.mockResolvedValueOnce({ data: mockManageParticipantResponse } as any);
       mapperMock.toManageParticipantResponseDto.mockReturnValueOnce({
         code: '200',
         message: 'ok',
         results: [{ participant: 'jid1', status: 'promoted', message: 'ok' }],
       });
-      const result = await service.promoteParticipantToAdmin({
-        groupId: 'group1',
-        participants: ['jid1'],
-      });
+      const result = await service.promoteParticipantToAdmin({ groupId: 'group1', participants: ['jid1'] });
       expect(result).toEqual({
         code: '200',
         message: 'ok',
@@ -388,18 +349,13 @@ describe('GowaGroupService', () => {
       });
     });
     it('promoteParticipantToAdminOrFail returns ManageParticipantResponseDto', async () => {
-      gowaGroupApiMock.promoteParticipantToAdmin.mockResolvedValueOnce({
-        data: mockManageParticipantResponse,
-      } as any);
+      axiosMock.post.mockResolvedValueOnce({ data: mockManageParticipantResponse } as any);
       mapperMock.toManageParticipantResponseDto.mockReturnValueOnce({
         code: '200',
         message: 'ok',
         results: [{ participant: 'jid1', status: 'promoted', message: 'ok' }],
       });
-      const result = await service.promoteParticipantToAdminOrFail({
-        groupId: 'group1',
-        participants: ['jid1'],
-      });
+      const result = await service.promoteParticipantToAdminOrFail({ groupId: 'group1', participants: ['jid1'] });
       expect(result).toEqual({
         code: '200',
         message: 'ok',
@@ -407,7 +363,7 @@ describe('GowaGroupService', () => {
       });
     });
     it('promoteParticipantToAdminOrFail throws error if undefined', async () => {
-      gowaGroupApiMock.promoteParticipantToAdmin.mockResolvedValueOnce({} as any);
+      axiosMock.post.mockResolvedValueOnce({} as any);
       mapperMock.toManageParticipantResponseDto.mockReturnValueOnce(undefined as any);
       await expect(
         service.promoteParticipantToAdminOrFail({ groupId: 'group1', participants: ['jid1'] }),
@@ -417,18 +373,13 @@ describe('GowaGroupService', () => {
 
   describe('demoteParticipantToMember', () => {
     it('returns ManageParticipantResponseDto', async () => {
-      gowaGroupApiMock.demoteParticipantToMember.mockResolvedValueOnce({
-        data: mockManageParticipantResponse,
-      } as any);
+      axiosMock.post.mockResolvedValueOnce({ data: mockManageParticipantResponse } as any);
       mapperMock.toManageParticipantResponseDto.mockReturnValueOnce({
         code: '200',
         message: 'ok',
         results: [{ participant: 'jid1', status: 'demoted', message: 'ok' }],
       });
-      const result = await service.demoteParticipantToMember({
-        groupId: 'group1',
-        participants: ['jid1'],
-      });
+      const result = await service.demoteParticipantToMember({ groupId: 'group1', participants: ['jid1'] });
       expect(result).toEqual({
         code: '200',
         message: 'ok',
@@ -436,18 +387,13 @@ describe('GowaGroupService', () => {
       });
     });
     it('demoteParticipantToMemberOrFail returns ManageParticipantResponseDto', async () => {
-      gowaGroupApiMock.demoteParticipantToMember.mockResolvedValueOnce({
-        data: mockManageParticipantResponse,
-      } as any);
+      axiosMock.post.mockResolvedValueOnce({ data: mockManageParticipantResponse } as any);
       mapperMock.toManageParticipantResponseDto.mockReturnValueOnce({
         code: '200',
         message: 'ok',
         results: [{ participant: 'jid1', status: 'demoted', message: 'ok' }],
       });
-      const result = await service.demoteParticipantToMemberOrFail({
-        groupId: 'group1',
-        participants: ['jid1'],
-      });
+      const result = await service.demoteParticipantToMemberOrFail({ groupId: 'group1', participants: ['jid1'] });
       expect(result).toEqual({
         code: '200',
         message: 'ok',
@@ -455,7 +401,7 @@ describe('GowaGroupService', () => {
       });
     });
     it('demoteParticipantToMemberOrFail throws error if undefined', async () => {
-      gowaGroupApiMock.demoteParticipantToMember.mockResolvedValueOnce({} as any);
+      axiosMock.post.mockResolvedValueOnce({} as any);
       mapperMock.toManageParticipantResponseDto.mockReturnValueOnce(undefined as any);
       await expect(
         service.demoteParticipantToMemberOrFail({ groupId: 'group1', participants: ['jid1'] }),
@@ -465,21 +411,17 @@ describe('GowaGroupService', () => {
 
   describe('joinGroupWithLink', () => {
     it('returns GenericResponseDto', async () => {
-      gowaGroupApiMock.joinGroupWithLink.mockResolvedValueOnce({
-        data: { code: '200', message: 'ok' },
-      } as any);
+      axiosMock.post.mockResolvedValueOnce({ data: { code: '200', message: 'ok' } } as any);
       const result = await service.joinGroupWithLink(mockJoinGroupWithLinkRequest);
       expect(result).toEqual({ code: '200', message: 'ok' });
     });
     it('joinGroupWithLinkOrFail returns GenericResponseDto', async () => {
-      gowaGroupApiMock.joinGroupWithLink.mockResolvedValueOnce({
-        data: { code: '200', message: 'ok' },
-      } as any);
+      axiosMock.post.mockResolvedValueOnce({ data: { code: '200', message: 'ok' } } as any);
       const result = await service.joinGroupWithLinkOrFail(mockJoinGroupWithLinkRequest);
       expect(result).toEqual({ code: '200', message: 'ok' });
     });
     it('joinGroupWithLinkOrFail throws error if undefined', async () => {
-      gowaGroupApiMock.joinGroupWithLink.mockResolvedValueOnce({} as any);
+      axiosMock.post.mockResolvedValueOnce({} as any);
       await expect(service.joinGroupWithLinkOrFail(mockJoinGroupWithLinkRequest)).rejects.toThrow(
         'Join group with link failed',
       );
@@ -488,9 +430,7 @@ describe('GowaGroupService', () => {
 
   describe('getGroupInfoFromLink', () => {
     it('returns GroupInfoFromLinkDto', async () => {
-      gowaGroupApiMock.getGroupInfoFromLink.mockResolvedValueOnce({
-        data: mockGroupInfoFromLinkResponse,
-      } as any);
+      axiosMock.get.mockResolvedValueOnce({ data: mockGroupInfoFromLinkResponse } as any);
       mapperMock.toGroupInfoFromLinkDto.mockReturnValueOnce({
         code: '200',
         message: 'ok',
@@ -524,9 +464,7 @@ describe('GowaGroupService', () => {
       });
     });
     it('getGroupInfoFromLinkOrFail returns GroupInfoFromLinkDto', async () => {
-      gowaGroupApiMock.getGroupInfoFromLink.mockResolvedValueOnce({
-        data: mockGroupInfoFromLinkResponse,
-      } as any);
+      axiosMock.get.mockResolvedValueOnce({ data: mockGroupInfoFromLinkResponse } as any);
       mapperMock.toGroupInfoFromLinkDto.mockReturnValueOnce({
         code: '200',
         message: 'ok',
@@ -560,7 +498,7 @@ describe('GowaGroupService', () => {
       });
     });
     it('getGroupInfoFromLinkOrFail throws error if undefined', async () => {
-      gowaGroupApiMock.getGroupInfoFromLink.mockResolvedValueOnce({} as any);
+      axiosMock.get.mockResolvedValueOnce({} as any);
       mapperMock.toGroupInfoFromLinkDto.mockReturnValueOnce(undefined as any);
       await expect(
         service.getGroupInfoFromLinkOrFail(mockGetGroupInfoFromLinkRequest),
@@ -570,7 +508,7 @@ describe('GowaGroupService', () => {
 
   describe('getGroupParticipantRequests', () => {
     it('returns GroupParticipantRequestListDto', async () => {
-      gowaGroupApiMock.getGroupParticipantRequests.mockResolvedValueOnce({
+      axiosMock.get.mockResolvedValueOnce({
         data: mockGroupParticipantRequestListResponse,
       } as any);
       mapperMock.toGroupParticipantRequestListDto.mockReturnValueOnce({
@@ -578,9 +516,7 @@ describe('GowaGroupService', () => {
         message: 'ok',
         results: { data: [{ jid: 'jid1', requestedAt: '2025-10-14T00:00:00Z' }] },
       });
-      const result = await service.getGroupParticipantRequests(
-        mockGetGroupParticipantRequestsRequest,
-      );
+      const result = await service.getGroupParticipantRequests(mockGetGroupParticipantRequestsRequest);
       expect(result).toEqual({
         code: '200',
         message: 'ok',
@@ -588,7 +524,7 @@ describe('GowaGroupService', () => {
       });
     });
     it('getGroupParticipantRequestsOrFail returns GroupParticipantRequestListDto', async () => {
-      gowaGroupApiMock.getGroupParticipantRequests.mockResolvedValueOnce({
+      axiosMock.get.mockResolvedValueOnce({
         data: mockGroupParticipantRequestListResponse,
       } as any);
       mapperMock.toGroupParticipantRequestListDto.mockReturnValueOnce({
@@ -596,9 +532,7 @@ describe('GowaGroupService', () => {
         message: 'ok',
         results: { data: [{ jid: 'jid1', requestedAt: '2025-10-14T00:00:00Z' }] },
       });
-      const result = await service.getGroupParticipantRequestsOrFail(
-        mockGetGroupParticipantRequestsRequest,
-      );
+      const result = await service.getGroupParticipantRequestsOrFail(mockGetGroupParticipantRequestsRequest);
       expect(result).toEqual({
         code: '200',
         message: 'ok',
@@ -606,7 +540,7 @@ describe('GowaGroupService', () => {
       });
     });
     it('getGroupParticipantRequestsOrFail throws error if undefined', async () => {
-      gowaGroupApiMock.getGroupParticipantRequests.mockResolvedValueOnce({} as any);
+      axiosMock.get.mockResolvedValueOnce({} as any);
       mapperMock.toGroupParticipantRequestListDto.mockReturnValueOnce(undefined as any);
       await expect(
         service.getGroupParticipantRequestsOrFail(mockGetGroupParticipantRequestsRequest),
@@ -616,25 +550,17 @@ describe('GowaGroupService', () => {
 
   describe('approveGroupParticipantRequest', () => {
     it('returns GenericResponseDto', async () => {
-      gowaGroupApiMock.approveGroupParticipantRequest.mockResolvedValueOnce({
-        data: { code: '200', message: 'ok' },
-      } as any);
-      const result = await service.approveGroupParticipantRequest(
-        mockApproveOrRejectParticipantRequest,
-      );
+      axiosMock.post.mockResolvedValueOnce({ data: { code: '200', message: 'ok' } } as any);
+      const result = await service.approveGroupParticipantRequest(mockApproveOrRejectParticipantRequest);
       expect(result).toEqual({ code: '200', message: 'ok' });
     });
     it('approveGroupParticipantRequestOrFail returns GenericResponseDto', async () => {
-      gowaGroupApiMock.approveGroupParticipantRequest.mockResolvedValueOnce({
-        data: { code: '200', message: 'ok' },
-      } as any);
-      const result = await service.approveGroupParticipantRequestOrFail(
-        mockApproveOrRejectParticipantRequest,
-      );
+      axiosMock.post.mockResolvedValueOnce({ data: { code: '200', message: 'ok' } } as any);
+      const result = await service.approveGroupParticipantRequestOrFail(mockApproveOrRejectParticipantRequest);
       expect(result).toEqual({ code: '200', message: 'ok' });
     });
     it('approveGroupParticipantRequestOrFail throws error if undefined', async () => {
-      gowaGroupApiMock.approveGroupParticipantRequest.mockResolvedValueOnce({} as any);
+      axiosMock.post.mockResolvedValueOnce({} as any);
       await expect(
         service.approveGroupParticipantRequestOrFail(mockApproveOrRejectParticipantRequest),
       ).rejects.toThrow('Approve group participant request failed');
@@ -643,25 +569,17 @@ describe('GowaGroupService', () => {
 
   describe('rejectGroupParticipantRequest', () => {
     it('returns GenericResponseDto', async () => {
-      gowaGroupApiMock.rejectGroupParticipantRequest.mockResolvedValueOnce({
-        data: { code: '200', message: 'ok' },
-      } as any);
-      const result = await service.rejectGroupParticipantRequest(
-        mockApproveOrRejectParticipantRequest,
-      );
+      axiosMock.post.mockResolvedValueOnce({ data: { code: '200', message: 'ok' } } as any);
+      const result = await service.rejectGroupParticipantRequest(mockApproveOrRejectParticipantRequest);
       expect(result).toEqual({ code: '200', message: 'ok' });
     });
     it('rejectGroupParticipantRequestOrFail returns GenericResponseDto', async () => {
-      gowaGroupApiMock.rejectGroupParticipantRequest.mockResolvedValueOnce({
-        data: { code: '200', message: 'ok' },
-      } as any);
-      const result = await service.rejectGroupParticipantRequestOrFail(
-        mockApproveOrRejectParticipantRequest,
-      );
+      axiosMock.post.mockResolvedValueOnce({ data: { code: '200', message: 'ok' } } as any);
+      const result = await service.rejectGroupParticipantRequestOrFail(mockApproveOrRejectParticipantRequest);
       expect(result).toEqual({ code: '200', message: 'ok' });
     });
     it('rejectGroupParticipantRequestOrFail throws error if undefined', async () => {
-      gowaGroupApiMock.rejectGroupParticipantRequest.mockResolvedValueOnce({} as any);
+      axiosMock.post.mockResolvedValueOnce({} as any);
       await expect(
         service.rejectGroupParticipantRequestOrFail(mockApproveOrRejectParticipantRequest),
       ).rejects.toThrow('Reject group participant request failed');
@@ -670,21 +588,17 @@ describe('GowaGroupService', () => {
 
   describe('leaveGroup', () => {
     it('returns GenericResponseDto', async () => {
-      gowaGroupApiMock.leaveGroup.mockResolvedValueOnce({
-        data: { code: '200', message: 'ok' },
-      } as any);
+      axiosMock.post.mockResolvedValueOnce({ data: { code: '200', message: 'ok' } } as any);
       const result = await service.leaveGroup(mockLeaveGroupRequest);
       expect(result).toEqual({ code: '200', message: 'ok' });
     });
     it('leaveGroupOrFail returns GenericResponseDto', async () => {
-      gowaGroupApiMock.leaveGroup.mockResolvedValueOnce({
-        data: { code: '200', message: 'ok' },
-      } as any);
+      axiosMock.post.mockResolvedValueOnce({ data: { code: '200', message: 'ok' } } as any);
       const result = await service.leaveGroupOrFail(mockLeaveGroupRequest);
       expect(result).toEqual({ code: '200', message: 'ok' });
     });
     it('leaveGroupOrFail throws error if undefined', async () => {
-      gowaGroupApiMock.leaveGroup.mockResolvedValueOnce({} as any);
+      axiosMock.post.mockResolvedValueOnce({} as any);
       await expect(service.leaveGroupOrFail(mockLeaveGroupRequest)).rejects.toThrow(
         'Leave group failed',
       );
@@ -693,9 +607,7 @@ describe('GowaGroupService', () => {
 
   describe('setGroupPhoto', () => {
     it('returns SetGroupPhotoResponseDto', async () => {
-      gowaGroupApiMock.setGroupPhoto.mockResolvedValueOnce({
-        data: mockSetGroupPhotoResponse,
-      } as any);
+      axiosMock.post.mockResolvedValueOnce({ data: mockSetGroupPhotoResponse } as any);
       mapperMock.toSetGroupPhotoResponseDto.mockReturnValueOnce({
         code: '200',
         message: 'ok',
@@ -711,8 +623,8 @@ describe('GowaGroupService', () => {
     it('appends photo to FormData if provided', async () => {
       const photoBlob = new Blob(['dummy'], { type: 'image/png' });
       let capturedFormData: FormData | undefined;
-      gowaGroupApiMock.setGroupPhoto.mockImplementation((formData: FormData) => {
-        capturedFormData = formData;
+      axiosMock.post.mockImplementation((_url: string, formData: unknown) => {
+        capturedFormData = formData as FormData;
         return Promise.resolve({ data: mockSetGroupPhotoResponse } as any);
       });
       mapperMock.toSetGroupPhotoResponseDto.mockReturnValueOnce({
@@ -736,9 +648,7 @@ describe('GowaGroupService', () => {
       }
     });
     it('setGroupPhotoOrFail returns SetGroupPhotoResponseDto', async () => {
-      gowaGroupApiMock.setGroupPhoto.mockResolvedValueOnce({
-        data: mockSetGroupPhotoResponse,
-      } as any);
+      axiosMock.post.mockResolvedValueOnce({ data: mockSetGroupPhotoResponse } as any);
       mapperMock.toSetGroupPhotoResponseDto.mockReturnValueOnce({
         code: '200',
         message: 'ok',
@@ -752,7 +662,7 @@ describe('GowaGroupService', () => {
       });
     });
     it('setGroupPhotoOrFail throws error if undefined', async () => {
-      gowaGroupApiMock.setGroupPhoto.mockResolvedValueOnce({} as any);
+      axiosMock.post.mockResolvedValueOnce({} as any);
       mapperMock.toSetGroupPhotoResponseDto.mockReturnValueOnce(undefined as any);
       await expect(
         service.setGroupPhotoOrFail({ groupId: 'group1', photo: undefined }),
@@ -762,21 +672,17 @@ describe('GowaGroupService', () => {
 
   describe('setGroupName', () => {
     it('returns GenericResponseDto', async () => {
-      gowaGroupApiMock.setGroupName.mockResolvedValueOnce({
-        data: { code: '200', message: 'ok' },
-      } as any);
+      axiosMock.post.mockResolvedValueOnce({ data: { code: '200', message: 'ok' } } as any);
       const result = await service.setGroupName(mockSetGroupNameRequest);
       expect(result).toEqual({ code: '200', message: 'ok' });
     });
     it('setGroupNameOrFail returns GenericResponseDto', async () => {
-      gowaGroupApiMock.setGroupName.mockResolvedValueOnce({
-        data: { code: '200', message: 'ok' },
-      } as any);
+      axiosMock.post.mockResolvedValueOnce({ data: { code: '200', message: 'ok' } } as any);
       const result = await service.setGroupNameOrFail(mockSetGroupNameRequest);
       expect(result).toEqual({ code: '200', message: 'ok' });
     });
     it('setGroupNameOrFail throws error if undefined', async () => {
-      gowaGroupApiMock.setGroupName.mockResolvedValueOnce({} as any);
+      axiosMock.post.mockResolvedValueOnce({} as any);
       await expect(service.setGroupNameOrFail(mockSetGroupNameRequest)).rejects.toThrow(
         'Set group name failed',
       );
@@ -785,21 +691,17 @@ describe('GowaGroupService', () => {
 
   describe('setGroupLocked', () => {
     it('returns GenericResponseDto', async () => {
-      gowaGroupApiMock.setGroupLocked.mockResolvedValueOnce({
-        data: { code: '200', message: 'ok' },
-      } as any);
+      axiosMock.post.mockResolvedValueOnce({ data: { code: '200', message: 'ok' } } as any);
       const result = await service.setGroupLocked(mockSetGroupLockedRequest);
       expect(result).toEqual({ code: '200', message: 'ok' });
     });
     it('setGroupLockedOrFail returns GenericResponseDto', async () => {
-      gowaGroupApiMock.setGroupLocked.mockResolvedValueOnce({
-        data: { code: '200', message: 'ok' },
-      } as any);
+      axiosMock.post.mockResolvedValueOnce({ data: { code: '200', message: 'ok' } } as any);
       const result = await service.setGroupLockedOrFail(mockSetGroupLockedRequest);
       expect(result).toEqual({ code: '200', message: 'ok' });
     });
     it('setGroupLockedOrFail throws error if undefined', async () => {
-      gowaGroupApiMock.setGroupLocked.mockResolvedValueOnce({} as any);
+      axiosMock.post.mockResolvedValueOnce({} as any);
       await expect(service.setGroupLockedOrFail(mockSetGroupLockedRequest)).rejects.toThrow(
         'Set group locked failed',
       );
@@ -808,21 +710,17 @@ describe('GowaGroupService', () => {
 
   describe('setGroupAnnounce', () => {
     it('returns GenericResponseDto', async () => {
-      gowaGroupApiMock.setGroupAnnounce.mockResolvedValueOnce({
-        data: { code: '200', message: 'ok' },
-      } as any);
+      axiosMock.post.mockResolvedValueOnce({ data: { code: '200', message: 'ok' } } as any);
       const result = await service.setGroupAnnounce(mockSetGroupAnnounceRequest);
       expect(result).toEqual({ code: '200', message: 'ok' });
     });
     it('setGroupAnnounceOrFail returns GenericResponseDto', async () => {
-      gowaGroupApiMock.setGroupAnnounce.mockResolvedValueOnce({
-        data: { code: '200', message: 'ok' },
-      } as any);
+      axiosMock.post.mockResolvedValueOnce({ data: { code: '200', message: 'ok' } } as any);
       const result = await service.setGroupAnnounceOrFail(mockSetGroupAnnounceRequest);
       expect(result).toEqual({ code: '200', message: 'ok' });
     });
     it('setGroupAnnounceOrFail throws error if undefined', async () => {
-      gowaGroupApiMock.setGroupAnnounce.mockResolvedValueOnce({} as any);
+      axiosMock.post.mockResolvedValueOnce({} as any);
       await expect(service.setGroupAnnounceOrFail(mockSetGroupAnnounceRequest)).rejects.toThrow(
         'Set group announce failed',
       );
@@ -831,21 +729,17 @@ describe('GowaGroupService', () => {
 
   describe('setGroupTopic', () => {
     it('returns GenericResponseDto', async () => {
-      gowaGroupApiMock.setGroupTopic.mockResolvedValueOnce({
-        data: { code: '200', message: 'ok' },
-      } as any);
+      axiosMock.post.mockResolvedValueOnce({ data: { code: '200', message: 'ok' } } as any);
       const result = await service.setGroupTopic(mockSetGroupTopicRequest);
       expect(result).toEqual({ code: '200', message: 'ok' });
     });
     it('setGroupTopicOrFail returns GenericResponseDto', async () => {
-      gowaGroupApiMock.setGroupTopic.mockResolvedValueOnce({
-        data: { code: '200', message: 'ok' },
-      } as any);
+      axiosMock.post.mockResolvedValueOnce({ data: { code: '200', message: 'ok' } } as any);
       const result = await service.setGroupTopicOrFail(mockSetGroupTopicRequest);
       expect(result).toEqual({ code: '200', message: 'ok' });
     });
     it('setGroupTopicOrFail throws error if undefined', async () => {
-      gowaGroupApiMock.setGroupTopic.mockResolvedValueOnce({} as any);
+      axiosMock.post.mockResolvedValueOnce({} as any);
       await expect(service.setGroupTopicOrFail(mockSetGroupTopicRequest)).rejects.toThrow(
         'Set group topic failed',
       );
@@ -854,9 +748,7 @@ describe('GowaGroupService', () => {
 
   describe('getGroupInviteLink', () => {
     it('returns GetGroupInviteLinkResponseDto', async () => {
-      gowaGroupApiMock.getGroupInviteLink.mockResolvedValueOnce({
-        data: mockGetGroupInviteLinkResponse,
-      } as any);
+      axiosMock.get.mockResolvedValueOnce({ data: mockGetGroupInviteLinkResponse } as any);
       mapperMock.toGetGroupInviteLinkResponseDto.mockReturnValueOnce({
         code: '200',
         message: 'ok',
@@ -870,9 +762,7 @@ describe('GowaGroupService', () => {
       });
     });
     it('getGroupInviteLinkOrFail returns GetGroupInviteLinkResponseDto', async () => {
-      gowaGroupApiMock.getGroupInviteLink.mockResolvedValueOnce({
-        data: mockGetGroupInviteLinkResponse,
-      } as any);
+      axiosMock.get.mockResolvedValueOnce({ data: mockGetGroupInviteLinkResponse } as any);
       mapperMock.toGetGroupInviteLinkResponseDto.mockReturnValueOnce({
         code: '200',
         message: 'ok',
@@ -886,7 +776,7 @@ describe('GowaGroupService', () => {
       });
     });
     it('getGroupInviteLinkOrFail throws error if undefined', async () => {
-      gowaGroupApiMock.getGroupInviteLink.mockResolvedValueOnce({} as any);
+      axiosMock.get.mockResolvedValueOnce({} as any);
       mapperMock.toGetGroupInviteLinkResponseDto.mockReturnValueOnce(undefined as any);
       await expect(service.getGroupInviteLinkOrFail(mockGetGroupInviteLinkRequest)).rejects.toThrow(
         'Get group invite link failed',
@@ -894,10 +784,10 @@ describe('GowaGroupService', () => {
     });
   });
 
-  describe('createInstance', () => {
+  describe('create', () => {
     it('creates an GroupService instance with provided AxiosInstance', () => {
-      const axiosMock = mock<AxiosInstance>();
-      const serviceInstance = GroupService.createInstance(axiosMock);
+      const axiosInstance = mock<AxiosInstance>();
+      const serviceInstance = GroupService.create(axiosInstance);
       expect(serviceInstance).toBeInstanceOf(GroupService);
     });
   });

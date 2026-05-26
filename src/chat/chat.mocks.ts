@@ -1,10 +1,14 @@
 import {
+  ArchiveChatRequest,
+  ArchiveChatResponse,
   ChatListResponse,
   ChatMessagesResponse,
   LabelChatRequest,
   LabelChatResponse,
   PinChatRequest,
   PinChatResponse,
+  SetDisappearingTimerRequest,
+  SetDisappearingTimerResponse,
 } from './chat.types';
 
 export const mockChatListResponse: ChatListResponse = {
@@ -87,5 +91,35 @@ export const mockPinChatResponse: PinChatResponse = {
     message: 'pinned',
     chat_jid: 'jid1',
     pinned: true,
+  },
+};
+
+export const mockArchiveChatRequest: ArchiveChatRequest = {
+  archived: true,
+};
+
+export const mockArchiveChatResponse: ArchiveChatResponse = {
+  code: '200',
+  message: 'ok',
+  results: {
+    status: 'success',
+    message: 'archived',
+    chat_jid: 'jid1',
+    archived: true,
+  },
+};
+
+export const mockSetDisappearingTimerRequest: SetDisappearingTimerRequest = {
+  timer_seconds: 86400,
+};
+
+export const mockSetDisappearingTimerResponse: SetDisappearingTimerResponse = {
+  code: '200',
+  message: 'ok',
+  results: {
+    status: 'success',
+    message: 'Disappearing messages set to 86400 seconds',
+    chat_jid: 'jid1',
+    timer_seconds: 86400,
   },
 };

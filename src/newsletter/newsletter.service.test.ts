@@ -1,5 +1,4 @@
 import { NewsletterService } from './newsletter.service';
-import { NewsletterApi } from './newsletter.api';
 import { NewsletterMapper } from './newsletter.mapper';
 import { mock } from 'jest-mock-extended';
 import {
@@ -10,52 +9,52 @@ import {
 import { AxiosInstance } from 'axios';
 
 describe('GowaNewsletterService', () => {
-  let apiMock: jest.Mocked<NewsletterApi>;
+  let axiosMock: jest.Mocked<AxiosInstance>;
   let mapperMock: jest.Mocked<NewsletterMapper>;
   let service: NewsletterService;
 
   beforeEach(() => {
-    apiMock = mock<NewsletterApi>();
+    axiosMock = mock<AxiosInstance>();
     mapperMock = mock<NewsletterMapper>();
-    service = new NewsletterService(apiMock, mapperMock);
+    service = new NewsletterService(axiosMock, mapperMock);
   });
 
   // getMyNewsletters
   it('getMyNewsletters returns NewsletterResponseDto', async () => {
-    apiMock.getMyNewsletters.mockResolvedValueOnce({ data: mockNewsletterResponse } as any);
+    axiosMock.get.mockResolvedValueOnce({ data: mockNewsletterResponse } as any);
     mapperMock.toNewsletterResponseDto.mockReturnValueOnce(mockNewsletterResponse);
     const result = await service.getMyNewsletters();
     expect(result).toEqual(mockNewsletterResponse);
   });
   it('getMyNewslettersOrFail returns NewsletterResponseDto', async () => {
-    apiMock.getMyNewsletters.mockResolvedValueOnce({ data: mockNewsletterResponse } as any);
+    axiosMock.get.mockResolvedValueOnce({ data: mockNewsletterResponse } as any);
     mapperMock.toNewsletterResponseDto.mockReturnValueOnce(mockNewsletterResponse);
     const result = await service.getMyNewslettersOrFail();
     expect(result).toEqual(mockNewsletterResponse);
   });
   it('getMyNewslettersOrFail throws error if undefined', async () => {
-    apiMock.getMyNewsletters.mockResolvedValueOnce({} as any);
+    axiosMock.get.mockResolvedValueOnce({} as any);
     mapperMock.toNewsletterResponseDto.mockReturnValueOnce(undefined as any);
     await expect(service.getMyNewslettersOrFail()).rejects.toThrow('Get newsletters failed');
   });
 
   // unfollowNewsletter
   it('unfollowNewsletter returns GenericResponseDto', async () => {
-    apiMock.unfollowNewsletter.mockResolvedValueOnce({ data: mockGenericResponse } as any);
+    axiosMock.post.mockResolvedValueOnce({ data: mockGenericResponse } as any);
     mapperMock.toUnfollowNewsletterRequestDto.mockReturnValueOnce(mockUnfollowNewsletterRequest);
     mapperMock.toGenericResponseDto.mockReturnValueOnce(mockGenericResponse);
     const result = await service.unfollowNewsletter('newsletter1');
     expect(result).toEqual(mockGenericResponse);
   });
   it('unfollowNewsletterOrFail returns GenericResponseDto', async () => {
-    apiMock.unfollowNewsletter.mockResolvedValueOnce({ data: mockGenericResponse } as any);
+    axiosMock.post.mockResolvedValueOnce({ data: mockGenericResponse } as any);
     mapperMock.toUnfollowNewsletterRequestDto.mockReturnValueOnce(mockUnfollowNewsletterRequest);
     mapperMock.toGenericResponseDto.mockReturnValueOnce(mockGenericResponse);
     const result = await service.unfollowNewsletterOrFail('newsletter1');
     expect(result).toEqual(mockGenericResponse);
   });
   it('unfollowNewsletterOrFail throws error if undefined', async () => {
-    apiMock.unfollowNewsletter.mockResolvedValueOnce({} as any);
+    axiosMock.post.mockResolvedValueOnce({} as any);
     mapperMock.toUnfollowNewsletterRequestDto.mockReturnValueOnce(mockUnfollowNewsletterRequest);
     mapperMock.toGenericResponseDto.mockReturnValueOnce(undefined as any);
     await expect(service.unfollowNewsletterOrFail('newsletter1')).rejects.toThrow(
@@ -63,10 +62,10 @@ describe('GowaNewsletterService', () => {
     );
   });
 
-  describe('createInstance', () => {
+  describe('create', () => {
     it('creates an NewsletterService instance with provided AxiosInstance', () => {
-      const axiosMock = mock<AxiosInstance>();
-      const serviceInstance = NewsletterService.createInstance(axiosMock);
+      const axiosInstance = mock<AxiosInstance>();
+      const serviceInstance = NewsletterService.create(axiosInstance);
       expect(serviceInstance).toBeInstanceOf(NewsletterService);
     });
   });

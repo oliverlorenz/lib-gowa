@@ -1,5 +1,4 @@
 import { AxiosInstance } from 'axios';
-import { GowaUserApi } from './user.api';
 import {
   UserInfoResponse,
   UserAvatarResponse,
@@ -12,14 +11,14 @@ import {
 } from './user.types';
 
 export class UserService {
-  constructor(private readonly gowaUserApi: GowaUserApi) {}
+  constructor(private readonly axios: AxiosInstance) {}
 
-  public static createInstance(axios: AxiosInstance): UserService {
-    return new UserService(new GowaUserApi(axios));
+  public static create(axios: AxiosInstance): UserService {
+    return new UserService(axios);
   }
 
   public async getUserInfo(phone: string): Promise<UserInfoResponse | undefined> {
-    const response = await this.gowaUserApi.getUserInfo(phone);
+    const response = await this.axios.get<UserInfoResponse>('/user/info', { params: { phone } });
     return response.data;
   }
 
@@ -34,7 +33,9 @@ export class UserService {
     is_preview?: boolean,
     is_community?: boolean,
   ): Promise<UserAvatarResponse | undefined> {
-    const response = await this.gowaUserApi.getUserAvatar(phone, is_preview, is_community);
+    const response = await this.axios.get<UserAvatarResponse>('/user/avatar', {
+      params: { phone, is_preview, is_community },
+    });
     return response.data;
   }
 
@@ -51,7 +52,9 @@ export class UserService {
   public async changeUserAvatar(
     avatar: File,
   ): Promise<{ code: string; message: string; results: string | null } | undefined> {
-    const response = await this.gowaUserApi.changeUserAvatar(avatar);
+    const formData = new FormData();
+    formData.append('avatar', avatar);
+    const response = await this.axios.post('/user/avatar', formData);
     return response.data;
   }
 
@@ -66,7 +69,7 @@ export class UserService {
   public async changeUserPushName(
     pushName: string,
   ): Promise<{ code: string; message: string; results: string | null } | undefined> {
-    const response = await this.gowaUserApi.changeUserPushName(pushName);
+    const response = await this.axios.post('/user/pushname', { push_name: pushName });
     return response.data;
   }
 
@@ -79,7 +82,7 @@ export class UserService {
   }
 
   public async getUserPrivacy(): Promise<UserPrivacyResponse | undefined> {
-    const response = await this.gowaUserApi.getUserPrivacy();
+    const response = await this.axios.get<UserPrivacyResponse>('/user/my/privacy');
     return response.data;
   }
 
@@ -90,7 +93,7 @@ export class UserService {
   }
 
   public async getUserGroups(): Promise<UserGroupResponse | undefined> {
-    const response = await this.gowaUserApi.getUserGroups();
+    const response = await this.axios.get<UserGroupResponse>('/user/my/groups');
     return response.data;
   }
 
@@ -101,7 +104,7 @@ export class UserService {
   }
 
   public async getUserNewsletters(): Promise<NewsletterResponse | undefined> {
-    const response = await this.gowaUserApi.getUserNewsletters();
+    const response = await this.axios.get<NewsletterResponse>('/user/my/newsletters');
     return response.data;
   }
 
@@ -112,7 +115,7 @@ export class UserService {
   }
 
   public async getUserContacts(): Promise<MyListContactsResponse | undefined> {
-    const response = await this.gowaUserApi.getUserContacts();
+    const response = await this.axios.get<MyListContactsResponse>('/user/my/contacts');
     return response.data;
   }
 
@@ -123,7 +126,7 @@ export class UserService {
   }
 
   public async checkUser(phone: string): Promise<UserCheckResponse | undefined> {
-    const response = await this.gowaUserApi.checkUser(phone);
+    const response = await this.axios.get<UserCheckResponse>('/user/check', { params: { phone } });
     return response.data;
   }
 
@@ -134,7 +137,9 @@ export class UserService {
   }
 
   public async getBusinessProfile(phone: string): Promise<BusinessProfileResponse | undefined> {
-    const response = await this.gowaUserApi.getBusinessProfile(phone);
+    const response = await this.axios.get<BusinessProfileResponse>('/user/business-profile', {
+      params: { phone },
+    });
     return response.data;
   }
 

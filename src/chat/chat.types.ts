@@ -88,7 +88,39 @@ export type PinChatResponse = {
   };
 };
 
+export type ArchiveChatRequest = {
+  archived: boolean;
+};
+
+export type ArchiveChatResponse = {
+  code: string;
+  message: string;
+  results: {
+    status: string;
+    message: string;
+    chat_jid: string;
+    archived: boolean;
+  };
+};
+
+export type SetDisappearingTimerRequest = {
+  timer_seconds: number;
+};
+
+export type SetDisappearingTimerResponse = {
+  code: string;
+  message: string;
+  results: {
+    status: string;
+    message: string;
+    chat_jid: string;
+    timer_seconds: number;
+  };
+};
+
 export type ChatListResponseDto = CamelCasedPropertiesDeep<ChatListResponse>;
 export type ChatMessagesResponseDto = CamelCasedPropertiesDeep<ChatMessagesResponse>;
 export type LabelChatResponseDto = CamelCasedPropertiesDeep<LabelChatResponse>;
 export type PinChatResponseDto = CamelCasedPropertiesDeep<PinChatResponse>;
+export type ArchiveChatResponseDto = CamelCasedPropertiesDeep<ArchiveChatResponse>;
+export type SetDisappearingTimerResponseDto = CamelCasedPropertiesDeep<SetDisappearingTimerResponse>;
