@@ -68,3 +68,21 @@ export type MessageResponseDto = {
     status?: string;
   };
 };
+
+///////////////////////////////////////////////////////////////////////////////
+// Message Download
+///////////////////////////////////////////////////////////////////////////////
+
+export type MessageDownloadResponse = {
+  code: string;
+  message: string;
+  results: {
+    status: string;
+    mime_type: string;
+    file_size: number;
+    file_name: string;
+    data: string;
+  };
+};
+
+export type MessageDownloadResponseDto = CamelCasedPropertiesDeep<MessageDownloadResponse>;

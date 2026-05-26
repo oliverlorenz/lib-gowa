@@ -1,8 +1,12 @@
 import {
+  ArchiveChatResponse,
+  ArchiveChatResponseDto,
   ChatListResponse,
   ChatMessagesResponse,
   LabelChatResponse,
   PinChatResponse,
+  SetDisappearingTimerResponse,
+  SetDisappearingTimerResponseDto,
   ChatListResponseDto,
   ChatMessagesResponseDto,
   LabelChatResponseDto,
@@ -91,6 +95,34 @@ export class ChatMapper {
         message: response.results.message,
         chatJid: response.results.chat_jid,
         pinned: response.results.pinned,
+      },
+    };
+  }
+
+  public toArchiveChatResponseDto(response: ArchiveChatResponse): ArchiveChatResponseDto {
+    return {
+      code: response.code,
+      message: response.message,
+      results: {
+        status: response.results.status,
+        message: response.results.message,
+        chatJid: response.results.chat_jid,
+        archived: response.results.archived,
+      },
+    };
+  }
+
+  public toSetDisappearingTimerResponseDto(
+    response: SetDisappearingTimerResponse,
+  ): SetDisappearingTimerResponseDto {
+    return {
+      code: response.code,
+      message: response.message,
+      results: {
+        status: response.results.status,
+        message: response.results.message,
+        chatJid: response.results.chat_jid,
+        timerSeconds: response.results.timer_seconds,
       },
     };
   }

@@ -1,28 +1,33 @@
 import { AxiosInstance } from 'axios';
-import { ChatApi } from './chat.api';
 import { ChatMapper } from './chat.mapper';
 import {
+  ArchiveChatRequest,
+  ArchiveChatResponse,
+  ArchiveChatResponseDto,
+  ChatListResponse,
   ChatListResponseDto,
+  ChatMessagesResponse,
   ChatMessagesResponseDto,
   LabelChatRequest,
+  LabelChatResponse,
   LabelChatResponseDto,
   PinChatRequest,
+  PinChatResponse,
   PinChatResponseDto,
+  SetDisappearingTimerRequest,
+  SetDisappearingTimerResponse,
+  SetDisappearingTimerResponseDto,
 } from './chat.types';
 
 export class ChatService {
   constructor(
-    private readonly gowaChatApi: ChatApi,
+    private readonly axios: AxiosInstance,
     private readonly mapper: ChatMapper,
   ) {}
 
-  public static createInstance(axios: AxiosInstance): ChatService {
-    return new ChatService(new ChatApi(axios), new ChatMapper());
+  public static create(axios: AxiosInstance): ChatService {
+    return new ChatService(axios, new ChatMapper());
   }
-
-  /////////////////////////////////////////////////////////////////////////////
-  // List Chats
-  /////////////////////////////////////////////////////////////////////////////
 
   public async listChats(params?: {
     limit?: number;
@@ -30,7 +35,7 @@ export class ChatService {
     search?: string;
     has_media?: boolean;
   }): Promise<ChatListResponseDto | undefined> {
-    const response = await this.gowaChatApi.listChats(params);
+    const response = await this.axios.get<ChatListResponse>('/chats', { params });
     return response.data ? this.mapper.toChatListResponseDto(response.data) : undefined;
   }
 
@@ -45,10 +50,6 @@ export class ChatService {
     return result;
   }
 
-  /////////////////////////////////////////////////////////////////////////////
-  // Get Chat Messages
-  /////////////////////////////////////////////////////////////////////////////
-
   public async getChatMessages(
     chatJid: string,
     params?: {
@@ -61,7 +62,9 @@ export class ChatService {
       search?: string;
     },
   ): Promise<ChatMessagesResponseDto | undefined> {
-    const response = await this.gowaChatApi.getChatMessages(chatJid, params);
+    const response = await this.axios.get<ChatMessagesResponse>(`/chat/${chatJid}/messages`, {
+      params,
+    });
     return response.data ? this.mapper.toChatMessagesResponseDto(response.data) : undefined;
   }
 
@@ -82,15 +85,11 @@ export class ChatService {
     return result;
   }
 
-  /////////////////////////////////////////////////////////////////////////////
-  // Label Chat
-  /////////////////////////////////////////////////////////////////////////////
-
   public async labelChat(
     chatJid: string,
     payload: LabelChatRequest,
   ): Promise<LabelChatResponseDto | undefined> {
-    const response = await this.gowaChatApi.labelChat(chatJid, payload);
+    const response = await this.axios.post<LabelChatResponse>(`/chat/${chatJid}/label`, payload);
     return response.data ? this.mapper.toLabelChatResponseDto(response.data) : undefined;
   }
 
@@ -103,15 +102,11 @@ export class ChatService {
     return result;
   }
 
-  /////////////////////////////////////////////////////////////////////////////
-  // Pin Chat
-  /////////////////////////////////////////////////////////////////////////////
-
   public async pinChat(
     chatJid: string,
     payload: PinChatRequest,
   ): Promise<PinChatResponseDto | undefined> {
-    const response = await this.gowaChatApi.pinChat(chatJid, payload);
+    const response = await this.axios.post<PinChatResponse>(`/chat/${chatJid}/pin`, payload);
     return response.data ? this.mapper.toPinChatResponseDto(response.data) : undefined;
   }
 
@@ -121,6 +116,46 @@ export class ChatService {
   ): Promise<PinChatResponseDto> {
     const result = await this.pinChat(chatJid, payload);
     if (!result) throw new Error('Pin chat failed');
+    return result;
+  }
+
+  public async archiveChat(
+    chatJid: string,
+    payload: ArchiveChatRequest,
+  ): Promise<ArchiveChatResponseDto | undefined> {
+    const response = await this.axios.post<ArchiveChatResponse>(
+      `/chat/${chatJid}/archive`,
+      payload,
+    );
+    return response.data ? this.mapper.toArchiveChatResponseDto(response.data) : undefined;
+  }
+
+  public async archiveChatOrFail(
+    chatJid: string,
+    payload: ArchiveChatRequest,
+  ): Promise<ArchiveChatResponseDto> {
+    const result = await this.archiveChat(chatJid, payload);
+    if (!result) throw new Error('Archive chat failed');
+    return result;
+  }
+
+  public async setDisappearingTimer(
+    chatJid: string,
+    payload: SetDisappearingTimerRequest,
+  ): Promise<SetDisappearingTimerResponseDto | undefined> {
+    const response = await this.axios.post<SetDisappearingTimerResponse>(
+      `/chat/${chatJid}/disappearing`,
+      payload,
+    );
+    return response.data ? this.mapper.toSetDisappearingTimerResponseDto(response.data) : undefined;
+  }
+
+  public async setDisappearingTimerOrFail(
+    chatJid: string,
+    payload: SetDisappearingTimerRequest,
+  ): Promise<SetDisappearingTimerResponseDto> {
+    const result = await this.setDisappearingTimer(chatJid, payload);
+    if (!result) throw new Error('Set disappearing timer failed');
     return result;
   }
 }

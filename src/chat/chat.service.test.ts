@@ -1,26 +1,29 @@
 import { ChatService } from './chat.service';
-import { ChatApi } from './chat.api';
 import { ChatMapper } from './chat.mapper';
 import {
+  mockArchiveChatRequest,
+  mockArchiveChatResponse,
   mockChatListResponse,
   mockChatMessagesResponse,
   mockLabelChatRequest,
   mockLabelChatResponse,
   mockPinChatRequest,
   mockPinChatResponse,
+  mockSetDisappearingTimerRequest,
+  mockSetDisappearingTimerResponse,
 } from './chat.mocks';
 import { mock } from 'jest-mock-extended';
 import { AxiosInstance } from 'axios';
 
 describe('GowaChatService', () => {
-  let gowaChatApiMock: jest.Mocked<ChatApi>;
+  let axiosMock: jest.Mocked<AxiosInstance>;
   let mapperMock: jest.Mocked<ChatMapper>;
   let service: ChatService;
 
   beforeEach(() => {
-    gowaChatApiMock = mock<ChatApi>();
+    axiosMock = mock<AxiosInstance>();
     mapperMock = mock<ChatMapper>();
-    service = new ChatService(gowaChatApiMock, mapperMock);
+    service = new ChatService(axiosMock, mapperMock);
   });
 
   describe('listChats', () => {
@@ -43,7 +46,7 @@ describe('GowaChatService', () => {
           pagination: { limit: 10, offset: 0, total: 1 },
         },
       };
-      gowaChatApiMock.listChats.mockResolvedValueOnce(apiResponse as any);
+      axiosMock.get.mockResolvedValueOnce(apiResponse as any);
       mapperMock.toChatListResponseDto.mockReturnValueOnce(dto);
       const result = await service.listChats();
       expect(result).toEqual(dto);
@@ -67,13 +70,13 @@ describe('GowaChatService', () => {
           pagination: { limit: 10, offset: 0, total: 1 },
         },
       };
-      gowaChatApiMock.listChats.mockResolvedValueOnce(apiResponse as any);
+      axiosMock.get.mockResolvedValueOnce(apiResponse as any);
       mapperMock.toChatListResponseDto.mockReturnValueOnce(dto);
       const result = await service.listChatsOrFail();
       expect(result).toEqual(dto);
     });
     it('listChatsOrFail throws error if undefined', async () => {
-      gowaChatApiMock.listChats.mockResolvedValueOnce({} as any);
+      axiosMock.get.mockResolvedValueOnce({} as any);
       mapperMock.toChatListResponseDto.mockReturnValueOnce(undefined as any);
       await expect(service.listChatsOrFail()).rejects.toThrow('List chats failed');
     });
@@ -113,7 +116,7 @@ describe('GowaChatService', () => {
           },
         },
       };
-      gowaChatApiMock.getChatMessages.mockResolvedValueOnce(apiResponse as any);
+      axiosMock.get.mockResolvedValueOnce(apiResponse as any);
       mapperMock.toChatMessagesResponseDto.mockReturnValueOnce(dto);
       const result = await service.getChatMessages('jid1');
       expect(result).toEqual(dto);
@@ -151,13 +154,13 @@ describe('GowaChatService', () => {
           },
         },
       };
-      gowaChatApiMock.getChatMessages.mockResolvedValueOnce(apiResponse as any);
+      axiosMock.get.mockResolvedValueOnce(apiResponse as any);
       mapperMock.toChatMessagesResponseDto.mockReturnValueOnce(dto);
       const result = await service.getChatMessagesOrFail('jid1');
       expect(result).toEqual(dto);
     });
     it('getChatMessagesOrFail throws error if undefined', async () => {
-      gowaChatApiMock.getChatMessages.mockResolvedValueOnce({} as any);
+      axiosMock.get.mockResolvedValueOnce({} as any);
       mapperMock.toChatMessagesResponseDto.mockReturnValueOnce(undefined as any);
       await expect(service.getChatMessagesOrFail('jid')).rejects.toThrow(
         'Get chat messages failed',
@@ -180,7 +183,7 @@ describe('GowaChatService', () => {
           labeled: true,
         },
       };
-      gowaChatApiMock.labelChat.mockResolvedValueOnce(apiResponse as any);
+      axiosMock.post.mockResolvedValueOnce(apiResponse as any);
       mapperMock.toLabelChatResponseDto.mockReturnValueOnce(dto);
       const result = await service.labelChat('jid1', payload);
       expect(result).toEqual(dto);
@@ -199,14 +202,13 @@ describe('GowaChatService', () => {
           labeled: true,
         },
       };
-      gowaChatApiMock.labelChat.mockResolvedValueOnce(apiResponse as any);
+      axiosMock.post.mockResolvedValueOnce(apiResponse as any);
       mapperMock.toLabelChatResponseDto.mockReturnValueOnce(dto);
       const result = await service.labelChatOrFail('jid1', payload);
       expect(result).toEqual(dto);
     });
     it('labelChatOrFail throws error if undefined', async () => {
-      // payload now imported from chat.mocks.ts
-      gowaChatApiMock.labelChat.mockResolvedValueOnce({} as any);
+      axiosMock.post.mockResolvedValueOnce({} as any);
       mapperMock.toLabelChatResponseDto.mockReturnValueOnce(undefined as any);
       await expect(service.labelChatOrFail('jid1', mockLabelChatRequest)).rejects.toThrow(
         'Label chat failed',
@@ -228,7 +230,7 @@ describe('GowaChatService', () => {
           pinned: true,
         },
       };
-      gowaChatApiMock.pinChat.mockResolvedValueOnce(apiResponse as any);
+      axiosMock.post.mockResolvedValueOnce(apiResponse as any);
       mapperMock.toPinChatResponseDto.mockReturnValueOnce(dto);
       const result = await service.pinChat('jid1', payload);
       expect(result).toEqual(dto);
@@ -246,14 +248,13 @@ describe('GowaChatService', () => {
           pinned: true,
         },
       };
-      gowaChatApiMock.pinChat.mockResolvedValueOnce(apiResponse as any);
+      axiosMock.post.mockResolvedValueOnce(apiResponse as any);
       mapperMock.toPinChatResponseDto.mockReturnValueOnce(dto);
       const result = await service.pinChatOrFail('jid1', payload);
       expect(result).toEqual(dto);
     });
     it('pinChatOrFail throws error if undefined', async () => {
-      // payload now imported from chat.mocks.ts
-      gowaChatApiMock.pinChat.mockResolvedValueOnce({} as any);
+      axiosMock.post.mockResolvedValueOnce({} as any);
       mapperMock.toPinChatResponseDto.mockReturnValueOnce(undefined as any);
       await expect(service.pinChatOrFail('jid1', mockPinChatRequest)).rejects.toThrow(
         'Pin chat failed',
@@ -261,10 +262,87 @@ describe('GowaChatService', () => {
     });
   });
 
-  describe('createInstance', () => {
+  describe('archiveChat', () => {
+    it('returns ArchiveChatResponseDto', async () => {
+      const dto = {
+        code: '200',
+        message: 'ok',
+        results: { status: 'success', message: 'archived', chatJid: 'jid1', archived: true },
+      };
+      axiosMock.post.mockResolvedValueOnce({ data: mockArchiveChatResponse } as any);
+      mapperMock.toArchiveChatResponseDto.mockReturnValueOnce(dto);
+      const result = await service.archiveChat('jid1', mockArchiveChatRequest);
+      expect(result).toEqual(dto);
+    });
+    it('archiveChatOrFail returns ArchiveChatResponseDto', async () => {
+      const dto = {
+        code: '200',
+        message: 'ok',
+        results: { status: 'success', message: 'archived', chatJid: 'jid1', archived: true },
+      };
+      axiosMock.post.mockResolvedValueOnce({ data: mockArchiveChatResponse } as any);
+      mapperMock.toArchiveChatResponseDto.mockReturnValueOnce(dto);
+      const result = await service.archiveChatOrFail('jid1', mockArchiveChatRequest);
+      expect(result).toEqual(dto);
+    });
+    it('archiveChatOrFail throws error if undefined', async () => {
+      axiosMock.post.mockResolvedValueOnce({} as any);
+      mapperMock.toArchiveChatResponseDto.mockReturnValueOnce(undefined as any);
+      await expect(service.archiveChatOrFail('jid1', mockArchiveChatRequest)).rejects.toThrow(
+        'Archive chat failed',
+      );
+    });
+  });
+
+  describe('setDisappearingTimer', () => {
+    it('returns SetDisappearingTimerResponseDto', async () => {
+      const dto = {
+        code: '200',
+        message: 'ok',
+        results: {
+          status: 'success',
+          message: 'Disappearing messages set to 86400 seconds',
+          chatJid: 'jid1',
+          timerSeconds: 86400,
+        },
+      };
+      axiosMock.post.mockResolvedValueOnce({ data: mockSetDisappearingTimerResponse } as any);
+      mapperMock.toSetDisappearingTimerResponseDto.mockReturnValueOnce(dto);
+      const result = await service.setDisappearingTimer('jid1', mockSetDisappearingTimerRequest);
+      expect(result).toEqual(dto);
+    });
+    it('setDisappearingTimerOrFail returns SetDisappearingTimerResponseDto', async () => {
+      const dto = {
+        code: '200',
+        message: 'ok',
+        results: {
+          status: 'success',
+          message: 'Disappearing messages set to 86400 seconds',
+          chatJid: 'jid1',
+          timerSeconds: 86400,
+        },
+      };
+      axiosMock.post.mockResolvedValueOnce({ data: mockSetDisappearingTimerResponse } as any);
+      mapperMock.toSetDisappearingTimerResponseDto.mockReturnValueOnce(dto);
+      const result = await service.setDisappearingTimerOrFail(
+        'jid1',
+        mockSetDisappearingTimerRequest,
+      );
+      expect(result).toEqual(dto);
+    });
+    it('setDisappearingTimerOrFail throws error if undefined', async () => {
+      axiosMock.post.mockResolvedValueOnce({} as any);
+      mapperMock.toSetDisappearingTimerResponseDto.mockReturnValueOnce(undefined as any);
+      await expect(
+        service.setDisappearingTimerOrFail('jid1', mockSetDisappearingTimerRequest),
+      ).rejects.toThrow('Set disappearing timer failed');
+    });
+  });
+
+  describe('create', () => {
     it('creates an ChatService instance with provided AxiosInstance', () => {
-      const axiosMock = mock<AxiosInstance>();
-      const serviceInstance = ChatService.createInstance(axiosMock);
+      const axiosInstance = mock<AxiosInstance>();
+      const serviceInstance = ChatService.create(axiosInstance);
       expect(serviceInstance).toBeInstanceOf(ChatService);
     });
   });

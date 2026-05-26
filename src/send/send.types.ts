@@ -17,6 +17,7 @@ export type SendMessageRequest = SendRequest & {
   message: string;
   reply_message_id?: string;
   duration?: number;
+  mentions?: string[];
 };
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -126,6 +127,7 @@ export type SendVideoBaseRequest = SendRequestWithCaption & {
   compress?: boolean;
   duration?: number;
   is_forwarded?: boolean;
+  gif_playback?: boolean;
 };
 
 export type SendVideoBaseDto = CamelCasedPropertiesDeep<SendVideoBaseRequest>;

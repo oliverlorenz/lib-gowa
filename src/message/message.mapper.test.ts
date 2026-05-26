@@ -1,5 +1,6 @@
 import { MessageMapper } from './message.mapper';
 import {
+  mockMessageDownloadResponse,
   mockMessageRevokeRequest,
   mockMessageDeleteRequest,
   mockMessageReactRequest,
@@ -59,6 +60,20 @@ describe('MessageMapper', () => {
       results: {
         messageId: 'msg1',
         status: 'success',
+      },
+    });
+  });
+
+  it('maps MessageDownloadResponse to MessageDownloadResponseDto', () => {
+    expect(mapper.toMessageDownloadResponseDto(mockMessageDownloadResponse)).toEqual({
+      code: '200',
+      message: 'ok',
+      results: {
+        status: 'Media downloaded successfully',
+        mimeType: 'image/jpeg',
+        fileSize: 12345,
+        fileName: 'image.jpg',
+        data: 'base64data==',
       },
     });
   });

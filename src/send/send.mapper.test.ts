@@ -90,6 +90,12 @@ describe('SendMapper', () => {
     expect(formData.get('video_url')).toBe('https://example.com/video.mp4');
   });
 
+  it('includes gif_playback in video FormData when set', () => {
+    const dto = { ...mockSendVideoByBlobDto, gifPlayback: true };
+    const formData = mapper.toSendVideoByBlobRequest(dto);
+    expect(formData.get('gif_playback')).toBe('true');
+  });
+
   it('maps SendContactDto to SendContactRequest', () => {
     const req = mapper.toSendContactRequest(mockSendContactDto);
     expect(req.phone).toBe('1234567890');

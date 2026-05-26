@@ -1,5 +1,4 @@
 import { AxiosInstance } from 'axios';
-import { GroupApi } from './group.api';
 import { GroupMapper } from './group.mapper';
 import {
   GroupInfoRequest,
@@ -32,19 +31,16 @@ import {
 
 export class GroupService {
   constructor(
-    private readonly gowaGroupApi: GroupApi,
+    private readonly axios: AxiosInstance,
     private readonly mapper: GroupMapper,
   ) {}
 
-  public static createInstance(axios: AxiosInstance): GroupService {
-    return new GroupService(new GroupApi(axios), new GroupMapper());
+  public static create(axios: AxiosInstance): GroupService {
+    return new GroupService(axios, new GroupMapper());
   }
 
-  /////////////////////////////////////////////////////////////////////////////
-  // Group Info
-  /////////////////////////////////////////////////////////////////////////////
   public async getGroupInfo(request: GroupInfoRequest): Promise<GroupInfoDto | undefined> {
-    const response = await this.gowaGroupApi.getGroupInfo(request);
+    const response = await this.axios.get('/group/info', { params: request });
     return response.data ? this.mapper.toGroupInfoDto(response.data) : undefined;
   }
   public async getGroupInfoOrFail(request: GroupInfoRequest): Promise<GroupInfoDto> {
@@ -53,11 +49,8 @@ export class GroupService {
     return result;
   }
 
-  /////////////////////////////////////////////////////////////////////////////
-  // Create Group
-  /////////////////////////////////////////////////////////////////////////////
   public async createGroup(dto: CreateGroupDto): Promise<CreateGroupResponseDto | undefined> {
-    const response = await this.gowaGroupApi.createGroup(dto);
+    const response = await this.axios.post('/group', dto);
     return response.data ? this.mapper.toCreateGroupResponseDto(response.data) : undefined;
   }
   public async createGroupOrFail(dto: CreateGroupDto): Promise<CreateGroupResponseDto> {
@@ -66,13 +59,10 @@ export class GroupService {
     return result;
   }
 
-  /////////////////////////////////////////////////////////////////////////////
-  // Get Group Participants
-  /////////////////////////////////////////////////////////////////////////////
   public async getGroupParticipants(
     request: GetGroupParticipantsRequest,
   ): Promise<GroupParticipantsDto | undefined> {
-    const response = await this.gowaGroupApi.getGroupParticipants(request);
+    const response = await this.axios.get('/group/participants', { params: request });
     return response.data ? this.mapper.toGroupParticipantsDto(response.data) : undefined;
   }
   public async getGroupParticipantsOrFail(
@@ -83,9 +73,6 @@ export class GroupService {
     return result;
   }
 
-  /////////////////////////////////////////////////////////////////////////////
-  // Add Participant To Group
-  /////////////////////////////////////////////////////////////////////////////
   public async addParticipantToGroup(
     dto: ManageParticipantDto,
   ): Promise<ManageParticipantResponseDto | undefined> {
@@ -93,7 +80,7 @@ export class GroupService {
       group_id: dto.groupId,
       participants: dto.participants,
     };
-    const response = await this.gowaGroupApi.addParticipantToGroup(payload);
+    const response = await this.axios.post('/group/participants', payload);
     return response.data ? this.mapper.toManageParticipantResponseDto(response.data) : undefined;
   }
   public async addParticipantToGroupOrFail(
@@ -104,13 +91,13 @@ export class GroupService {
     return result;
   }
 
-  /////////////////////////////////////////////////////////////////////////////
-  // Export Group Participants
-  /////////////////////////////////////////////////////////////////////////////
   public async exportGroupParticipants(
     request: ExportGroupParticipantsRequest,
   ): Promise<Blob | undefined> {
-    const response = await this.gowaGroupApi.exportGroupParticipants(request);
+    const response = await this.axios.get('/group/participants/export', {
+      params: request,
+      responseType: 'blob',
+    });
     return response.data;
   }
   public async exportGroupParticipantsOrFail(
@@ -121,9 +108,6 @@ export class GroupService {
     return result;
   }
 
-  /////////////////////////////////////////////////////////////////////////////
-  // Remove Participant From Group
-  /////////////////////////////////////////////////////////////////////////////
   public async removeParticipantFromGroup(
     dto: ManageParticipantDto,
   ): Promise<ManageParticipantResponseDto | undefined> {
@@ -131,7 +115,7 @@ export class GroupService {
       group_id: dto.groupId,
       participants: dto.participants,
     };
-    const response = await this.gowaGroupApi.removeParticipantFromGroup(payload);
+    const response = await this.axios.post('/group/participants/remove', payload);
     return response.data ? this.mapper.toManageParticipantResponseDto(response.data) : undefined;
   }
   public async removeParticipantFromGroupOrFail(
@@ -142,9 +126,6 @@ export class GroupService {
     return result;
   }
 
-  /////////////////////////////////////////////////////////////////////////////
-  // Promote Participant To Admin
-  /////////////////////////////////////////////////////////////////////////////
   public async promoteParticipantToAdmin(
     dto: ManageParticipantDto,
   ): Promise<ManageParticipantResponseDto | undefined> {
@@ -152,7 +133,7 @@ export class GroupService {
       group_id: dto.groupId,
       participants: dto.participants,
     };
-    const response = await this.gowaGroupApi.promoteParticipantToAdmin(payload);
+    const response = await this.axios.post('/group/participants/promote', payload);
     return response.data ? this.mapper.toManageParticipantResponseDto(response.data) : undefined;
   }
   public async promoteParticipantToAdminOrFail(
@@ -163,9 +144,6 @@ export class GroupService {
     return result;
   }
 
-  /////////////////////////////////////////////////////////////////////////////
-  // Demote Participant To Member
-  /////////////////////////////////////////////////////////////////////////////
   public async demoteParticipantToMember(
     dto: ManageParticipantDto,
   ): Promise<ManageParticipantResponseDto | undefined> {
@@ -173,7 +151,7 @@ export class GroupService {
       group_id: dto.groupId,
       participants: dto.participants,
     };
-    const response = await this.gowaGroupApi.demoteParticipantToMember(payload);
+    const response = await this.axios.post('/group/participants/demote', payload);
     return response.data ? this.mapper.toManageParticipantResponseDto(response.data) : undefined;
   }
   public async demoteParticipantToMemberOrFail(
@@ -184,13 +162,10 @@ export class GroupService {
     return result;
   }
 
-  /////////////////////////////////////////////////////////////////////////////
-  // Join Group With Link
-  /////////////////////////////////////////////////////////////////////////////
   public async joinGroupWithLink(
     dto: JoinGroupWithLinkRequest,
   ): Promise<GenericResponseDto | undefined> {
-    const response = await this.gowaGroupApi.joinGroupWithLink(dto);
+    const response = await this.axios.post('/group/join-with-link', dto);
     return response.data as GenericResponseDto;
   }
   public async joinGroupWithLinkOrFail(dto: JoinGroupWithLinkRequest): Promise<GenericResponseDto> {
@@ -199,13 +174,10 @@ export class GroupService {
     return result;
   }
 
-  /////////////////////////////////////////////////////////////////////////////
-  // Get Group Info From Link
-  /////////////////////////////////////////////////////////////////////////////
   public async getGroupInfoFromLink(
     request: GetGroupInfoFromLinkRequest,
   ): Promise<GroupInfoFromLinkDto | undefined> {
-    const response = await this.gowaGroupApi.getGroupInfoFromLink(request);
+    const response = await this.axios.get('/group/info-from-link', { params: request });
     return response.data ? this.mapper.toGroupInfoFromLinkDto(response.data) : undefined;
   }
   public async getGroupInfoFromLinkOrFail(
@@ -216,13 +188,10 @@ export class GroupService {
     return result;
   }
 
-  /////////////////////////////////////////////////////////////////////////////
-  // Get Group Participant Requests
-  /////////////////////////////////////////////////////////////////////////////
   public async getGroupParticipantRequests(
     request: GetGroupParticipantRequestsRequest,
   ): Promise<GroupParticipantRequestListDto | undefined> {
-    const response = await this.gowaGroupApi.getGroupParticipantRequests(request);
+    const response = await this.axios.get('/group/participant-requests', { params: request });
     return response.data ? this.mapper.toGroupParticipantRequestListDto(response.data) : undefined;
   }
   public async getGroupParticipantRequestsOrFail(
@@ -233,13 +202,10 @@ export class GroupService {
     return result;
   }
 
-  /////////////////////////////////////////////////////////////////////////////
-  // Approve Group Participant Request
-  /////////////////////////////////////////////////////////////////////////////
   public async approveGroupParticipantRequest(
     dto: ApproveOrRejectParticipantRequest,
   ): Promise<GenericResponseDto | undefined> {
-    const response = await this.gowaGroupApi.approveGroupParticipantRequest(dto);
+    const response = await this.axios.post('/group/participant-requests/approve', dto);
     return response.data as GenericResponseDto;
   }
   public async approveGroupParticipantRequestOrFail(
@@ -250,13 +216,10 @@ export class GroupService {
     return result;
   }
 
-  /////////////////////////////////////////////////////////////////////////////
-  // Reject Group Participant Request
-  /////////////////////////////////////////////////////////////////////////////
   public async rejectGroupParticipantRequest(
     dto: ApproveOrRejectParticipantRequest,
   ): Promise<GenericResponseDto | undefined> {
-    const response = await this.gowaGroupApi.rejectGroupParticipantRequest(dto);
+    const response = await this.axios.post('/group/participant-requests/reject', dto);
     return response.data as GenericResponseDto;
   }
   public async rejectGroupParticipantRequestOrFail(
@@ -267,11 +230,8 @@ export class GroupService {
     return result;
   }
 
-  /////////////////////////////////////////////////////////////////////////////
-  // Leave Group
-  /////////////////////////////////////////////////////////////////////////////
   public async leaveGroup(dto: LeaveGroupRequest): Promise<GenericResponseDto | undefined> {
-    const response = await this.gowaGroupApi.leaveGroup(dto);
+    const response = await this.axios.post('/group/leave', dto);
     return response.data as GenericResponseDto;
   }
   public async leaveGroupOrFail(dto: LeaveGroupRequest): Promise<GenericResponseDto> {
@@ -280,14 +240,11 @@ export class GroupService {
     return result;
   }
 
-  /////////////////////////////////////////////////////////////////////////////
-  // Set Group Photo
-  /////////////////////////////////////////////////////////////////////////////
   public async setGroupPhoto(dto: SetGroupPhotoDto): Promise<SetGroupPhotoResponseDto | undefined> {
     const formData = new FormData();
     formData.append('group_id', dto.groupId);
     if (dto.photo) formData.append('photo', dto.photo);
-    const response = await this.gowaGroupApi.setGroupPhoto(formData);
+    const response = await this.axios.post('/group/photo', formData);
     return response.data ? this.mapper.toSetGroupPhotoResponseDto(response.data) : undefined;
   }
   public async setGroupPhotoOrFail(dto: SetGroupPhotoDto): Promise<SetGroupPhotoResponseDto> {
@@ -296,11 +253,8 @@ export class GroupService {
     return result;
   }
 
-  /////////////////////////////////////////////////////////////////////////////
-  // Set Group Name
-  /////////////////////////////////////////////////////////////////////////////
   public async setGroupName(dto: SetGroupNameRequest): Promise<GenericResponseDto | undefined> {
-    const response = await this.gowaGroupApi.setGroupName(dto);
+    const response = await this.axios.post('/group/name', dto);
     return response.data as GenericResponseDto;
   }
   public async setGroupNameOrFail(dto: SetGroupNameRequest): Promise<GenericResponseDto> {
@@ -309,11 +263,8 @@ export class GroupService {
     return result;
   }
 
-  /////////////////////////////////////////////////////////////////////////////
-  // Set Group Locked
-  /////////////////////////////////////////////////////////////////////////////
   public async setGroupLocked(dto: SetGroupLockedRequest): Promise<GenericResponseDto | undefined> {
-    const response = await this.gowaGroupApi.setGroupLocked(dto);
+    const response = await this.axios.post('/group/locked', dto);
     return response.data as GenericResponseDto;
   }
   public async setGroupLockedOrFail(dto: SetGroupLockedRequest): Promise<GenericResponseDto> {
@@ -322,13 +273,10 @@ export class GroupService {
     return result;
   }
 
-  /////////////////////////////////////////////////////////////////////////////
-  // Set Group Announce
-  /////////////////////////////////////////////////////////////////////////////
   public async setGroupAnnounce(
     dto: SetGroupAnnounceRequest,
   ): Promise<GenericResponseDto | undefined> {
-    const response = await this.gowaGroupApi.setGroupAnnounce(dto);
+    const response = await this.axios.post('/group/announce', dto);
     return response.data as GenericResponseDto;
   }
   public async setGroupAnnounceOrFail(dto: SetGroupAnnounceRequest): Promise<GenericResponseDto> {
@@ -337,11 +285,8 @@ export class GroupService {
     return result;
   }
 
-  /////////////////////////////////////////////////////////////////////////////
-  // Set Group Topic
-  /////////////////////////////////////////////////////////////////////////////
   public async setGroupTopic(dto: SetGroupTopicRequest): Promise<GenericResponseDto | undefined> {
-    const response = await this.gowaGroupApi.setGroupTopic(dto);
+    const response = await this.axios.post('/group/topic', dto);
     return response.data as GenericResponseDto;
   }
   public async setGroupTopicOrFail(dto: SetGroupTopicRequest): Promise<GenericResponseDto> {
@@ -350,13 +295,10 @@ export class GroupService {
     return result;
   }
 
-  /////////////////////////////////////////////////////////////////////////////
-  // Get Group Invite Link
-  /////////////////////////////////////////////////////////////////////////////
   public async getGroupInviteLink(
     request: GetGroupInviteLinkRequest,
   ): Promise<GetGroupInviteLinkResponseDto | undefined> {
-    const response = await this.gowaGroupApi.getGroupInviteLink(request);
+    const response = await this.axios.get('/group/invite-link', { params: request });
     return response.data ? this.mapper.toGetGroupInviteLinkResponseDto(response.data) : undefined;
   }
   public async getGroupInviteLinkOrFail(

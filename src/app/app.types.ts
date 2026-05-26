@@ -29,3 +29,13 @@ export interface DeviceResponse {
     device: string;
   }>;
 }
+
+export interface AppStatusResponse {
+  code: string;
+  message: string;
+  results: {
+    is_connected: boolean;
+    is_logged_in: boolean;
+    device_id: string;
+  };
+}

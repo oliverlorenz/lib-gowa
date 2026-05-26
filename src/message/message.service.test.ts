@@ -1,8 +1,8 @@
 import { MessageService } from './message.service';
-import { MessageApi } from './message.api';
 import { MessageMapper } from './message.mapper';
 import { mock } from 'jest-mock-extended';
 import {
+  mockMessageDownloadResponse,
   mockMessageRevokeRequest,
   mockMessageDeleteRequest,
   mockMessageReactRequest,
@@ -15,19 +15,19 @@ import {
 import { AxiosInstance } from 'axios';
 
 describe('MessageService', () => {
-  let apiMock: jest.Mocked<MessageApi>;
+  let axiosMock: jest.Mocked<AxiosInstance>;
   let mapperMock: jest.Mocked<MessageMapper>;
   let service: MessageService;
 
   beforeEach(() => {
-    apiMock = mock<MessageApi>();
+    axiosMock = mock<AxiosInstance>();
     mapperMock = mock<MessageMapper>();
-    service = new MessageService(apiMock, mapperMock);
+    service = new MessageService(axiosMock, mapperMock);
   });
 
   // Revoke
   it('revokeMessage returns MessageResponseDto', async () => {
-    apiMock.revokeMessage.mockResolvedValueOnce({ data: mockMessageResponse } as any);
+    axiosMock.post.mockResolvedValueOnce({ data: mockMessageResponse } as any);
     mapperMock.toMessageRevokeRequest.mockReturnValueOnce(mockMessageRevokeRequest);
     mapperMock.toMessageResponseDto.mockReturnValueOnce({
       code: '200',
@@ -43,7 +43,7 @@ describe('MessageService', () => {
     });
   });
   it('revokeMessageOrFail returns MessageResponseDto', async () => {
-    apiMock.revokeMessage.mockResolvedValueOnce({ data: mockMessageResponse } as any);
+    axiosMock.post.mockResolvedValueOnce({ data: mockMessageResponse } as any);
     mapperMock.toMessageRevokeRequest.mockReturnValueOnce(mockMessageRevokeRequest);
     mapperMock.toMessageResponseDto.mockReturnValueOnce({
       code: '200',
@@ -59,7 +59,7 @@ describe('MessageService', () => {
     });
   });
   it('revokeMessageOrFail throws error if undefined', async () => {
-    apiMock.revokeMessage.mockResolvedValueOnce({} as any);
+    axiosMock.post.mockResolvedValueOnce({} as any);
     mapperMock.toMessageRevokeRequest.mockReturnValueOnce(mockMessageRevokeRequest);
     mapperMock.toMessageResponseDto.mockReturnValueOnce(undefined as any);
     const dto = { messageId: 'msg1', phone: '1234567890' };
@@ -68,7 +68,7 @@ describe('MessageService', () => {
 
   // Delete
   it('deleteMessage returns MessageResponseDto', async () => {
-    apiMock.deleteMessage.mockResolvedValueOnce({ data: mockMessageResponse } as any);
+    axiosMock.post.mockResolvedValueOnce({ data: mockMessageResponse } as any);
     mapperMock.toMessageDeleteRequest.mockReturnValueOnce(mockMessageDeleteRequest);
     mapperMock.toMessageResponseDto.mockReturnValueOnce({
       code: '200',
@@ -84,7 +84,7 @@ describe('MessageService', () => {
     });
   });
   it('deleteMessageOrFail returns MessageResponseDto', async () => {
-    apiMock.deleteMessage.mockResolvedValueOnce({ data: mockMessageResponse } as any);
+    axiosMock.post.mockResolvedValueOnce({ data: mockMessageResponse } as any);
     mapperMock.toMessageDeleteRequest.mockReturnValueOnce(mockMessageDeleteRequest);
     mapperMock.toMessageResponseDto.mockReturnValueOnce({
       code: '200',
@@ -100,7 +100,7 @@ describe('MessageService', () => {
     });
   });
   it('deleteMessageOrFail throws error if undefined', async () => {
-    apiMock.deleteMessage.mockResolvedValueOnce({} as any);
+    axiosMock.post.mockResolvedValueOnce({} as any);
     mapperMock.toMessageDeleteRequest.mockReturnValueOnce(mockMessageDeleteRequest);
     mapperMock.toMessageResponseDto.mockReturnValueOnce(undefined as any);
     const dto = { messageId: 'msg1', phone: '1234567890' };
@@ -109,7 +109,7 @@ describe('MessageService', () => {
 
   // React
   it('reactMessage returns MessageResponseDto', async () => {
-    apiMock.reactMessage.mockResolvedValueOnce({ data: mockMessageResponse } as any);
+    axiosMock.post.mockResolvedValueOnce({ data: mockMessageResponse } as any);
     mapperMock.toMessageReactRequest.mockReturnValueOnce(mockMessageReactRequest);
     mapperMock.toMessageResponseDto.mockReturnValueOnce({
       code: '200',
@@ -125,7 +125,7 @@ describe('MessageService', () => {
     });
   });
   it('reactMessageOrFail returns MessageResponseDto', async () => {
-    apiMock.reactMessage.mockResolvedValueOnce({ data: mockMessageResponse } as any);
+    axiosMock.post.mockResolvedValueOnce({ data: mockMessageResponse } as any);
     mapperMock.toMessageReactRequest.mockReturnValueOnce(mockMessageReactRequest);
     mapperMock.toMessageResponseDto.mockReturnValueOnce({
       code: '200',
@@ -141,7 +141,7 @@ describe('MessageService', () => {
     });
   });
   it('reactMessageOrFail throws error if undefined', async () => {
-    apiMock.reactMessage.mockResolvedValueOnce({} as any);
+    axiosMock.post.mockResolvedValueOnce({} as any);
     mapperMock.toMessageReactRequest.mockReturnValueOnce(mockMessageReactRequest);
     mapperMock.toMessageResponseDto.mockReturnValueOnce(undefined as any);
     const dto = { messageId: 'msg1', phone: '1234567890', emoji: '👍' };
@@ -150,7 +150,7 @@ describe('MessageService', () => {
 
   // Update
   it('updateMessage returns MessageResponseDto', async () => {
-    apiMock.updateMessage.mockResolvedValueOnce({ data: mockMessageResponse } as any);
+    axiosMock.post.mockResolvedValueOnce({ data: mockMessageResponse } as any);
     mapperMock.toMessageUpdateRequest.mockReturnValueOnce(mockMessageUpdateRequest);
     mapperMock.toMessageResponseDto.mockReturnValueOnce({
       code: '200',
@@ -166,7 +166,7 @@ describe('MessageService', () => {
     });
   });
   it('updateMessageOrFail returns MessageResponseDto', async () => {
-    apiMock.updateMessage.mockResolvedValueOnce({ data: mockMessageResponse } as any);
+    axiosMock.post.mockResolvedValueOnce({ data: mockMessageResponse } as any);
     mapperMock.toMessageUpdateRequest.mockReturnValueOnce(mockMessageUpdateRequest);
     mapperMock.toMessageResponseDto.mockReturnValueOnce({
       code: '200',
@@ -182,7 +182,7 @@ describe('MessageService', () => {
     });
   });
   it('updateMessageOrFail throws error if undefined', async () => {
-    apiMock.updateMessage.mockResolvedValueOnce({} as any);
+    axiosMock.post.mockResolvedValueOnce({} as any);
     mapperMock.toMessageUpdateRequest.mockReturnValueOnce(mockMessageUpdateRequest);
     mapperMock.toMessageResponseDto.mockReturnValueOnce(undefined as any);
     const dto = { messageId: 'msg1', phone: '1234567890', message: 'Updated message' };
@@ -191,7 +191,7 @@ describe('MessageService', () => {
 
   // Read
   it('readMessage returns MessageResponseDto', async () => {
-    apiMock.readMessage.mockResolvedValueOnce({ data: mockMessageResponse } as any);
+    axiosMock.post.mockResolvedValueOnce({ data: mockMessageResponse } as any);
     mapperMock.toMessageReadRequest.mockReturnValueOnce(mockMessageReadRequest);
     mapperMock.toMessageResponseDto.mockReturnValueOnce({
       code: '200',
@@ -207,7 +207,7 @@ describe('MessageService', () => {
     });
   });
   it('readMessageOrFail returns MessageResponseDto', async () => {
-    apiMock.readMessage.mockResolvedValueOnce({ data: mockMessageResponse } as any);
+    axiosMock.post.mockResolvedValueOnce({ data: mockMessageResponse } as any);
     mapperMock.toMessageReadRequest.mockReturnValueOnce(mockMessageReadRequest);
     mapperMock.toMessageResponseDto.mockReturnValueOnce({
       code: '200',
@@ -223,7 +223,7 @@ describe('MessageService', () => {
     });
   });
   it('readMessageOrFail throws error if undefined', async () => {
-    apiMock.readMessage.mockResolvedValueOnce({} as any);
+    axiosMock.post.mockResolvedValueOnce({} as any);
     mapperMock.toMessageReadRequest.mockReturnValueOnce(mockMessageReadRequest);
     mapperMock.toMessageResponseDto.mockReturnValueOnce(undefined as any);
     const dto = { messageId: 'msg1', phone: '1234567890' };
@@ -232,7 +232,7 @@ describe('MessageService', () => {
 
   // Star
   it('starMessage returns MessageResponseDto', async () => {
-    apiMock.starMessage.mockResolvedValueOnce({ data: mockMessageResponse } as any);
+    axiosMock.post.mockResolvedValueOnce({ data: mockMessageResponse } as any);
     mapperMock.toMessageStarRequest.mockReturnValueOnce(mockMessageStarRequest);
     mapperMock.toMessageResponseDto.mockReturnValueOnce({
       code: '200',
@@ -248,7 +248,7 @@ describe('MessageService', () => {
     });
   });
   it('starMessageOrFail returns MessageResponseDto', async () => {
-    apiMock.starMessage.mockResolvedValueOnce({ data: mockMessageResponse } as any);
+    axiosMock.post.mockResolvedValueOnce({ data: mockMessageResponse } as any);
     mapperMock.toMessageStarRequest.mockReturnValueOnce(mockMessageStarRequest);
     mapperMock.toMessageResponseDto.mockReturnValueOnce({
       code: '200',
@@ -264,7 +264,7 @@ describe('MessageService', () => {
     });
   });
   it('starMessageOrFail throws error if undefined', async () => {
-    apiMock.starMessage.mockResolvedValueOnce({} as any);
+    axiosMock.post.mockResolvedValueOnce({} as any);
     mapperMock.toMessageStarRequest.mockReturnValueOnce(mockMessageStarRequest);
     mapperMock.toMessageResponseDto.mockReturnValueOnce(undefined as any);
     const dto = { messageId: 'msg1', phone: '1234567890' };
@@ -273,7 +273,7 @@ describe('MessageService', () => {
 
   // Unstar
   it('unstarMessage returns MessageResponseDto', async () => {
-    apiMock.unstarMessage.mockResolvedValueOnce({ data: mockMessageResponse } as any);
+    axiosMock.post.mockResolvedValueOnce({ data: mockMessageResponse } as any);
     mapperMock.toMessageUnstarRequest.mockReturnValueOnce(mockMessageUnstarRequest);
     mapperMock.toMessageResponseDto.mockReturnValueOnce({
       code: '200',
@@ -289,7 +289,7 @@ describe('MessageService', () => {
     });
   });
   it('unstarMessageOrFail returns MessageResponseDto', async () => {
-    apiMock.unstarMessage.mockResolvedValueOnce({ data: mockMessageResponse } as any);
+    axiosMock.post.mockResolvedValueOnce({ data: mockMessageResponse } as any);
     mapperMock.toMessageUnstarRequest.mockReturnValueOnce(mockMessageUnstarRequest);
     mapperMock.toMessageResponseDto.mockReturnValueOnce({
       code: '200',
@@ -305,17 +305,78 @@ describe('MessageService', () => {
     });
   });
   it('unstarMessageOrFail throws error if undefined', async () => {
-    apiMock.unstarMessage.mockResolvedValueOnce({} as any);
+    axiosMock.post.mockResolvedValueOnce({} as any);
     mapperMock.toMessageUnstarRequest.mockReturnValueOnce(mockMessageUnstarRequest);
     mapperMock.toMessageResponseDto.mockReturnValueOnce(undefined as any);
     const dto = { messageId: 'msg1', phone: '1234567890' };
     await expect(service.unstarMessageOrFail(dto)).rejects.toThrow('Unstar message failed');
   });
 
-  describe('createInstance', () => {
+  // Download
+  it('downloadMessageMedia returns MessageDownloadResponseDto', async () => {
+    axiosMock.get.mockResolvedValueOnce({ data: mockMessageDownloadResponse } as any);
+    mapperMock.toMessageDownloadResponseDto.mockReturnValueOnce({
+      code: '200',
+      message: 'ok',
+      results: {
+        status: 'Media downloaded successfully',
+        mimeType: 'image/jpeg',
+        fileSize: 12345,
+        fileName: 'image.jpg',
+        data: 'base64data==',
+      },
+    });
+    const result = await service.downloadMessageMedia('msg1', '1234567890@s.whatsapp.net');
+    expect(result).toEqual({
+      code: '200',
+      message: 'ok',
+      results: {
+        status: 'Media downloaded successfully',
+        mimeType: 'image/jpeg',
+        fileSize: 12345,
+        fileName: 'image.jpg',
+        data: 'base64data==',
+      },
+    });
+  });
+  it('downloadMessageMediaOrFail returns MessageDownloadResponseDto', async () => {
+    axiosMock.get.mockResolvedValueOnce({ data: mockMessageDownloadResponse } as any);
+    mapperMock.toMessageDownloadResponseDto.mockReturnValueOnce({
+      code: '200',
+      message: 'ok',
+      results: {
+        status: 'Media downloaded successfully',
+        mimeType: 'image/jpeg',
+        fileSize: 12345,
+        fileName: 'image.jpg',
+        data: 'base64data==',
+      },
+    });
+    const result = await service.downloadMessageMediaOrFail('msg1', '1234567890@s.whatsapp.net');
+    expect(result).toEqual({
+      code: '200',
+      message: 'ok',
+      results: {
+        status: 'Media downloaded successfully',
+        mimeType: 'image/jpeg',
+        fileSize: 12345,
+        fileName: 'image.jpg',
+        data: 'base64data==',
+      },
+    });
+  });
+  it('downloadMessageMediaOrFail throws error if undefined', async () => {
+    axiosMock.get.mockResolvedValueOnce({} as any);
+    mapperMock.toMessageDownloadResponseDto.mockReturnValueOnce(undefined as any);
+    await expect(
+      service.downloadMessageMediaOrFail('msg1', '1234567890@s.whatsapp.net'),
+    ).rejects.toThrow('Download message media failed');
+  });
+
+  describe('create', () => {
     it('creates an MessageService instance with provided AxiosInstance', () => {
-      const axiosMock = mock<AxiosInstance>();
-      const serviceInstance = MessageService.createInstance(axiosMock);
+      const axiosInstance = mock<AxiosInstance>();
+      const serviceInstance = MessageService.create(axiosInstance);
       expect(serviceInstance).toBeInstanceOf(MessageService);
     });
   });

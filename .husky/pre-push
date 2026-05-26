@@ -1,1 +1,1 @@
-npm run git-hook:pre-push
+npm run lint:eslint && npm run lint:prettier && npm test
