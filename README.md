@@ -190,6 +190,20 @@ const chats = ChatService.create(httpClient);
 
 All methods also have an `OrFail` variant.
 
+#### Chat utility functions
+
+```typescript
+import { isGroupChat, isDirectChat } from '@oliverlorenz/lib-gowa';
+
+isGroupChat('120363000000000000@g.us');   // true
+isDirectChat('491234567890@s.whatsapp.net'); // true
+```
+
+| Function | Description |
+|---|---|
+| `isGroupChat(chatId)` | Returns `true` if the JID belongs to a group chat (`@g.us`) |
+| `isDirectChat(chatId)` | Returns `true` if the JID belongs to a 1:1 chat (`@s.whatsapp.net`) |
+
 ---
 
 ### GroupService
