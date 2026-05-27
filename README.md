@@ -193,16 +193,21 @@ All methods also have an `OrFail` variant.
 #### Chat utility functions
 
 ```typescript
-import { isGroupChat, isDirectChat } from '@oliverlorenz/lib-gowa';
+import { isGroupChat, isDirectChat, getChatName, getChatNameOrFail } from '@oliverlorenz/lib-gowa';
 
-isGroupChat('120363000000000000@g.us');   // true
+isGroupChat('120363000000000000@g.us');      // true
 isDirectChat('491234567890@s.whatsapp.net'); // true
+
+const name = await getChatName(chatId, chatService, groupService); // 'My Group' | 'John Doe' | undefined
+const name = await getChatNameOrFail(chatId, chatService, groupService); // throws if not found
 ```
 
 | Function | Description |
 |---|---|
 | `isGroupChat(chatId)` | Returns `true` if the JID belongs to a group chat (`@g.us`) |
 | `isDirectChat(chatId)` | Returns `true` if the JID belongs to a 1:1 chat (`@s.whatsapp.net`) |
+| `getChatName(chatId, chatService, groupService)` | Returns the display name of a group or direct chat, or `undefined` |
+| `getChatNameOrFail(chatId, chatService, groupService)` | Like `getChatName`, but throws if no name is found |
 
 ---
 
