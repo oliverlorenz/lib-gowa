@@ -1,3 +1,9 @@
+## [1.1.0](https://github.com/oliverlorenz/lib-gowa/compare/v1.0.0...v1.1.0) (2026-05-27)
+
+### Features
+
+* add isGroupChat and isDirectChat utility functions ([2956165](https://github.com/oliverlorenz/lib-gowa/commit/29561653d816d06ea5e616db52214192a3b4f82b)), closes [#15](https://github.com/oliverlorenz/lib-gowa/issues/15)
+
 ## 1.0.0 (2026-05-26)
 
 ### ⚠ BREAKING CHANGES
