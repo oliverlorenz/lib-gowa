@@ -1,3 +1,9 @@
+## [1.2.0](https://github.com/oliverlorenz/lib-gowa/compare/v1.1.0...v1.2.0) (2026-05-27)
+
+### Features
+
+* add getChatName and getChatNameOrFail utility functions ([a29e8aa](https://github.com/oliverlorenz/lib-gowa/commit/a29e8aad25ad49b31813435de55571157c3dae92)), closes [#17](https://github.com/oliverlorenz/lib-gowa/issues/17)
+
 ## [1.1.0](https://github.com/oliverlorenz/lib-gowa/compare/v1.0.0...v1.1.0) (2026-05-27)
 
 ### Features
