@@ -1,3 +1,9 @@
+## [1.2.1](https://github.com/oliverlorenz/lib-gowa/compare/v1.2.0...v1.2.1) (2026-05-28)
+
+### Bug Fixes
+
+* correct GroupMapper field names to match GoWA PascalCase API response ([498bffc](https://github.com/oliverlorenz/lib-gowa/commit/498bffc70c8d6113ef953295ce851c1420e444be)), closes [#19](https://github.com/oliverlorenz/lib-gowa/issues/19)
+
 ## [1.2.0](https://github.com/oliverlorenz/lib-gowa/compare/v1.1.0...v1.2.0) (2026-05-27)
 
 ### Features
