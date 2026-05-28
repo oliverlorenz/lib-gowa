@@ -10,15 +10,14 @@ export type GroupInfoRequest = {
 };
 
 export type GroupInfoResults = {
-  group_id: string;
-  name: string;
-  topic?: string;
-  created_at: string;
-  participant_count: number;
-  is_locked: boolean;
-  is_announce: boolean;
-  is_ephemeral: boolean;
-  description?: string;
+  JID: string;
+  Name: string;
+  Topic?: string;
+  GroupCreated: string;
+  ParticipantCount: number;
+  IsLocked: boolean;
+  IsAnnounce: boolean;
+  IsEphemeral: boolean;
 };
 
 export type GroupInfoResponse = {
@@ -27,7 +26,21 @@ export type GroupInfoResponse = {
   results: GroupInfoResults;
 };
 
-export type GroupInfoDto = CamelCasedPropertiesDeep<GroupInfoResponse>;
+export type GroupInfoDto = {
+  code: string;
+  message: string;
+  results: {
+    groupId: string;
+    name: string;
+    topic?: string;
+    createdAt: string;
+    participantCount: number;
+    isLocked: boolean;
+    isAnnounce: boolean;
+    isEphemeral: boolean;
+    description?: string;
+  };
+};
 
 // --- Create Group ---
 export type CreateGroupRequest = {
@@ -121,15 +134,14 @@ export type GetGroupInfoFromLinkRequest = {
 };
 
 export type GroupInfoFromLinkResults = {
-  group_id: string;
-  name: string;
-  topic?: string;
-  created_at: string;
-  participant_count: number;
-  is_locked: boolean;
-  is_announce: boolean;
-  is_ephemeral: boolean;
-  description?: string;
+  JID: string;
+  Name: string;
+  Topic?: string;
+  GroupCreated: string;
+  ParticipantCount: number;
+  IsLocked: boolean;
+  IsAnnounce: boolean;
+  IsEphemeral: boolean;
 };
 
 export type GroupInfoFromLinkResponse = {
@@ -138,7 +150,21 @@ export type GroupInfoFromLinkResponse = {
   results: GroupInfoFromLinkResults;
 };
 
-export type GroupInfoFromLinkDto = CamelCasedPropertiesDeep<GroupInfoFromLinkResponse>;
+export type GroupInfoFromLinkDto = {
+  code: string;
+  message: string;
+  results: {
+    groupId: string;
+    name: string;
+    topic?: string;
+    createdAt: string;
+    participantCount: number;
+    isLocked: boolean;
+    isAnnounce: boolean;
+    isEphemeral: boolean;
+    description?: string;
+  };
+};
 
 // --- Participant Requests ---
 export type GetGroupParticipantRequestsRequest = {
