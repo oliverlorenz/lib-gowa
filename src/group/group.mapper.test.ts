@@ -31,7 +31,7 @@ describe('GroupMapper', () => {
         isLocked: false,
         isAnnounce: false,
         isEphemeral: false,
-        description: 'desc',
+        description: 'Topic',
       },
     });
   });
@@ -96,7 +96,7 @@ describe('GroupMapper', () => {
         isLocked: false,
         isAnnounce: false,
         isEphemeral: false,
-        description: 'desc',
+        description: 'Topic',
       },
     });
   });
