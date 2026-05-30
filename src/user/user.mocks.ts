@@ -1,12 +1,12 @@
 import {
-  UserInfoResponse,
-  UserAvatarResponse,
-  UserPrivacyResponse,
-  UserGroupResponse,
-  NewsletterResponse,
-  MyListContactsResponse,
-  UserCheckResponse,
-  BusinessProfileResponse,
+  type UserInfoResponse,
+  type UserAvatarResponse,
+  type UserPrivacyResponse,
+  type UserGroupResponse,
+  type NewsletterResponse,
+  type MyListContactsResponse,
+  type UserCheckResponse,
+  type BusinessProfileResponse,
 } from './user.types';
 
 export const mockUserInfoResponse: UserInfoResponse = {

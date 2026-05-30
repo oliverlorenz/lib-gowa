@@ -1,28 +1,26 @@
 import {
-  GroupInfoRequest,
-  GroupInfoResponse,
-  CreateGroupRequest,
-  CreateGroupResponse,
-  GetGroupParticipantsRequest,
-  GroupParticipantsResponse,
-  ManageParticipantRequest,
-  ManageParticipantResponse,
-  ExportGroupParticipantsRequest,
-  JoinGroupWithLinkRequest,
-  GetGroupInfoFromLinkRequest,
-  GroupInfoFromLinkResponse,
-  GetGroupParticipantRequestsRequest,
-  GroupParticipantRequestListResponse,
-  ApproveOrRejectParticipantRequest,
-  LeaveGroupRequest,
-  SetGroupPhotoRequest,
-  SetGroupPhotoResponse,
-  SetGroupNameRequest,
-  SetGroupLockedRequest,
-  SetGroupAnnounceRequest,
-  SetGroupTopicRequest,
-  GetGroupInviteLinkRequest,
-  GetGroupInviteLinkResponse,
+  type GroupInfoRequest,
+  type GroupInfoResponse,
+  type CreateGroupRequest,
+  type CreateGroupResponse,
+  type GetGroupParticipantsRequest,
+  type GroupParticipantsResponse,
+  type ManageParticipantResponse,
+  type ExportGroupParticipantsRequest,
+  type JoinGroupWithLinkRequest,
+  type GetGroupInfoFromLinkRequest,
+  type GroupInfoFromLinkResponse,
+  type GetGroupParticipantRequestsRequest,
+  type GroupParticipantRequestListResponse,
+  type ApproveOrRejectParticipantRequest,
+  type LeaveGroupRequest,
+  type SetGroupPhotoResponse,
+  type SetGroupNameRequest,
+  type SetGroupLockedRequest,
+  type SetGroupAnnounceRequest,
+  type SetGroupTopicRequest,
+  type GetGroupInviteLinkRequest,
+  type GetGroupInviteLinkResponse,
 } from './group.types';
 
 export const mockGroupInfoRequest: GroupInfoRequest = {
@@ -76,11 +74,6 @@ export const mockGroupParticipantsResponse: GroupParticipantsResponse = {
       },
     ],
   },
-};
-
-export const mockManageParticipantRequest: ManageParticipantRequest = {
-  group_id: 'group1',
-  participants: ['jid1'],
 };
 
 export const mockManageParticipantResponse: ManageParticipantResponse = {
@@ -141,11 +134,6 @@ export const mockApproveOrRejectParticipantRequest: ApproveOrRejectParticipantRe
 
 export const mockLeaveGroupRequest: LeaveGroupRequest = {
   group_id: 'group1',
-};
-
-export const mockSetGroupPhotoRequest: SetGroupPhotoRequest = {
-  group_id: 'group1',
-  photo: undefined,
 };
 
 export const mockSetGroupPhotoResponse: SetGroupPhotoResponse = {

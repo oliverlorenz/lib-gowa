@@ -1,16 +1,16 @@
 import {
-  ArchiveChatResponse,
-  ArchiveChatResponseDto,
-  ChatListResponse,
-  ChatMessagesResponse,
-  LabelChatResponse,
-  PinChatResponse,
-  SetDisappearingTimerResponse,
-  SetDisappearingTimerResponseDto,
-  ChatListResponseDto,
-  ChatMessagesResponseDto,
-  LabelChatResponseDto,
-  PinChatResponseDto,
+  type ArchiveChatResponse,
+  type ArchiveChatResponseDto,
+  type ChatListResponse,
+  type ChatMessagesResponse,
+  type LabelChatResponse,
+  type PinChatResponse,
+  type SetDisappearingTimerResponse,
+  type SetDisappearingTimerResponseDto,
+  type ChatListResponseDto,
+  type ChatMessagesResponseDto,
+  type LabelChatResponseDto,
+  type PinChatResponseDto,
 } from './chat.types';
 
 export class ChatMapper {

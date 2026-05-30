@@ -1,35 +1,35 @@
-import { AxiosInstance } from 'axios';
+import { type AxiosInstance } from 'axios';
 import { MessageMapper } from './message.mapper';
 import {
-  MessageDownloadResponse,
-  MessageDownloadResponseDto,
-  MessageRevokeDto,
-  MessageRevokeRequest,
-  MessageDeleteDto,
-  MessageDeleteRequest,
-  MessageReactDto,
-  MessageReactRequest,
-  MessageUpdateDto,
-  MessageUpdateRequest,
-  MessageReadDto,
-  MessageReadRequest,
-  MessageStarDto,
-  MessageStarRequest,
-  MessageUnstarDto,
-  MessageUnstarRequest,
-  MessageResponse,
-  MessageResponseDto,
+  type MessageDownloadResponse,
+  type MessageDownloadResponseDto,
+  type MessageRevokeDto,
+  type MessageRevokeRequest,
+  type MessageDeleteDto,
+  type MessageDeleteRequest,
+  type MessageReactDto,
+  type MessageReactRequest,
+  type MessageUpdateDto,
+  type MessageUpdateRequest,
+  type MessageReadDto,
+  type MessageReadRequest,
+  type MessageStarDto,
+  type MessageStarRequest,
+  type MessageUnstarDto,
+  type MessageUnstarRequest,
+  type MessageResponse,
+  type MessageResponseDto,
 } from './message.types';
 
 export class MessageService {
+  public static create(axios: AxiosInstance): MessageService {
+    return new MessageService(axios, new MessageMapper());
+  }
+
   constructor(
     private readonly axios: AxiosInstance,
     private readonly mapper: MessageMapper,
   ) {}
-
-  public static create(axios: AxiosInstance): MessageService {
-    return new MessageService(axios, new MessageMapper());
-  }
 
   public async revokeMessage(dto: MessageRevokeDto): Promise<MessageResponseDto | undefined> {
     const payload: MessageRevokeRequest = this.mapper.toMessageRevokeRequest(dto);
@@ -37,7 +37,7 @@ export class MessageService {
       `/message/${dto.messageId}/revoke`,
       payload,
     );
-    return response.data ? this.mapper.toMessageResponseDto(response.data) : undefined;
+    return this.mapper.toMessageResponseDto(response.data);
   }
 
   public async revokeMessageOrFail(dto: MessageRevokeDto): Promise<MessageResponseDto> {
@@ -52,7 +52,7 @@ export class MessageService {
       `/message/${dto.messageId}/delete`,
       payload,
     );
-    return response.data ? this.mapper.toMessageResponseDto(response.data) : undefined;
+    return this.mapper.toMessageResponseDto(response.data);
   }
 
   public async deleteMessageOrFail(dto: MessageDeleteDto): Promise<MessageResponseDto> {
@@ -67,7 +67,7 @@ export class MessageService {
       `/message/${dto.messageId}/reaction`,
       payload,
     );
-    return response.data ? this.mapper.toMessageResponseDto(response.data) : undefined;
+    return this.mapper.toMessageResponseDto(response.data);
   }
 
   public async reactMessageOrFail(dto: MessageReactDto): Promise<MessageResponseDto> {
@@ -82,7 +82,7 @@ export class MessageService {
       `/message/${dto.messageId}/update`,
       payload,
     );
-    return response.data ? this.mapper.toMessageResponseDto(response.data) : undefined;
+    return this.mapper.toMessageResponseDto(response.data);
   }
 
   public async updateMessageOrFail(dto: MessageUpdateDto): Promise<MessageResponseDto> {
@@ -97,7 +97,7 @@ export class MessageService {
       `/message/${dto.messageId}/read`,
       payload,
     );
-    return response.data ? this.mapper.toMessageResponseDto(response.data) : undefined;
+    return this.mapper.toMessageResponseDto(response.data);
   }
 
   public async readMessageOrFail(dto: MessageReadDto): Promise<MessageResponseDto> {
@@ -112,7 +112,7 @@ export class MessageService {
       `/message/${dto.messageId}/star`,
       payload,
     );
-    return response.data ? this.mapper.toMessageResponseDto(response.data) : undefined;
+    return this.mapper.toMessageResponseDto(response.data);
   }
 
   public async starMessageOrFail(dto: MessageStarDto): Promise<MessageResponseDto> {
@@ -127,7 +127,7 @@ export class MessageService {
       `/message/${dto.messageId}/unstar`,
       payload,
     );
-    return response.data ? this.mapper.toMessageResponseDto(response.data) : undefined;
+    return this.mapper.toMessageResponseDto(response.data);
   }
 
   public async unstarMessageOrFail(dto: MessageUnstarDto): Promise<MessageResponseDto> {
@@ -144,7 +144,7 @@ export class MessageService {
       `/message/${messageId}/download`,
       { params: { phone } },
     );
-    return response.data ? this.mapper.toMessageDownloadResponseDto(response.data) : undefined;
+    return this.mapper.toMessageDownloadResponseDto(response.data);
   }
 
   public async downloadMessageMediaOrFail(

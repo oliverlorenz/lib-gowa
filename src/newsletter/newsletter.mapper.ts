@@ -1,7 +1,7 @@
 import {
-  NewsletterResponseDto,
-  UnfollowNewsletterRequestDto,
-  NewsletterGenericResponseDto,
+  type NewsletterResponseDto,
+  type UnfollowNewsletterRequestDto,
+  type NewsletterGenericResponseDto,
 } from './newsletter.types';
 
 export class NewsletterMapper {

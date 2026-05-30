@@ -1,14 +1,14 @@
 import {
-  ArchiveChatRequest,
-  ArchiveChatResponse,
-  ChatListResponse,
-  ChatMessagesResponse,
-  LabelChatRequest,
-  LabelChatResponse,
-  PinChatRequest,
-  PinChatResponse,
-  SetDisappearingTimerRequest,
-  SetDisappearingTimerResponse,
+  type ArchiveChatRequest,
+  type ArchiveChatResponse,
+  type ChatListResponse,
+  type ChatMessagesResponse,
+  type LabelChatRequest,
+  type LabelChatResponse,
+  type PinChatRequest,
+  type PinChatResponse,
+  type SetDisappearingTimerRequest,
+  type SetDisappearingTimerResponse,
 } from './chat.types';
 
 export const mockChatListResponse: ChatListResponse = {

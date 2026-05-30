@@ -1,21 +1,21 @@
-import { AxiosInstance } from 'axios';
+import { type AxiosInstance } from 'axios';
 import {
-  UserInfoResponse,
-  UserAvatarResponse,
-  UserPrivacyResponse,
-  UserGroupResponse,
-  NewsletterResponse,
-  MyListContactsResponse,
-  UserCheckResponse,
-  BusinessProfileResponse,
+  type UserInfoResponse,
+  type UserAvatarResponse,
+  type UserPrivacyResponse,
+  type UserGroupResponse,
+  type NewsletterResponse,
+  type MyListContactsResponse,
+  type UserCheckResponse,
+  type BusinessProfileResponse,
 } from './user.types';
 
 export class UserService {
-  constructor(private readonly axios: AxiosInstance) {}
-
   public static create(axios: AxiosInstance): UserService {
     return new UserService(axios);
   }
+
+  constructor(private readonly axios: AxiosInstance) {}
 
   public async getUserInfo(phone: string): Promise<UserInfoResponse | undefined> {
     const response = await this.axios.get<UserInfoResponse>('/user/info', { params: { phone } });

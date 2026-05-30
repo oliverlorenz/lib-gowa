@@ -1,32 +1,32 @@
 import {
-  SendAudioBaseDto,
-  SendAudioByBlobDto,
-  SendAudioByUrlDto,
-  SendChatPresenceDto,
-  SendChatPresenceRequest,
-  SendContactDto,
-  SendContactRequest,
-  SendFileByBlobDto,
-  SendImageBaseDto,
-  SendImageByBlobDto,
-  SendImageByUrlDto,
-  SendLinkDto,
-  SendLinkRequest,
-  SendLocationDto,
-  SendLocationRequest,
-  SendMessageDto,
-  SendMessageRequest,
-  SendPollDto,
-  SendPollRequest,
-  SendPresenceDto,
-  SendPresenceRequest,
-  SendResponse,
-  SendResponseDto,
-  SendStickerByBlobDto,
-  SendStickerByUrlDto,
-  SendVideoBaseDto,
-  SendVideoByBlobDto,
-  SendVideoByUrlDto,
+  type SendAudioBaseDto,
+  type SendAudioByBlobDto,
+  type SendAudioByUrlDto,
+  type SendChatPresenceDto,
+  type SendChatPresenceRequest,
+  type SendContactDto,
+  type SendContactRequest,
+  type SendFileByBlobDto,
+  type SendImageBaseDto,
+  type SendImageByBlobDto,
+  type SendImageByUrlDto,
+  type SendLinkDto,
+  type SendLinkRequest,
+  type SendLocationDto,
+  type SendLocationRequest,
+  type SendMessageDto,
+  type SendMessageRequest,
+  type SendPollDto,
+  type SendPollRequest,
+  type SendPresenceDto,
+  type SendPresenceRequest,
+  type SendResponse,
+  type SendResponseDto,
+  type SendStickerByBlobDto,
+  type SendStickerByUrlDto,
+  type SendVideoBaseDto,
+  type SendVideoByBlobDto,
+  type SendVideoByUrlDto,
 } from './send.types';
 
 export class SendMapper {
@@ -60,21 +60,6 @@ export class SendMapper {
   // Send Image
   /////////////////////////////////////////////////////////////////////////////
 
-  private toSendImageBaseRequest(dto: SendImageBaseDto): FormData {
-    const formData = new FormData();
-    formData.append('phone', dto.phone);
-    if (dto.caption) {
-      formData.append('caption', dto.caption);
-    }
-    formData.append('view_once', String(dto.viewOnce));
-    formData.append('compress', String(dto.compress));
-    if (dto.duration) {
-      formData.append('duration', String(dto.duration));
-    }
-    formData.append('is_forwarded', String(dto.isForwarded));
-    return formData;
-  }
-
   public toSendImageByBlobRequest(dto: SendImageByBlobDto): FormData {
     const formData = this.toSendImageBaseRequest(dto);
     formData.append('image', dto.image);
@@ -90,16 +75,6 @@ export class SendMapper {
   /////////////////////////////////////////////////////////////////////////////
   // Send Audio
   /////////////////////////////////////////////////////////////////////////////
-
-  private toSendAudioBaseRequest(dto: SendAudioBaseDto): FormData {
-    const formData = new FormData();
-    formData.append('phone', dto.phone);
-    formData.append('is_forwarded', String(dto.isForwarded));
-    if (dto.duration) {
-      formData.append('duration', String(dto.duration));
-    }
-    return formData;
-  }
 
   public toSendAudioByBlobRequest(dto: SendAudioByBlobDto): FormData {
     const formData = this.toSendAudioBaseRequest(dto);
@@ -121,8 +96,8 @@ export class SendMapper {
     const formData = new FormData();
     formData.append('phone', dto.phone);
     formData.append('file', dto.file);
-    if (dto.caption) formData.append('caption', dto.caption);
-    if (dto.isForwarded !== undefined) formData.append('is_forwarded', String(dto.isForwarded));
+    if (dto.caption !== undefined) formData.append('caption', dto.caption);
+    formData.append('is_forwarded', String(dto.isForwarded));
     if (dto.duration !== undefined) formData.append('duration', String(dto.duration));
     return formData;
   }
@@ -152,24 +127,6 @@ export class SendMapper {
   /////////////////////////////////////////////////////////////////////////////
   // Send Video
   /////////////////////////////////////////////////////////////////////////////
-
-  private toSendVideoBaseRequest(dto: SendVideoBaseDto): FormData {
-    const formData = new FormData();
-    formData.append('phone', dto.phone);
-    if (dto.caption) {
-      formData.append('caption', dto.caption);
-    }
-    formData.append('view_once', String(dto.viewOnce));
-    formData.append('compress', String(dto.compress));
-    if (dto.duration) {
-      formData.append('duration', String(dto.duration));
-    }
-    formData.append('is_forwarded', String(dto.isForwarded));
-    if (dto.gifPlayback !== undefined) {
-      formData.append('gif_playback', String(dto.gifPlayback));
-    }
-    return formData;
-  }
 
   public toSendVideoByBlobRequest(dto: SendVideoByBlobDto): FormData {
     const formData = this.toSendVideoBaseRequest(dto);
@@ -256,5 +213,52 @@ export class SendMapper {
       phone: dto.phone,
       action: dto.action,
     };
+  }
+
+  /////////////////////////////////////////////////////////////////////////////
+  // Private helpers
+  /////////////////////////////////////////////////////////////////////////////
+
+  private toSendImageBaseRequest(dto: SendImageBaseDto): FormData {
+    const formData = new FormData();
+    formData.append('phone', dto.phone);
+    if (dto.caption !== undefined) {
+      formData.append('caption', dto.caption);
+    }
+    formData.append('view_once', String(dto.viewOnce));
+    formData.append('compress', String(dto.compress));
+    if (dto.duration !== undefined) {
+      formData.append('duration', String(dto.duration));
+    }
+    formData.append('is_forwarded', String(dto.isForwarded));
+    return formData;
+  }
+
+  private toSendAudioBaseRequest(dto: SendAudioBaseDto): FormData {
+    const formData = new FormData();
+    formData.append('phone', dto.phone);
+    formData.append('is_forwarded', String(dto.isForwarded));
+    if (dto.duration !== undefined) {
+      formData.append('duration', String(dto.duration));
+    }
+    return formData;
+  }
+
+  private toSendVideoBaseRequest(dto: SendVideoBaseDto): FormData {
+    const formData = new FormData();
+    formData.append('phone', dto.phone);
+    if (dto.caption !== undefined) {
+      formData.append('caption', dto.caption);
+    }
+    formData.append('view_once', String(dto.viewOnce));
+    formData.append('compress', String(dto.compress));
+    if (dto.duration !== undefined) {
+      formData.append('duration', String(dto.duration));
+    }
+    formData.append('is_forwarded', String(dto.isForwarded));
+    if (dto.gifPlayback !== undefined) {
+      formData.append('gif_playback', String(dto.gifPlayback));
+    }
+    return formData;
   }
 }
