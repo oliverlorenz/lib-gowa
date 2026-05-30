@@ -32,12 +32,14 @@ Releases are fully automated via `semantic-release`. No manual steps required af
 | `refactor: …` / `docs: …` / `chore: …` / `ci: …` / `test: …` / `build: …` | no release | — |
 
 **When writing PR titles:**
+
 - Use imperative, lowercase: `feat: add group search` not `feat: Added group search`
 - Scope is optional: `feat(groups): add search` is fine
 - Breaking change via `!` suffix: `feat!: change constructor signature`
 - For breaking changes, also fill in the "Breaking changes" section of the PR template with migration instructions — this text ends up in the release notes
 
 **Do not:**
+
 - Create `chore(release): …` commits manually — those are written back by `semantic-release`
 - Bump the version in `package.json` manually — `semantic-release` owns the version
 - Edit `CHANGELOG.md` manually — it is auto-generated
@@ -46,7 +48,7 @@ Releases are fully automated via `semantic-release`. No manual steps required af
 
 Each domain lives in its own folder and is self-contained:
 
-```
+```text
 src/
   app/         AppService + index.ts
   chat/        ChatService + index.ts

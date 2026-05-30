@@ -141,7 +141,7 @@ export interface BusinessProfileResponse {
       id: string;
       name: string;
     }>;
-    profile_options: Record<string, any>;
+    profile_options: Record<string, unknown>;
     business_hours_timezone: string;
     business_hours: Array<{
       day_of_week: string;

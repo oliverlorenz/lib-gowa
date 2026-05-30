@@ -1,20 +1,22 @@
-import { AxiosInstance } from 'axios';
+import { type AxiosInstance } from 'axios';
 import { NewsletterMapper } from './newsletter.mapper';
-import { NewsletterResponseDto, NewsletterGenericResponseDto } from './newsletter.types';
+import { type NewsletterResponseDto, type NewsletterGenericResponseDto } from './newsletter.types';
 
 export class NewsletterService {
+  public static create(axios: AxiosInstance): NewsletterService {
+    return new NewsletterService(axios, new NewsletterMapper());
+  }
+
   constructor(
     private readonly axios: AxiosInstance,
     private readonly mapper: NewsletterMapper,
   ) {}
 
-  public static create(axios: AxiosInstance): NewsletterService {
-    return new NewsletterService(axios, new NewsletterMapper());
-  }
-
   public async getMyNewsletters(): Promise<NewsletterResponseDto | undefined> {
     const response = await this.axios.get('/user/my/newsletters');
-    return response.data ? this.mapper.toNewsletterResponseDto(response.data) : undefined;
+    return response.data !== undefined
+      ? this.mapper.toNewsletterResponseDto(response.data)
+      : undefined;
   }
 
   public async getMyNewslettersOrFail(): Promise<NewsletterResponseDto> {
@@ -28,7 +30,9 @@ export class NewsletterService {
   ): Promise<NewsletterGenericResponseDto | undefined> {
     const payload = this.mapper.toUnfollowNewsletterRequestDto(newsletterId);
     const response = await this.axios.post('/newsletter/unfollow', payload);
-    return response.data ? this.mapper.toGenericResponseDto(response.data) : undefined;
+    return response.data !== undefined
+      ? this.mapper.toGenericResponseDto(response.data)
+      : undefined;
   }
 
   public async unfollowNewsletterOrFail(

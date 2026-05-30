@@ -1,11 +1,11 @@
 import {
-  NewsletterResponseDto,
-  UnfollowNewsletterRequestDto,
-  NewsletterGenericResponseDto,
-  NewsletterDto,
+  type NewsletterResponseDto,
+  type UnfollowNewsletterRequestDto,
+  type NewsletterGenericResponseDto,
+  type NewsletterDto,
 } from './newsletter.types';
 
-export const mockNewsletterDto: NewsletterDto = {
+const mockNewsletterDto: NewsletterDto = {
   id: 'newsletter1',
   state: { type: 'active' },
   threadMetadata: {

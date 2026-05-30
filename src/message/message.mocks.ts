@@ -1,13 +1,13 @@
 import {
-  MessageDownloadResponse,
-  MessageRevokeRequest,
-  MessageDeleteRequest,
-  MessageReactRequest,
-  MessageUpdateRequest,
-  MessageReadRequest,
-  MessageStarRequest,
-  MessageUnstarRequest,
-  MessageResponse,
+  type MessageDownloadResponse,
+  type MessageRevokeRequest,
+  type MessageDeleteRequest,
+  type MessageReactRequest,
+  type MessageUpdateRequest,
+  type MessageReadRequest,
+  type MessageStarRequest,
+  type MessageUnstarRequest,
+  type MessageResponse,
 } from './message.types';
 
 export const mockMessageRevokeRequest: MessageRevokeRequest = {

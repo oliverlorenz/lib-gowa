@@ -1,18 +1,18 @@
-import { AxiosInstance } from 'axios';
+import { type AxiosInstance } from 'axios';
 import {
-  AppStatusResponse,
-  DeviceResponse,
-  GenericResponse,
-  LoginResponse,
-  LoginWithCodeResponse,
+  type AppStatusResponse,
+  type DeviceResponse,
+  type GenericResponse,
+  type LoginResponse,
+  type LoginWithCodeResponse,
 } from './app.types';
 
 export class AppService {
-  constructor(private readonly axios: AxiosInstance) {}
-
   public static create(axios: AxiosInstance): AppService {
     return new AppService(axios);
   }
+
+  constructor(private readonly axios: AxiosInstance) {}
 
   public async login(): Promise<LoginResponse | undefined> {
     const response = await this.axios.get<LoginResponse>('/app/login');

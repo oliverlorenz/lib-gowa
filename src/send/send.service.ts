@@ -1,38 +1,38 @@
-import { AxiosInstance } from 'axios';
+import { type AxiosInstance } from 'axios';
 import { SendMapper } from './send.mapper';
 import {
-  SendAudioByBlobDto,
-  SendAudioByUrlDto,
-  SendChatPresenceDto,
-  SendContactDto,
-  SendFileByBlobDto,
-  SendImageByBlobDto,
-  SendImageByUrlDto,
-  SendLinkDto,
-  SendLocationDto,
-  SendMessageDto,
-  SendPollDto,
-  SendPresenceDto,
-  SendResponseDto,
-  SendStickerByBlobDto,
-  SendStickerByUrlDto,
-  SendVideoByBlobDto,
-  SendVideoByUrlDto,
+  type SendAudioByBlobDto,
+  type SendAudioByUrlDto,
+  type SendChatPresenceDto,
+  type SendContactDto,
+  type SendFileByBlobDto,
+  type SendImageByBlobDto,
+  type SendImageByUrlDto,
+  type SendLinkDto,
+  type SendLocationDto,
+  type SendMessageDto,
+  type SendPollDto,
+  type SendPresenceDto,
+  type SendResponseDto,
+  type SendStickerByBlobDto,
+  type SendStickerByUrlDto,
+  type SendVideoByBlobDto,
+  type SendVideoByUrlDto,
 } from './send.types';
 
 export class SendService {
+  public static create(axios: AxiosInstance): SendService {
+    return new SendService(axios, new SendMapper());
+  }
+
   constructor(
     private readonly axios: AxiosInstance,
     private readonly mapper: SendMapper,
   ) {}
 
-  public static create(axios: AxiosInstance): SendService {
-    return new SendService(axios, new SendMapper());
-  }
-
   public async sendMessage(dto: SendMessageDto): Promise<SendResponseDto | undefined> {
     const response = await this.axios.post('/send/message', this.mapper.toSendMessageRequest(dto));
-    return response.data ? this.mapper.toSendResponseDto(response.data) : undefined;
+    return response.data !== undefined ? this.mapper.toSendResponseDto(response.data) : undefined;
   }
 
   public async sendMessageOrFail(dto: SendMessageDto): Promise<SendResponseDto> {
@@ -46,7 +46,7 @@ export class SendService {
       '/send/image',
       this.mapper.toSendImageByBlobRequest(dto),
     );
-    return response.data ? this.mapper.toSendResponseDto(response.data) : undefined;
+    return response.data !== undefined ? this.mapper.toSendResponseDto(response.data) : undefined;
   }
 
   public async sendImageByBlobOrFail(dto: SendImageByBlobDto): Promise<SendResponseDto> {
@@ -57,7 +57,7 @@ export class SendService {
 
   public async sendImageByUrl(dto: SendImageByUrlDto): Promise<SendResponseDto | undefined> {
     const response = await this.axios.post('/send/image', this.mapper.toSendImageByUrlRequest(dto));
-    return response.data ? this.mapper.toSendResponseDto(response.data) : undefined;
+    return response.data !== undefined ? this.mapper.toSendResponseDto(response.data) : undefined;
   }
 
   public async sendImageByUrlOrFail(dto: SendImageByUrlDto): Promise<SendResponseDto> {
@@ -71,7 +71,7 @@ export class SendService {
       '/send/audio',
       this.mapper.toSendAudioByBlobRequest(dto),
     );
-    return response.data ? this.mapper.toSendResponseDto(response.data) : undefined;
+    return response.data !== undefined ? this.mapper.toSendResponseDto(response.data) : undefined;
   }
 
   public async sendAudioByBlobOrFail(dto: SendAudioByBlobDto): Promise<SendResponseDto> {
@@ -82,7 +82,7 @@ export class SendService {
 
   public async sendAudioByUrl(dto: SendAudioByUrlDto): Promise<SendResponseDto | undefined> {
     const response = await this.axios.post('/send/audio', this.mapper.toSendAudioByUrlRequest(dto));
-    return response.data ? this.mapper.toSendResponseDto(response.data) : undefined;
+    return response.data !== undefined ? this.mapper.toSendResponseDto(response.data) : undefined;
   }
 
   public async sendAudioByUrlOrFail(dto: SendAudioByUrlDto): Promise<SendResponseDto> {
@@ -93,7 +93,7 @@ export class SendService {
 
   public async sendFileByBlob(dto: SendFileByBlobDto): Promise<SendResponseDto | undefined> {
     const response = await this.axios.post('/send/file', this.mapper.toSendFileByBlobRequest(dto));
-    return response.data ? this.mapper.toSendResponseDto(response.data) : undefined;
+    return response.data !== undefined ? this.mapper.toSendResponseDto(response.data) : undefined;
   }
 
   public async sendFileByBlobOrFail(dto: SendFileByBlobDto): Promise<SendResponseDto> {
@@ -107,7 +107,7 @@ export class SendService {
       '/send/sticker',
       this.mapper.toSendStickerByBlobRequest(dto),
     );
-    return response.data ? this.mapper.toSendResponseDto(response.data) : undefined;
+    return response.data !== undefined ? this.mapper.toSendResponseDto(response.data) : undefined;
   }
 
   public async sendStickerByBlobOrFail(dto: SendStickerByBlobDto): Promise<SendResponseDto> {
@@ -121,7 +121,7 @@ export class SendService {
       '/send/sticker',
       this.mapper.toSendStickerByUrlRequest(dto),
     );
-    return response.data ? this.mapper.toSendResponseDto(response.data) : undefined;
+    return response.data !== undefined ? this.mapper.toSendResponseDto(response.data) : undefined;
   }
 
   public async sendStickerByUrlOrFail(dto: SendStickerByUrlDto): Promise<SendResponseDto> {
@@ -135,7 +135,7 @@ export class SendService {
       '/send/video',
       this.mapper.toSendVideoByBlobRequest(dto),
     );
-    return response.data ? this.mapper.toSendResponseDto(response.data) : undefined;
+    return response.data !== undefined ? this.mapper.toSendResponseDto(response.data) : undefined;
   }
 
   public async sendVideoByBlobOrFail(dto: SendVideoByBlobDto): Promise<SendResponseDto> {
@@ -146,7 +146,7 @@ export class SendService {
 
   public async sendVideoByUrl(dto: SendVideoByUrlDto): Promise<SendResponseDto | undefined> {
     const response = await this.axios.post('/send/video', this.mapper.toSendVideoByUrlRequest(dto));
-    return response.data ? this.mapper.toSendResponseDto(response.data) : undefined;
+    return response.data !== undefined ? this.mapper.toSendResponseDto(response.data) : undefined;
   }
 
   public async sendVideoByUrlOrFail(dto: SendVideoByUrlDto): Promise<SendResponseDto> {
@@ -157,7 +157,7 @@ export class SendService {
 
   public async sendContact(dto: SendContactDto): Promise<SendResponseDto | undefined> {
     const response = await this.axios.post('/send/contact', this.mapper.toSendContactRequest(dto));
-    return response.data ? this.mapper.toSendResponseDto(response.data) : undefined;
+    return response.data !== undefined ? this.mapper.toSendResponseDto(response.data) : undefined;
   }
 
   public async sendContactOrFail(dto: SendContactDto): Promise<SendResponseDto> {
@@ -168,7 +168,7 @@ export class SendService {
 
   public async sendLink(dto: SendLinkDto): Promise<SendResponseDto | undefined> {
     const response = await this.axios.post('/send/link', this.mapper.toSendLinkRequest(dto));
-    return response.data ? this.mapper.toSendResponseDto(response.data) : undefined;
+    return response.data !== undefined ? this.mapper.toSendResponseDto(response.data) : undefined;
   }
 
   public async sendLinkOrFail(dto: SendLinkDto): Promise<SendResponseDto> {
@@ -182,7 +182,7 @@ export class SendService {
       '/send/location',
       this.mapper.toSendLocationRequest(dto),
     );
-    return response.data ? this.mapper.toSendResponseDto(response.data) : undefined;
+    return response.data !== undefined ? this.mapper.toSendResponseDto(response.data) : undefined;
   }
 
   public async sendLocationOrFail(dto: SendLocationDto): Promise<SendResponseDto> {
@@ -193,7 +193,7 @@ export class SendService {
 
   public async sendPoll(dto: SendPollDto): Promise<SendResponseDto | undefined> {
     const response = await this.axios.post('/send/poll', this.mapper.toSendPollRequest(dto));
-    return response.data ? this.mapper.toSendResponseDto(response.data) : undefined;
+    return response.data !== undefined ? this.mapper.toSendResponseDto(response.data) : undefined;
   }
 
   public async sendPollOrFail(dto: SendPollDto): Promise<SendResponseDto> {
@@ -207,7 +207,7 @@ export class SendService {
       '/send/presence',
       this.mapper.toSendPresenceRequest(dto),
     );
-    return response.data ? this.mapper.toSendResponseDto(response.data) : undefined;
+    return response.data !== undefined ? this.mapper.toSendResponseDto(response.data) : undefined;
   }
 
   public async sendPresenceOrFail(dto: SendPresenceDto): Promise<SendResponseDto> {
@@ -221,7 +221,7 @@ export class SendService {
       '/send/chat-presence',
       this.mapper.toSendChatPresenceRequest(dto),
     );
-    return response.data ? this.mapper.toSendResponseDto(response.data) : undefined;
+    return response.data !== undefined ? this.mapper.toSendResponseDto(response.data) : undefined;
   }
 
   public async sendChatPresenceOrFail(dto: SendChatPresenceDto): Promise<SendResponseDto> {

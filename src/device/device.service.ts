@@ -1,26 +1,26 @@
-import { AxiosInstance } from 'axios';
+import { type AxiosInstance } from 'axios';
 import {
-  DeviceAddResponse,
-  DeviceAddResponseDto,
-  DeviceGenericResponse,
-  DeviceInfoResponse,
-  DeviceInfoResponseDto,
-  DeviceListResponse,
-  DeviceListResponseDto,
-  DeviceStatusResponse,
-  DeviceStatusResponseDto,
+  type DeviceAddResponse,
+  type DeviceAddResponseDto,
+  type DeviceGenericResponse,
+  type DeviceInfoResponse,
+  type DeviceInfoResponseDto,
+  type DeviceListResponse,
+  type DeviceListResponseDto,
+  type DeviceStatusResponse,
+  type DeviceStatusResponseDto,
 } from './device.types';
 
 export class DeviceService {
-  constructor(private readonly axios: AxiosInstance) {}
-
   public static create(axios: AxiosInstance): DeviceService {
     return new DeviceService(axios);
   }
 
+  constructor(private readonly axios: AxiosInstance) {}
+
   public async listDevices(): Promise<DeviceListResponseDto | undefined> {
-    const response = await this.axios.get<DeviceListResponse>('/devices');
-    if (!response.data) return undefined;
+    const response = await this.axios.get<DeviceListResponse | undefined>('/devices');
+    if (response.data === undefined) return undefined;
     return {
       code: response.data.code,
       message: response.data.message,
@@ -43,10 +43,10 @@ export class DeviceService {
   }
 
   public async addDevice(deviceId?: string): Promise<DeviceAddResponseDto | undefined> {
-    const response = await this.axios.post<DeviceAddResponse>('/devices', {
+    const response = await this.axios.post<DeviceAddResponse | undefined>('/devices', {
       device_id: deviceId,
     });
-    if (!response.data) return undefined;
+    if (response.data === undefined) return undefined;
     return {
       code: response.data.code,
       message: response.data.message,
@@ -69,8 +69,8 @@ export class DeviceService {
   }
 
   public async getDevice(deviceId: string): Promise<DeviceInfoResponseDto | undefined> {
-    const response = await this.axios.get<DeviceInfoResponse>(`/devices/${deviceId}`);
-    if (!response.data) return undefined;
+    const response = await this.axios.get<DeviceInfoResponse | undefined>(`/devices/${deviceId}`);
+    if (response.data === undefined) return undefined;
     return {
       code: response.data.code,
       message: response.data.message,
@@ -164,8 +164,10 @@ export class DeviceService {
   }
 
   public async getDeviceStatus(deviceId: string): Promise<DeviceStatusResponseDto | undefined> {
-    const response = await this.axios.get<DeviceStatusResponse>(`/devices/${deviceId}/status`);
-    if (!response.data) return undefined;
+    const response = await this.axios.get<DeviceStatusResponse | undefined>(
+      `/devices/${deviceId}/status`,
+    );
+    if (response.data === undefined) return undefined;
     return {
       code: response.data.code,
       message: response.data.message,

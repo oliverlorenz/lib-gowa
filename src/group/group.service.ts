@@ -1,47 +1,47 @@
-import { AxiosInstance } from 'axios';
+import { type AxiosInstance } from 'axios';
 import { GroupMapper } from './group.mapper';
 import {
-  GroupInfoRequest,
-  GroupInfoDto,
-  CreateGroupDto,
-  CreateGroupResponseDto,
-  GetGroupParticipantsRequest,
-  GroupParticipantsDto,
-  ManageParticipantDto,
-  ManageParticipantRequest,
-  ManageParticipantResponseDto,
-  ExportGroupParticipantsRequest,
-  JoinGroupWithLinkRequest,
-  GenericResponseDto,
-  GetGroupInfoFromLinkRequest,
-  GroupInfoFromLinkDto,
-  GetGroupParticipantRequestsRequest,
-  GroupParticipantRequestListDto,
-  ApproveOrRejectParticipantRequest,
-  LeaveGroupRequest,
-  SetGroupPhotoDto,
-  SetGroupPhotoResponseDto,
-  SetGroupNameRequest,
-  SetGroupLockedRequest,
-  SetGroupAnnounceRequest,
-  SetGroupTopicRequest,
-  GetGroupInviteLinkRequest,
-  GetGroupInviteLinkResponseDto,
+  type GroupInfoRequest,
+  type GroupInfoDto,
+  type CreateGroupDto,
+  type CreateGroupResponseDto,
+  type GetGroupParticipantsRequest,
+  type GroupParticipantsDto,
+  type ManageParticipantDto,
+  type ManageParticipantRequest,
+  type ManageParticipantResponseDto,
+  type ExportGroupParticipantsRequest,
+  type JoinGroupWithLinkRequest,
+  type GenericResponseDto,
+  type GetGroupInfoFromLinkRequest,
+  type GroupInfoFromLinkDto,
+  type GetGroupParticipantRequestsRequest,
+  type GroupParticipantRequestListDto,
+  type ApproveOrRejectParticipantRequest,
+  type LeaveGroupRequest,
+  type SetGroupPhotoDto,
+  type SetGroupPhotoResponseDto,
+  type SetGroupNameRequest,
+  type SetGroupLockedRequest,
+  type SetGroupAnnounceRequest,
+  type SetGroupTopicRequest,
+  type GetGroupInviteLinkRequest,
+  type GetGroupInviteLinkResponseDto,
 } from './group.types';
 
 export class GroupService {
+  public static create(axios: AxiosInstance): GroupService {
+    return new GroupService(axios, new GroupMapper());
+  }
+
   constructor(
     private readonly axios: AxiosInstance,
     private readonly mapper: GroupMapper,
   ) {}
 
-  public static create(axios: AxiosInstance): GroupService {
-    return new GroupService(axios, new GroupMapper());
-  }
-
   public async getGroupInfo(request: GroupInfoRequest): Promise<GroupInfoDto | undefined> {
     const response = await this.axios.get('/group/info', { params: request });
-    return response.data ? this.mapper.toGroupInfoDto(response.data) : undefined;
+    return response.data !== undefined ? this.mapper.toGroupInfoDto(response.data) : undefined;
   }
   public async getGroupInfoOrFail(request: GroupInfoRequest): Promise<GroupInfoDto> {
     const result = await this.getGroupInfo(request);
@@ -51,7 +51,9 @@ export class GroupService {
 
   public async createGroup(dto: CreateGroupDto): Promise<CreateGroupResponseDto | undefined> {
     const response = await this.axios.post('/group', dto);
-    return response.data ? this.mapper.toCreateGroupResponseDto(response.data) : undefined;
+    return response.data !== undefined
+      ? this.mapper.toCreateGroupResponseDto(response.data)
+      : undefined;
   }
   public async createGroupOrFail(dto: CreateGroupDto): Promise<CreateGroupResponseDto> {
     const result = await this.createGroup(dto);
@@ -63,7 +65,9 @@ export class GroupService {
     request: GetGroupParticipantsRequest,
   ): Promise<GroupParticipantsDto | undefined> {
     const response = await this.axios.get('/group/participants', { params: request });
-    return response.data ? this.mapper.toGroupParticipantsDto(response.data) : undefined;
+    return response.data !== undefined
+      ? this.mapper.toGroupParticipantsDto(response.data)
+      : undefined;
   }
   public async getGroupParticipantsOrFail(
     request: GetGroupParticipantsRequest,
@@ -81,7 +85,9 @@ export class GroupService {
       participants: dto.participants,
     };
     const response = await this.axios.post('/group/participants', payload);
-    return response.data ? this.mapper.toManageParticipantResponseDto(response.data) : undefined;
+    return response.data !== undefined
+      ? this.mapper.toManageParticipantResponseDto(response.data)
+      : undefined;
   }
   public async addParticipantToGroupOrFail(
     dto: ManageParticipantDto,
@@ -116,7 +122,9 @@ export class GroupService {
       participants: dto.participants,
     };
     const response = await this.axios.post('/group/participants/remove', payload);
-    return response.data ? this.mapper.toManageParticipantResponseDto(response.data) : undefined;
+    return response.data !== undefined
+      ? this.mapper.toManageParticipantResponseDto(response.data)
+      : undefined;
   }
   public async removeParticipantFromGroupOrFail(
     dto: ManageParticipantDto,
@@ -134,7 +142,9 @@ export class GroupService {
       participants: dto.participants,
     };
     const response = await this.axios.post('/group/participants/promote', payload);
-    return response.data ? this.mapper.toManageParticipantResponseDto(response.data) : undefined;
+    return response.data !== undefined
+      ? this.mapper.toManageParticipantResponseDto(response.data)
+      : undefined;
   }
   public async promoteParticipantToAdminOrFail(
     dto: ManageParticipantDto,
@@ -152,7 +162,9 @@ export class GroupService {
       participants: dto.participants,
     };
     const response = await this.axios.post('/group/participants/demote', payload);
-    return response.data ? this.mapper.toManageParticipantResponseDto(response.data) : undefined;
+    return response.data !== undefined
+      ? this.mapper.toManageParticipantResponseDto(response.data)
+      : undefined;
   }
   public async demoteParticipantToMemberOrFail(
     dto: ManageParticipantDto,
@@ -178,7 +190,9 @@ export class GroupService {
     request: GetGroupInfoFromLinkRequest,
   ): Promise<GroupInfoFromLinkDto | undefined> {
     const response = await this.axios.get('/group/info-from-link', { params: request });
-    return response.data ? this.mapper.toGroupInfoFromLinkDto(response.data) : undefined;
+    return response.data !== undefined
+      ? this.mapper.toGroupInfoFromLinkDto(response.data)
+      : undefined;
   }
   public async getGroupInfoFromLinkOrFail(
     request: GetGroupInfoFromLinkRequest,
@@ -192,7 +206,9 @@ export class GroupService {
     request: GetGroupParticipantRequestsRequest,
   ): Promise<GroupParticipantRequestListDto | undefined> {
     const response = await this.axios.get('/group/participant-requests', { params: request });
-    return response.data ? this.mapper.toGroupParticipantRequestListDto(response.data) : undefined;
+    return response.data !== undefined
+      ? this.mapper.toGroupParticipantRequestListDto(response.data)
+      : undefined;
   }
   public async getGroupParticipantRequestsOrFail(
     request: GetGroupParticipantRequestsRequest,
@@ -245,7 +261,9 @@ export class GroupService {
     formData.append('group_id', dto.groupId);
     if (dto.photo) formData.append('photo', dto.photo);
     const response = await this.axios.post('/group/photo', formData);
-    return response.data ? this.mapper.toSetGroupPhotoResponseDto(response.data) : undefined;
+    return response.data !== undefined
+      ? this.mapper.toSetGroupPhotoResponseDto(response.data)
+      : undefined;
   }
   public async setGroupPhotoOrFail(dto: SetGroupPhotoDto): Promise<SetGroupPhotoResponseDto> {
     const result = await this.setGroupPhoto(dto);
@@ -299,7 +317,9 @@ export class GroupService {
     request: GetGroupInviteLinkRequest,
   ): Promise<GetGroupInviteLinkResponseDto | undefined> {
     const response = await this.axios.get('/group/invite-link', { params: request });
-    return response.data ? this.mapper.toGetGroupInviteLinkResponseDto(response.data) : undefined;
+    return response.data !== undefined
+      ? this.mapper.toGetGroupInviteLinkResponseDto(response.data)
+      : undefined;
   }
   public async getGroupInviteLinkOrFail(
     request: GetGroupInviteLinkRequest,

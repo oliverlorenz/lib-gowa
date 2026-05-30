@@ -1,5 +1,5 @@
-import { GroupService } from '../group';
-import { ChatService } from './chat.service';
+import { type GroupService } from '../group';
+import { type ChatService } from './chat.service';
 
 export function isGroupChat(chatId: string): boolean {
   return chatId.endsWith('@g.us');
@@ -31,6 +31,6 @@ export async function getChatNameOrFail(
   groupService: GroupService,
 ): Promise<string> {
   const name = await getChatName(chatId, chatService, groupService);
-  if (!name) throw new Error(`Chat name not found for '${chatId}'`);
+  if (name === undefined || name === '') throw new Error(`Chat name not found for '${chatId}'`);
   return name;
 }
