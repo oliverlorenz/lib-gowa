@@ -1,3 +1,14 @@
+## [2.0.0](https://github.com/oliverlorenz/lib-gowa/compare/v1.2.1...v2.0.0) (2026-11-12)
+
+### ⚠ BREAKING CHANGES
+
+* the package is now ESM-only. CommonJS consumers must
+use dynamic import() or require(esm) on Node.js >= 22.12.
+
+### Features
+
+* migrate to ESM ("type": "module") ([e8fe746](https://github.com/oliverlorenz/lib-gowa/commit/e8fe7466f3a29e600d329bdb7d13cf45d84b6b0a)), closes [#24](https://github.com/oliverlorenz/lib-gowa/issues/24)
+
 ## [1.2.1](https://github.com/oliverlorenz/lib-gowa/compare/v1.2.0...v1.2.1) (2026-05-28)
 
 ### Bug Fixes
