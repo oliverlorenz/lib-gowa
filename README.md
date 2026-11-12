@@ -51,7 +51,7 @@ const app = AppService.create(httpClient);
 ```
 
 | Method | Description |
-|---|---|
+| --- | --- |
 | `login()` | Initiate login (returns QR code link) |
 | `loginWithPairingCode(phone)` | Initiate login with pairing code |
 | `logout()` | Disconnect and remove session |
@@ -72,7 +72,7 @@ const devices = DeviceService.create(httpClient);
 ```
 
 | Method | Description |
-|---|---|
+| --- | --- |
 | `listDevices()` | List all registered devices |
 | `addDevice(deviceId?)` | Register a new device slot |
 | `getDevice(deviceId)` | Get device info |
@@ -96,7 +96,7 @@ const users = UserService.create(httpClient);
 ```
 
 | Method | Description |
-|---|---|
+| --- | --- |
 | `getUserInfo(phone)` | Get user profile info |
 | `getUserAvatar(phone, isPreview?, isCommunity?)` | Get user avatar URL |
 | `changeUserAvatar(avatar)` | Update own avatar |
@@ -121,7 +121,7 @@ const send = SendService.create(httpClient);
 ```
 
 | Method | Description |
-|---|---|
+| --- | --- |
 | `sendMessage(dto)` | Send a text message (supports `mentions`, `replyMessageId`, `duration`) |
 | `sendImageByBlob(dto)` / `sendImageByUrl(dto)` | Send an image |
 | `sendAudioByBlob(dto)` / `sendAudioByUrl(dto)` | Send audio |
@@ -159,7 +159,7 @@ const messages = MessageService.create(httpClient);
 ```
 
 | Method | Description |
-|---|---|
+| --- | --- |
 | `revokeMessage(dto)` | Revoke (unsend) a message |
 | `deleteMessage(dto)` | Delete a message for yourself |
 | `reactMessage(dto)` | React to a message with an emoji |
@@ -182,7 +182,7 @@ const chats = ChatService.create(httpClient);
 ```
 
 | Method | Description |
-|---|---|
+| --- | --- |
 | `listChats(params?)` | List chats with optional filtering/pagination |
 | `getChatMessages(chatJid, params?)` | Get messages for a chat |
 | `labelChat(chatJid, payload)` | Add or remove a label |
@@ -205,7 +205,7 @@ const name = await getChatNameOrFail(chatId, chatService, groupService); // thro
 ```
 
 | Function | Description |
-|---|---|
+| --- | --- |
 | `isGroupChat(chatId)` | Returns `true` if the JID belongs to a group chat (`@g.us`) |
 | `isDirectChat(chatId)` | Returns `true` if the JID belongs to a 1:1 chat (`@s.whatsapp.net`) |
 | `getChatName(chatId, chatService, groupService)` | Returns the display name of a group or direct chat, or `undefined` |
@@ -222,7 +222,7 @@ const groups = GroupService.create(httpClient);
 ```
 
 | Method | Description |
-|---|---|
+| --- | --- |
 | `getGroupInfo(request)` | Get group metadata |
 | `createGroup(dto)` | Create a new group |
 | `getGroupParticipants(dto)` | List group participants |
@@ -257,7 +257,7 @@ const newsletters = NewsletterService.create(httpClient);
 ```
 
 | Method | Description |
-|---|---|
+| --- | --- |
 | `getMyNewsletters()` | List subscribed newsletters |
 | `unfollowNewsletter(newsletterId)` | Unsubscribe from a newsletter |
 
