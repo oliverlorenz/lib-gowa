@@ -24,8 +24,8 @@ jobs:
       docs: ${{ github.event_name == 'push' && 'true' || steps.filter.outputs.docs }}
       deps: ${{ github.event_name == 'push' && 'true' || steps.filter.outputs.deps }}
     steps:
-      - uses: actions/checkout@v4.2.2
-      - uses: dorny/paths-filter@v3
+      - uses: actions/checkout@v7.0.1
+      - uses: dorny/paths-filter@v4
         id: filter
         with:
           filters: |
@@ -39,6 +39,7 @@ jobs:
               - '.prettierrc'
               - 'package.json'
               - 'package-lock.json'
+              - '.nvmrc'
             docs:
               - '*.md'
               - 'scripts/lint-readme.mjs'
@@ -60,14 +61,14 @@ jobs:
           - types
           - knip
     steps:
-      - uses: actions/checkout@v4.2.2
-      - uses: actions/setup-node@v4.4.0
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
         with:
           node-version-file: '.nvmrc'
           cache: 'npm'
       - name: Configure npm to use GitHub Package Registry
         run: echo "//npm.pkg.github.com/:_authToken=${{ secrets.GITHUB_TOKEN }}" > ~/.npmrc
-      - run: npm install
+      - run: npm ci
       - run: npm run lint:${{ matrix.linter }}
 
   lint-docs:
@@ -82,14 +83,14 @@ jobs:
           - md
           - readme
     steps:
-      - uses: actions/checkout@v4.2.2
-      - uses: actions/setup-node@v4.4.0
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
         with:
           node-version-file: '.nvmrc'
           cache: 'npm'
       - name: Configure npm to use GitHub Package Registry
         run: echo "//npm.pkg.github.com/:_authToken=${{ secrets.GITHUB_TOKEN }}" > ~/.npmrc
-      - run: npm install
+      - run: npm ci
       - run: npm run lint:${{ matrix.linter }}
 
   test:
@@ -98,14 +99,14 @@ jobs:
     if: needs.changes.outputs.src == 'true'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4.2.2
-      - uses: actions/setup-node@v4.4.0
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
         with:
           node-version-file: '.nvmrc'
           cache: 'npm'
       - name: Configure npm to use GitHub Package Registry
         run: echo "//npm.pkg.github.com/:_authToken=${{ secrets.GITHUB_TOKEN }}" > ~/.npmrc
-      - run: npm install
+      - run: npm ci
       - run: npm test
       - name: Check package types (attw)
         run: npm run lint:attw
@@ -116,15 +117,15 @@ jobs:
     if: needs.changes.outputs.deps == 'true'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4.2.2
-      - uses: actions/setup-node@v4.4.0
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
         with:
           node-version-file: '.nvmrc'
           cache: 'npm'
       - name: Configure npm to use GitHub Package Registry
         run: echo "//npm.pkg.github.com/:_authToken=${{ secrets.GITHUB_TOKEN }}" > ~/.npmrc
-      - run: npm install
+      - run: npm ci
       - run: npm run build
       - run: npm run lint:publint
       - name: Audit dependencies
-        run: npm audit --audit-level=high
+        run: npm run lint:audit

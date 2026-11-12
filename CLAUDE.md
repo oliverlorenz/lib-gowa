@@ -6,11 +6,19 @@ TypeScript library for the GoWA (Go WhatsApp) API. Covers app management (login/
 
 ```bash
 npm test              # build + vitest with coverage (also runs on pre-commit)
-npm run test:watch    # vitest watch mode with coverage
+npm run test:watch    # vitest watch mode with HTML coverage
 npm run build         # tsc compile → dist/
 npm run lint:eslint   # ESLint (also runs on pre-push)
 npm run lint:prettier # Prettier format check (also runs on pre-push)
 npm run lint:types    # tsc --noEmit + tsc-strict plugin
+npm run lint:knip     # knip — unused exports, files, dependencies
+npm run lint:md       # markdownlint — markdown syntax in all *.md files
+npm run lint:readme   # check README.md has required sections (Installation, Usage)
+npm run lint:links    # check all links in README.md are reachable (local only, not in CI)
+npm run lint:publint  # publint — package.json exports/main/types correctly configured
+npm run lint:attw     # are-the-types-wrong — TypeScript types correctly exported (needs dist/)
+npm run lint:audit    # audit-ci — fail on high-severity dependency vulnerabilities
+npm run check:all     # run all git hooks locally
 ```
 
 Git hooks: pre-commit runs `test`; pre-push runs `lint:eslint && lint:prettier && test`.
@@ -67,6 +75,23 @@ Every domain folder exposes a barrel `index.ts` that re-exports all public symbo
 - `XxxService` — accepts `AxiosInstance` directly, makes HTTP calls inline
 - `XxxMapper` — maps between DTOs and API request/response types (not every domain needs one)
 - `XxxTypes.ts` — domain model types and enums (plain TypeScript `type`, never a class)
+- `xxx.mocks.ts` — shared test fixtures and mock instances
+- File names: kebab-case (e.g., `group.service.ts`, `group.mapper.ts`)
+- Class/interface/enum/type names: PascalCase
+- Variable/property names: camelCase
+- Function names: verb-heavy and explicit about intent, e.g. `findUserById`, `deactivateUserAndRevokeSessions`
+
+## Coding principles
+
+- **Single Responsibility:** each function/class/module does one thing well
+- **Stateless services:** no shared mutable state, no internal caches — pass all needed data as parameters or inject as dependencies
+- **OrFail pattern:** for every operation provide two variants:
+  - Base: returns `T | undefined` (never `null`)
+  - Strict: calls the base and throws a descriptive `Error` if the result is `undefined` — suffix `OrFail`
+  - Do not mix return-based and exception-based flows in one function
+- **Dependency injection:** all configuration and collaborators are passed in via constructor or parameters — no hidden state, no static dependencies
+- **Domain-Driven Design:** organize code by domain concept, not by technical layer; core business logic is isolated from frameworks
+- Use classes for **Services** and **Mappers**; use plain `type` for domain data structures — never a class for types
 
 ## Patterns
 
@@ -112,13 +137,24 @@ export type LoginResponse = CamelCasedPropertiesDeep<{
 
 ## TypeScript rules
 
-Strict mode is fully enabled. The ESLint config adds:
+Strict mode is fully enabled. The ESLint config enforces:
 
 - `@typescript-eslint/explicit-function-return-type: error` — every function needs an explicit return type
 - `@typescript-eslint/explicit-member-accessibility: error` — every class member needs `public`/`private`/`protected` (constructors excluded)
-- `@typescript-eslint/no-non-null-assertion: error` — no `!` operator (disabled in `*.spec.ts`)
+- `@typescript-eslint/no-non-null-assertion: error` — no `!` operator (disabled in `*.test.ts`)
 - `@typescript-eslint/no-floating-promises: error` — all promises must be awaited or explicitly handled
 - `@typescript-eslint/no-unused-vars: error` — underscore prefix `_foo` exempts from the rule
+- `check-file/filename-naming-convention: error` — all `.ts` files in `src/` must use KEBAB_CASE
+- `@typescript-eslint/naming-convention: error` — classes/interfaces/enums/typeAliases must be PascalCase
+- `@typescript-eslint/consistent-type-imports: error` — type-only imports must use `import type`
+- `@typescript-eslint/strict-boolean-expressions: error` — no implicit boolean coercions (`if (str)` → `if (str !== '')`)
+- `@typescript-eslint/prefer-nullish-coalescing: error` — use `??` instead of `||` for null/undefined fallbacks
+- `@typescript-eslint/no-unnecessary-condition: error` — no always-true or always-false conditions
+- `@typescript-eslint/member-ordering: error` — class member order: static fields → static methods → constructor → instance fields → public methods → private methods
+- `no-only-tests/no-only-tests: error` — no `test.only` or `describe.only` in test files
+- `@typescript-eslint/require-await: error` — `async` functions must contain at least one `await`
+- `@typescript-eslint/no-misused-promises: error` — no Promises in `forEach`, `if()` conditions etc.
+- `@typescript-eslint/switch-exhaustiveness-check: error` — switch over union types must cover all cases
 - No comments describing what code does — prefer self-documenting names
 
 ## Testing
@@ -127,6 +163,12 @@ Strict mode is fully enabled. The ESLint config adds:
 - Use Vitest; import `describe`, `it`, `expect`, `vi`, `type Mocked` explicitly from `vitest` (no globals)
 - Use `vitest-mock-extended` (`mock<T>()`) to mock dependencies
 - Coverage thresholds: 80% on all metrics (see `vitest.config.ts`)
+- Tests must be deterministic and stateless — no reliance on external systems
+- Follow Arrange-Act-Assert (AAA) pattern; each test covers exactly one behavior
+- Use descriptive test names that explain the scenario and expected outcome
+- Do not write tests for `*.types.ts` files
+- Create mocks in `*.mocks.ts` files, not inline
+- Cover both variants: the base (returns `undefined`) and the `OrFail` (throws)
 
 ## Module format
 
@@ -158,3 +200,4 @@ Run `git branch` and `git status` to confirm you are on `main` and the working t
 
 - Node >= 22.0.0
 - Publish target: `https://npm.pkg.github.com`
+- ESM only — the package has no CommonJS build; consumers must `import`, not `require`
