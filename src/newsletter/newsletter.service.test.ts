@@ -1,16 +1,17 @@
-import { NewsletterService } from './newsletter.service';
-import { NewsletterMapper } from './newsletter.mapper';
-import { mock } from 'jest-mock-extended';
+import { beforeEach, describe, expect, it, type Mocked } from 'vitest';
+import { NewsletterService } from './newsletter.service.js';
+import { NewsletterMapper } from './newsletter.mapper.js';
+import { mock } from 'vitest-mock-extended';
 import {
   mockNewsletterResponse,
   mockUnfollowNewsletterRequest,
   mockGenericResponse,
-} from './newsletter.mocks';
+} from './newsletter.mocks.js';
 import { AxiosInstance } from 'axios';
 
 describe('GowaNewsletterService', () => {
-  let axiosMock: jest.Mocked<AxiosInstance>;
-  let mapperMock: jest.Mocked<NewsletterMapper>;
+  let axiosMock: Mocked<AxiosInstance>;
+  let mapperMock: Mocked<NewsletterMapper>;
   let service: NewsletterService;
 
   beforeEach(() => {

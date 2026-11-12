@@ -1,5 +1,6 @@
-import { DeviceService } from './device.service';
-import { mock } from 'jest-mock-extended';
+import { beforeEach, describe, expect, it, type Mocked } from 'vitest';
+import { DeviceService } from './device.service.js';
+import { mock } from 'vitest-mock-extended';
 import { AxiosInstance } from 'axios';
 import {
   DeviceListResponse,
@@ -7,7 +8,7 @@ import {
   DeviceInfoResponse,
   DeviceStatusResponse,
   DeviceGenericResponse,
-} from './device.types';
+} from './device.types.js';
 
 const mockDeviceInfo = {
   id: 'dev1',
@@ -62,7 +63,7 @@ const mockDeviceGenericResponse: DeviceGenericResponse = {
 };
 
 describe('DeviceService', () => {
-  let axiosMock: jest.Mocked<AxiosInstance>;
+  let axiosMock: Mocked<AxiosInstance>;
   let service: DeviceService;
 
   beforeEach(() => {

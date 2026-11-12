@@ -17,7 +17,7 @@ import {
   type MessageReadDto,
   type MessageStarDto,
   type MessageUnstarDto,
-} from './message.types';
+} from './message.types.js';
 
 export class MessageMapper {
   /////////////////////////////////////////////////////////////////////////////

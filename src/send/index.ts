@@ -1,2 +1,2 @@
-export * from './send.types';
-export * from './send.service';
+export * from './send.types.js';
+export * from './send.service.js';

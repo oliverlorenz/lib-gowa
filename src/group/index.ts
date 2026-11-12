@@ -1,2 +1,2 @@
-export * from './group.service';
-export * from './group.types';
+export * from './group.service.js';
+export * from './group.types.js';

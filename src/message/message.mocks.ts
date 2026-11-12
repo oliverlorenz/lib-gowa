@@ -8,7 +8,7 @@ import {
   type MessageStarRequest,
   type MessageUnstarRequest,
   type MessageResponse,
-} from './message.types';
+} from './message.types.js';
 
 export const mockMessageRevokeRequest: MessageRevokeRequest = {
   message_id: 'msg1',

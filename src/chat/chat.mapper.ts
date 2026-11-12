@@ -11,7 +11,7 @@ import {
   type ChatMessagesResponseDto,
   type LabelChatResponseDto,
   type PinChatResponseDto,
-} from './chat.types';
+} from './chat.types.js';
 
 export class ChatMapper {
   public toChatListResponseDto(response: ChatListResponse): ChatListResponseDto {

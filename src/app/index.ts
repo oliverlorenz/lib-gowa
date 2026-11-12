@@ -1,2 +1,2 @@
-export * from './app.types';
-export * from './app.service';
+export * from './app.types.js';
+export * from './app.service.js';

@@ -5,7 +5,7 @@ import {
   type GenericResponse,
   type LoginResponse,
   type LoginWithCodeResponse,
-} from './app.types';
+} from './app.types.js';
 
 export class AppService {
   public static create(axios: AxiosInstance): AppService {

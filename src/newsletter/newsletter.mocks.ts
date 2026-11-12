@@ -3,7 +3,7 @@ import {
   type UnfollowNewsletterRequestDto,
   type NewsletterGenericResponseDto,
   type NewsletterDto,
-} from './newsletter.types';
+} from './newsletter.types.js';
 
 const mockNewsletterDto: NewsletterDto = {
   id: 'newsletter1',

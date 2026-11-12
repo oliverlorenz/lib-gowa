@@ -11,6 +11,8 @@ Published as `@oliverlorenz/lib-gowa` to the GitHub npm registry.
 npm install @oliverlorenz/lib-gowa
 ```
 
+The package is ESM-only (`"type": "module"`) and requires Node.js >= 22. CommonJS consumers can load it via `require()` on Node.js >= 22.12 (`require(esm)`), or via dynamic `import()`.
+
 ## Usage
 
 Each domain exposes a service class with a static `create` factory that accepts an Axios instance. Every method has a nullable variant returning `T | undefined` and an `OrFail` variant that throws if the response is absent.

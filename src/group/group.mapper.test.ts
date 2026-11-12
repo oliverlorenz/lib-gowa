@@ -1,4 +1,5 @@
-import { GroupMapper } from './group.mapper';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { GroupMapper } from './group.mapper.js';
 import {
   mockGroupInfoResponse,
   mockCreateGroupResponse,
@@ -8,7 +9,7 @@ import {
   mockGroupParticipantRequestListResponse,
   mockSetGroupPhotoResponse,
   mockGetGroupInviteLinkResponse,
-} from './group.mocks';
+} from './group.mocks.js';
 
 describe('GroupMapper', () => {
   let mapper: GroupMapper;

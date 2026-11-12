@@ -5,8 +5,8 @@ TypeScript library for the GoWA (Go WhatsApp) API. Covers app management (login/
 ## Commands
 
 ```bash
-npm test              # build + jest with coverage (also runs on pre-commit)
-npm run test:watch    # jest watch mode with HTML coverage
+npm test              # build + vitest with coverage (also runs on pre-commit)
+npm run test:watch    # vitest watch mode with coverage
 npm run build         # tsc compile → dist/
 npm run lint:eslint   # ESLint (also runs on pre-push)
 npm run lint:prettier # Prettier format check (also runs on pre-push)
@@ -124,8 +124,14 @@ Strict mode is fully enabled. The ESLint config adds:
 ## Testing
 
 - Test files colocated with source: `app.service.test.ts` next to `app.service.ts`
-- Use `jest-mock-extended` (`mock<T>()`) to mock dependencies
-- Coverage is collected but no thresholds are enforced
+- Use Vitest; import `describe`, `it`, `expect`, `vi`, `type Mocked` explicitly from `vitest` (no globals)
+- Use `vitest-mock-extended` (`mock<T>()`) to mock dependencies
+- Coverage thresholds: 80% on all metrics (see `vitest.config.ts`)
+
+## Module format
+
+- ESM-only (`"type": "module"`, `module`/`moduleResolution: nodenext`)
+- Relative imports need explicit `.js` extensions (directories: `./foo/index.js`)
 
 ## Installing
 

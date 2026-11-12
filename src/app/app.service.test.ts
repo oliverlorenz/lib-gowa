@@ -1,16 +1,17 @@
-import { AppService } from './app.service';
+import { beforeEach, describe, expect, it, type Mocked } from 'vitest';
+import { AppService } from './app.service.js';
 import {
   AppStatusResponse,
   DeviceResponse,
   GenericResponse,
   LoginResponse,
   LoginWithCodeResponse,
-} from './app.types';
+} from './app.types.js';
 import { AxiosHeaders, AxiosInstance, AxiosResponse } from 'axios';
-import { mock } from 'jest-mock-extended';
+import { mock } from 'vitest-mock-extended';
 
 describe('GowaAppService', () => {
-  let axiosMock: jest.Mocked<AxiosInstance>;
+  let axiosMock: Mocked<AxiosInstance>;
   let service: AppService;
 
   beforeEach(() => {

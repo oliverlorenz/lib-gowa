@@ -1,5 +1,5 @@
 import { type AxiosInstance } from 'axios';
-import { ChatMapper } from './chat.mapper';
+import { ChatMapper } from './chat.mapper.js';
 import {
   type ArchiveChatRequest,
   type ArchiveChatResponse,
@@ -17,7 +17,7 @@ import {
   type SetDisappearingTimerRequest,
   type SetDisappearingTimerResponse,
   type SetDisappearingTimerResponseDto,
-} from './chat.types';
+} from './chat.types.js';
 
 export class ChatService {
   public static create(axios: AxiosInstance): ChatService {

@@ -1,9 +1,10 @@
-import { NewsletterMapper } from './newsletter.mapper';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { NewsletterMapper } from './newsletter.mapper.js';
 import {
   mockNewsletterResponse,
   mockUnfollowNewsletterRequest,
   mockGenericResponse,
-} from './newsletter.mocks';
+} from './newsletter.mocks.js';
 
 describe('NewsletterMapper', () => {
   let mapper: NewsletterMapper;

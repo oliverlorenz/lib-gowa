@@ -1,7 +1,8 @@
 {
   "compilerOptions": {
-    "target": "es2016" ,
-    "module": "commonjs" ,
+    "target": "es2022" ,
+    "module": "nodenext" ,
+    "moduleResolution": "nodenext" ,
     "rootDir": "./src" ,
     "outDir": "./dist" ,
     "esModuleInterop": true ,
@@ -12,12 +13,12 @@
     "strictFunctionTypes": true ,
     "noImplicitThis": true ,
     "alwaysStrict": true,
+    "sourceMap": true,
     "noImplicitReturns": true,
     "skipLibCheck": true,
     "pretty": true,
     "declaration": true,
     "declarationMap": true,
-    "types": ["node", "jest"],
     "plugins": [
       {
         "name": "typescript-strict-plugin",
@@ -25,5 +26,6 @@
       }
     ]
   },
-  "exclude": ["**/*.test.ts", "node_modules", "dist"]
+  "include": ["src/**/*.ts"],
+  "exclude": ["**/*.test.ts", "node_modules"]
 }

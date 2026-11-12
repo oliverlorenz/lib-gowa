@@ -1,5 +1,6 @@
-import { UserService } from './user.service';
-import { mock } from 'jest-mock-extended';
+import { beforeEach, describe, expect, it, type Mocked } from 'vitest';
+import { UserService } from './user.service.js';
+import { mock } from 'vitest-mock-extended';
 import {
   mockUserInfoResponse,
   mockUserAvatarResponse,
@@ -9,11 +10,11 @@ import {
   mockMyListContactsResponse,
   mockUserCheckResponse,
   mockBusinessProfileResponse,
-} from './user.mocks';
+} from './user.mocks.js';
 import { AxiosInstance } from 'axios';
 
 describe('GowaUserService', () => {
-  let axiosMock: jest.Mocked<AxiosInstance>;
+  let axiosMock: Mocked<AxiosInstance>;
   let service: UserService;
 
   beforeEach(() => {

@@ -27,7 +27,7 @@ import {
   type SendVideoBaseDto,
   type SendVideoByBlobDto,
   type SendVideoByUrlDto,
-} from './send.types';
+} from './send.types.js';
 
 export class SendMapper {
   /////////////////////////////////////////////////////////////////////////////

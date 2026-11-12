@@ -1,2 +1,2 @@
-export * from './device.service';
-export * from './device.types';
+export * from './device.service.js';
+export * from './device.types.js';

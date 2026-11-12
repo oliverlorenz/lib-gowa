@@ -1,5 +1,6 @@
-import { ChatService } from './chat.service';
-import { ChatMapper } from './chat.mapper';
+import { beforeEach, describe, expect, it, type Mocked } from 'vitest';
+import { ChatService } from './chat.service.js';
+import { ChatMapper } from './chat.mapper.js';
 import {
   mockArchiveChatRequest,
   mockArchiveChatResponse,
@@ -11,13 +12,13 @@ import {
   mockPinChatResponse,
   mockSetDisappearingTimerRequest,
   mockSetDisappearingTimerResponse,
-} from './chat.mocks';
-import { mock } from 'jest-mock-extended';
+} from './chat.mocks.js';
+import { mock } from 'vitest-mock-extended';
 import { AxiosInstance } from 'axios';
 
 describe('GowaChatService', () => {
-  let axiosMock: jest.Mocked<AxiosInstance>;
-  let mapperMock: jest.Mocked<ChatMapper>;
+  let axiosMock: Mocked<AxiosInstance>;
+  let mapperMock: Mocked<ChatMapper>;
   let service: ChatService;
 
   beforeEach(() => {

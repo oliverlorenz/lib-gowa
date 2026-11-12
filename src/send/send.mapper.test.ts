@@ -1,4 +1,5 @@
-import { SendMapper } from './send.mapper';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { SendMapper } from './send.mapper.js';
 import {
   mockSendMessageDto,
   mockSendMessageRequest,
@@ -19,7 +20,7 @@ import {
   mockSendPollDto,
   mockSendPresenceDto,
   mockSendChatPresenceDto,
-} from './send.mocks';
+} from './send.mocks.js';
 
 describe('SendMapper', () => {
   let mapper: SendMapper;

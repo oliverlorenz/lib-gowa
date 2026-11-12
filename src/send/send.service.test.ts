@@ -1,6 +1,7 @@
-import { SendService } from './send.service';
-import { SendMapper } from './send.mapper';
-import { mock } from 'jest-mock-extended';
+import { beforeEach, describe, expect, it, type Mocked } from 'vitest';
+import { SendService } from './send.service.js';
+import { SendMapper } from './send.mapper.js';
+import { mock } from 'vitest-mock-extended';
 import {
   mockSendMessageDto,
   mockSendMessageRequest,
@@ -21,12 +22,12 @@ import {
   mockSendPollDto,
   mockSendPresenceDto,
   mockSendChatPresenceDto,
-} from './send.mocks';
+} from './send.mocks.js';
 import { AxiosInstance } from 'axios';
 
 describe('GowaSendService', () => {
-  let axiosMock: jest.Mocked<AxiosInstance>;
-  let mapperMock: jest.Mocked<SendMapper>;
+  let axiosMock: Mocked<AxiosInstance>;
+  let mapperMock: Mocked<SendMapper>;
   let service: SendService;
 
   beforeEach(() => {

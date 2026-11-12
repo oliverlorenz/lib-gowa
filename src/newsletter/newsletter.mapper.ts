@@ -2,7 +2,7 @@ import {
   type NewsletterResponseDto,
   type UnfollowNewsletterRequestDto,
   type NewsletterGenericResponseDto,
-} from './newsletter.types';
+} from './newsletter.types.js';
 
 export class NewsletterMapper {
   public toNewsletterResponseDto(response: NewsletterResponseDto): NewsletterResponseDto {

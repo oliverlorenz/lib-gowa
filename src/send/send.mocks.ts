@@ -18,7 +18,7 @@ import {
   type SendChatPresenceDto,
   type SendResponse,
   type SendResponseDto,
-} from './send.types';
+} from './send.types.js';
 
 export const mockSendMessageDto: SendMessageDto = {
   phone: '1234567890',

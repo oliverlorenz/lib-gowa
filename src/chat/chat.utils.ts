@@ -1,5 +1,5 @@
-import { type GroupService } from '../group';
-import { type ChatService } from './chat.service';
+import { type GroupService } from '../group/index.js';
+import { type ChatService } from './chat.service.js';
 
 export function isGroupChat(chatId: string): boolean {
   return chatId.endsWith('@g.us');

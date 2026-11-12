@@ -8,7 +8,7 @@ import {
   type MyListContactsResponse,
   type UserCheckResponse,
   type BusinessProfileResponse,
-} from './user.types';
+} from './user.types.js';
 
 export class UserService {
   public static create(axios: AxiosInstance): UserService {
