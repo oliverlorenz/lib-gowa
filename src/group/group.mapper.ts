@@ -15,7 +15,7 @@ import {
   type SetGroupPhotoResponseDto,
   type GetGroupInviteLinkResponse,
   type GetGroupInviteLinkResponseDto,
-} from './group.types';
+} from './group.types.js';
 
 export class GroupMapper {
   /////////////////////////////////////////////////////////////////////////////

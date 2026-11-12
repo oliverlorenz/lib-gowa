@@ -9,7 +9,7 @@ import {
   type DeviceListResponseDto,
   type DeviceStatusResponse,
   type DeviceStatusResponseDto,
-} from './device.types';
+} from './device.types.js';
 
 export class DeviceService {
   public static create(axios: AxiosInstance): DeviceService {

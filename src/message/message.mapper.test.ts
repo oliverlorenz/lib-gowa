@@ -1,4 +1,5 @@
-import { MessageMapper } from './message.mapper';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { MessageMapper } from './message.mapper.js';
 import {
   mockMessageDownloadResponse,
   mockMessageRevokeRequest,
@@ -9,7 +10,7 @@ import {
   mockMessageStarRequest,
   mockMessageUnstarRequest,
   mockMessageResponse,
-} from './message.mocks';
+} from './message.mocks.js';
 
 describe('MessageMapper', () => {
   let mapper: MessageMapper;

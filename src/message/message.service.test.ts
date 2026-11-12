@@ -1,6 +1,7 @@
-import { MessageService } from './message.service';
-import { MessageMapper } from './message.mapper';
-import { mock } from 'jest-mock-extended';
+import { beforeEach, describe, expect, it, type Mocked } from 'vitest';
+import { MessageService } from './message.service.js';
+import { MessageMapper } from './message.mapper.js';
+import { mock } from 'vitest-mock-extended';
 import {
   mockMessageDownloadResponse,
   mockMessageRevokeRequest,
@@ -11,12 +12,12 @@ import {
   mockMessageStarRequest,
   mockMessageUnstarRequest,
   mockMessageResponse,
-} from './message.mocks';
+} from './message.mocks.js';
 import { AxiosInstance } from 'axios';
 
 describe('MessageService', () => {
-  let axiosMock: jest.Mocked<AxiosInstance>;
-  let mapperMock: jest.Mocked<MessageMapper>;
+  let axiosMock: Mocked<AxiosInstance>;
+  let mapperMock: Mocked<MessageMapper>;
   let service: MessageService;
 
   beforeEach(() => {

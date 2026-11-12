@@ -1,9 +1,10 @@
-import { mock } from 'jest-mock-extended';
-import { GroupService } from '../group';
-import { ChatService } from './chat.service';
-import { ChatListResponseDto } from './chat.types';
-import { getChatName, getChatNameOrFail, isDirectChat, isGroupChat } from './chat.utils';
-import { GroupInfoDto } from '../group';
+import { beforeEach, describe, expect, it, type Mocked } from 'vitest';
+import { mock } from 'vitest-mock-extended';
+import { GroupService } from '../group/index.js';
+import { ChatService } from './chat.service.js';
+import { ChatListResponseDto } from './chat.types.js';
+import { getChatName, getChatNameOrFail, isDirectChat, isGroupChat } from './chat.utils.js';
+import { GroupInfoDto } from '../group/index.js';
 
 describe('isGroupChat', () => {
   it('returns true for a group JID', () => {
@@ -26,8 +27,8 @@ describe('isDirectChat', () => {
 });
 
 describe('getChatName', () => {
-  let chatServiceMock: jest.Mocked<ChatService>;
-  let groupServiceMock: jest.Mocked<GroupService>;
+  let chatServiceMock: Mocked<ChatService>;
+  let groupServiceMock: Mocked<GroupService>;
 
   const GROUP_JID = '120363000000000000@g.us';
   const DIRECT_JID = '491234567890@s.whatsapp.net';
@@ -106,8 +107,8 @@ describe('getChatName', () => {
 });
 
 describe('getChatNameOrFail', () => {
-  let chatServiceMock: jest.Mocked<ChatService>;
-  let groupServiceMock: jest.Mocked<GroupService>;
+  let chatServiceMock: Mocked<ChatService>;
+  let groupServiceMock: Mocked<GroupService>;
 
   const GROUP_JID = '120363000000000000@g.us';
 

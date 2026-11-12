@@ -1,5 +1,5 @@
 import { type AxiosInstance } from 'axios';
-import { MessageMapper } from './message.mapper';
+import { MessageMapper } from './message.mapper.js';
 import {
   type MessageDownloadResponse,
   type MessageDownloadResponseDto,
@@ -19,7 +19,7 @@ import {
   type MessageUnstarRequest,
   type MessageResponse,
   type MessageResponseDto,
-} from './message.types';
+} from './message.types.js';
 
 export class MessageService {
   public static create(axios: AxiosInstance): MessageService {

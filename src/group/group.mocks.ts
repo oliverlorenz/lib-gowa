@@ -21,7 +21,7 @@ import {
   type SetGroupTopicRequest,
   type GetGroupInviteLinkRequest,
   type GetGroupInviteLinkResponse,
-} from './group.types';
+} from './group.types.js';
 
 export const mockGroupInfoRequest: GroupInfoRequest = {
   group_id: 'group1',

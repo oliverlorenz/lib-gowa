@@ -1,6 +1,7 @@
-import { GroupService } from './group.service';
-import { GroupMapper } from './group.mapper';
-import { mock } from 'jest-mock-extended';
+import { beforeEach, describe, expect, it, type Mocked } from 'vitest';
+import { GroupService } from './group.service.js';
+import { GroupMapper } from './group.mapper.js';
+import { mock } from 'vitest-mock-extended';
 import {
   mockGroupInfoRequest,
   mockGroupInfoResponse,
@@ -24,12 +25,12 @@ import {
   mockSetGroupTopicRequest,
   mockGetGroupInviteLinkRequest,
   mockGetGroupInviteLinkResponse,
-} from './group.mocks';
+} from './group.mocks.js';
 import { AxiosInstance } from 'axios';
 
 describe('GowaGroupService', () => {
-  let axiosMock: jest.Mocked<AxiosInstance>;
-  let mapperMock: jest.Mocked<GroupMapper>;
+  let axiosMock: Mocked<AxiosInstance>;
+  let mapperMock: Mocked<GroupMapper>;
   let service: GroupService;
 
   beforeEach(() => {

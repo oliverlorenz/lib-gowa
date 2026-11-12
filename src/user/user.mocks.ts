@@ -7,7 +7,7 @@ import {
   type MyListContactsResponse,
   type UserCheckResponse,
   type BusinessProfileResponse,
-} from './user.types';
+} from './user.types.js';
 
 export const mockUserInfoResponse: UserInfoResponse = {
   code: '200',

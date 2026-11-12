@@ -1,5 +1,5 @@
 import { type AxiosInstance } from 'axios';
-import { GroupMapper } from './group.mapper';
+import { GroupMapper } from './group.mapper.js';
 import {
   type GroupInfoRequest,
   type GroupInfoDto,
@@ -27,7 +27,7 @@ import {
   type SetGroupTopicRequest,
   type GetGroupInviteLinkRequest,
   type GetGroupInviteLinkResponseDto,
-} from './group.types';
+} from './group.types.js';
 
 export class GroupService {
   public static create(axios: AxiosInstance): GroupService {

@@ -1,4 +1,5 @@
-import { ChatMapper } from './chat.mapper';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { ChatMapper } from './chat.mapper.js';
 import {
   mockArchiveChatResponse,
   mockChatListResponse,
@@ -6,7 +7,7 @@ import {
   mockLabelChatResponse,
   mockPinChatResponse,
   mockSetDisappearingTimerResponse,
-} from './chat.mocks';
+} from './chat.mocks.js';
 
 describe('ChatMapper', () => {
   let mapper: ChatMapper;

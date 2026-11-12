@@ -9,7 +9,7 @@ import {
   type PinChatResponse,
   type SetDisappearingTimerRequest,
   type SetDisappearingTimerResponse,
-} from './chat.types';
+} from './chat.types.js';
 
 export const mockChatListResponse: ChatListResponse = {
   code: '200',

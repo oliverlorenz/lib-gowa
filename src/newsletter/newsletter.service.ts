@@ -1,6 +1,9 @@
 import { type AxiosInstance } from 'axios';
-import { NewsletterMapper } from './newsletter.mapper';
-import { type NewsletterResponseDto, type NewsletterGenericResponseDto } from './newsletter.types';
+import { NewsletterMapper } from './newsletter.mapper.js';
+import {
+  type NewsletterResponseDto,
+  type NewsletterGenericResponseDto,
+} from './newsletter.types.js';
 
 export class NewsletterService {
   public static create(axios: AxiosInstance): NewsletterService {

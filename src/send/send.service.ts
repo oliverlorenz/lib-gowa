@@ -1,5 +1,5 @@
 import { type AxiosInstance } from 'axios';
-import { SendMapper } from './send.mapper';
+import { SendMapper } from './send.mapper.js';
 import {
   type SendAudioByBlobDto,
   type SendAudioByUrlDto,
@@ -18,7 +18,7 @@ import {
   type SendStickerByUrlDto,
   type SendVideoByBlobDto,
   type SendVideoByUrlDto,
-} from './send.types';
+} from './send.types.js';
 
 export class SendService {
   public static create(axios: AxiosInstance): SendService {
