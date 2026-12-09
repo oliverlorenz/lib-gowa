@@ -52,6 +52,7 @@ Each domain lives in its own folder and is self-contained:
 src/
   app/         AppService + index.ts
   chat/        ChatService + index.ts
+  device/      DeviceService + index.ts
   group/       GroupService + index.ts
   message/     MessageService + index.ts
   newsletter/  NewsletterService + index.ts
@@ -72,13 +73,13 @@ Every domain folder exposes a barrel `index.ts` that re-exports all public symbo
 
 ### Service class
 
-Accepts `AxiosInstance` directly via constructor, makes HTTP calls inline. Has a `static createInstance(axios)` factory:
+Accepts `AxiosInstance` directly via constructor, makes HTTP calls inline. Has a `static create(axios)` factory:
 
 ```ts
 export class AppService {
   constructor(private readonly axios: AxiosInstance) {}
 
-  public static createInstance(axios: AxiosInstance): AppService {
+  public static create(axios: AxiosInstance): AppService {
     return new AppService(axios);
   }
 
