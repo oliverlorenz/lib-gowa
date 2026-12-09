@@ -5,7 +5,7 @@ TypeScript library for the GoWA (Go WhatsApp) API. Covers app management (login/
 ## Commands
 
 ```bash
-npm test              # build + vitest with coverage (also runs on pre-commit)
+npm test              # build + vitest with coverage
 npm run test:watch    # vitest watch mode with coverage
 npm run build         # tsc compile → dist/
 npm run lint:eslint   # ESLint (also runs on pre-push)
@@ -13,9 +13,9 @@ npm run lint:prettier # Prettier format check (also runs on pre-push)
 npm run lint:types    # tsc --noEmit + tsc-strict plugin
 ```
 
-Git hooks: pre-commit runs `test`; pre-push runs `lint:eslint && lint:prettier && test`.
+Git hooks: pre-commit runs `lint:eslint && lint:prettier`; pre-push runs `lint:eslint && lint:prettier && test`.
 
-**Before every commit:** run `npm run lint:eslint && npm run lint:prettier` and fix all issues first. The pre-push hook will catch failures anyway, but fixing them before commit avoids a broken commit history.
+**Before every commit:** the pre-commit hook runs ESLint and Prettier; fix all issues before committing. The pre-push hook additionally runs the tests.
 
 ## Release & versioning
 
