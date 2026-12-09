@@ -1,6 +1,6 @@
 {
   "name": "@oliverlorenz/lib-gowa",
-  "version": "2.0.2",
+  "version": "0.0.0-semantically-released",
   "type": "module",
   "types": "dist/index.d.ts",
   "exports": {
@@ -11,8 +11,7 @@
   },
   "files": [
     "dist/",
-    "README.md",
-    "CHANGELOG.md"
+    "README.md"
   ],
   "scripts": {
     "build": "npm run clean && tsc",
@@ -55,8 +54,6 @@
     "@arethetypeswrong/cli": "^0.18.5",
     "@eslint/eslintrc": "^3.3.7",
     "@eslint/js": "^10.0.1",
-    "@semantic-release/changelog": "^6.0.3",
-    "@semantic-release/git": "^10.0.1",
     "@types/node": "^26.6.11",
     "@typescript-eslint/eslint-plugin": "^8.75.0",
     "@typescript-eslint/parser": "^8.75.0",

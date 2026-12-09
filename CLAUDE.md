@@ -21,7 +21,7 @@ Git hooks: pre-commit runs `lint:eslint && lint:prettier`; pre-push runs `lint:e
 
 Releases are fully automated via `semantic-release`. No manual steps required after merging.
 
-**The PR title is the release signal.** Because all PRs are squash-merged, the PR title becomes the commit message on `main`. `semantic-release` reads these commits to determine the version bump, generate `CHANGELOG.md`, create the GitHub Release, and publish to GitHub Packages.
+**The PR title is the release signal.** Because all PRs are squash-merged, the PR title becomes the commit message on `main`. `semantic-release` reads these commits to determine the version bump, create the GitHub Release (release notes live there), and publish to GitHub Packages.
 
 | PR title prefix | Version bump | In release notes |
 | --- | --- | --- |
@@ -40,9 +40,8 @@ Releases are fully automated via `semantic-release`. No manual steps required af
 
 **Do not:**
 
-- Create `chore(release): …` commits manually — those are written back by `semantic-release`
-- Bump the version in `package.json` manually — `semantic-release` owns the version
-- Edit `CHANGELOG.md` manually — it is auto-generated
+- Change the `version` in `package.json` — it stays `0.0.0-semantically-released`; `semantic-release` sets the real version only in the published package
+- Create a `CHANGELOG.md` — release notes live in GitHub Releases
 
 ## Domain structure
 
