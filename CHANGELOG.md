@@ -1,3 +1,10 @@
+## [2.0.1](https://github.com/oliverlorenz/lib-gowa/compare/v2.0.0...v2.0.1) (2026-12-09)
+
+### Bug Fixes
+
+* align package.json license with LICENSE (MIT) and ESLint ecmaVersion with tsconfig ([#42](https://github.com/oliverlorenz/lib-gowa/issues/42)) ([0281a96](https://github.com/oliverlorenz/lib-gowa/commit/0281a964a6c2d11f7cb6959174630ea909d1e447)), closes [#31](https://github.com/oliverlorenz/lib-gowa/issues/31)
+* regenerate package-lock.json so npm ci works again ([#51](https://github.com/oliverlorenz/lib-gowa/issues/51)) ([21cda4f](https://github.com/oliverlorenz/lib-gowa/commit/21cda4f353626f3dc3e309bcf2971c799068a672)), closes [#50](https://github.com/oliverlorenz/lib-gowa/issues/50)
+
 ## [2.0.0](https://github.com/oliverlorenz/lib-gowa/compare/v1.2.1...v2.0.0) (2026-11-12)
 
 ### ⚠ BREAKING CHANGES
