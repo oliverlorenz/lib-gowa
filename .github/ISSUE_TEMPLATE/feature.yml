@@ -1,7 +1,7 @@
 name: Feature Request
 description: Propose a new method, type, or behaviour
 title: "feat: "
-labels: [enhancement]
+labels: [feat]
 body:
   - type: textarea
     id: summary

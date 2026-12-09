@@ -1,7 +1,7 @@
 name: Bug Report
 description: Something is not working as expected
 title: "fix: "
-labels: [bug]
+labels: [fix]
 body:
   - type: textarea
     id: description
