@@ -1,3 +1,11 @@
+## [2.0.2](https://github.com/oliverlorenz/lib-gowa/compare/v2.0.1...v2.0.2) (2026-12-09)
+
+* bump devDependencies to the template versions ([#52](https://github.com/oliverlorenz/lib-gowa/issues/52)) ([9a7c3b3](https://github.com/oliverlorenz/lib-gowa/commit/9a7c3b3881d9ebd71bf400ef22b2497e33600c06)), closes [#34](https://github.com/oliverlorenz/lib-gowa/issues/34)
+
+### Bug Fixes
+
+* use existing labels in issue forms ([#53](https://github.com/oliverlorenz/lib-gowa/issues/53)) ([fe752ad](https://github.com/oliverlorenz/lib-gowa/commit/fe752ad2fbb12ad26027eb883fa222fab6cbc647)), closes [#35](https://github.com/oliverlorenz/lib-gowa/issues/35)
+
 ## [2.0.1](https://github.com/oliverlorenz/lib-gowa/compare/v2.0.0...v2.0.1) (2026-12-09)
 
 ### Bug Fixes
